@@ -1,0 +1,67 @@
+%%%%%%%%%%%%%%%% PSSE
+%%%%%%%%%%%%  Organization and notations  %%%%%%%%%%%%%%%%%%%
+\section{Organization and notations}
+The rest of this thesis is organized as follows. In Chapter \ref{sec; Background}, we introduce the GSP background, the power system measurements model, and the conventional estimation and detection approaches.
+In Chapter \ref{chapter_state_estimation_in_unobservable_power_systems}, we consider the problem of monitoring power system without observablity.
+In Section \ref{sub_sec_smooth}, we study the GSP properties of the states. 
+In Section \ref{sec;state_est},  we derive the  GSP-WLS state estimator for the DC-PF model and a sensor placement method that aims to optimize the  estimation performance.
+In Section \ref{sec;BDD}, we describe a the new joint bad-data and attack detector.
+It should be noted that
+we initially treat a simplistic PSSE  in the DC-PF model in order to simplify  the presentation and the derivation of the estimation, sensor allocation and bad-data and attack detection methods.
+In Section \ref{sec;ac_model}, we extend our estimation method to the AC-PF model by deriving the regularized Gauss-Newton method for state estimation. 
+A simulation study of all the methods from Chapter \ref{chapter_state_estimation_in_unobservable_power_systems} is presented in Section \ref{sec;Simulation}.
+In Chapter \ref{chapter_identify_smooth_graph_signals}, we consider the problem of detecting smooth graph signals.
+In Section \ref{Measurements Model}, we present the measurements model, and model the smoothness detection problem as a very general binary hypothesis testing. In Section \ref{sub;detectors_known_model},  we assume specific model and derive the LRT. In Section \ref{sub;naive_det} we assume that the measured signal mean and covariance are unknown under $\mathcal{H}_1$ and derive the GLRT.
+In Section \ref{sec;sim}, we demonstrate the meaningfulness of the proposed detectors from Chapter \ref{chapter_identify_smooth_graph_signals} on some synthetic signals, and on power signals from the IEEE test cases.
+Finally, the thesis ends with conclusions in Chapter \ref{conclusion}.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%h%%%%%%%%%%%%%%%%%
+In the rest of this thesis, vectors and matrices are denoted by boldface lowercase letters and boldface uppercase letters, respectively. 
+The notations $(\cdot)^T$, $(\cdot)^{-1}$, $(\cdot)^{\dagger}$, $|\cdot|_+$
+and $\text{Tr}(\cdot)$ denote the transpose, inverse, Moore-Penrose pseudo-inverse, pseudo-determinant (i.e. the product of the non-zero eigenvalues of a positive semi-definite (PSD) matrix), and trace operators,
+respectively.
+The $m$th element of the vector $\avec$  and the $(m, q)$th element of the matrix $\Amat$ are denoted by $a_m$ and $A_{m,q}$, respectively. Similarly, $\Amat_{\mathcal{S}_1,\mathcal{S}_2}$  denotes the submatrix of $\Amat$ whose rows and  columns are indexed by the sets $\mathcal{S}_1$ and  $\mathcal{S}_2$. For simplicity, we denote $\Amat_{\mathcal{S},\mathcal{S}}$ by $\Amat_\mathcal{S}$, $\avec_{\mathcal{S}}$ is a subvector of $\avec$ containing the elements indexed  by $\mathcal{S}$. 
+The gradient of a vector function $\gvec(\xvec)\in \mathbb{R}^{K} $ w.r.t. $\xvec\in\mathbb{R}^{M}$, $\frac{\partial\gvec(\xvec)}{\partial\xvec}$, is a matrix in $\mathbb{R}^{K\times M}$, with the $(k,m)$th element equal to $\frac{\partial g_k}{\partial x_m}$.
+%For two symmetric  matrices  of the same size 	$\Amat$ and $\Bmat$, $\Amat\succ\Bmat$ means that $\Amat-\Bmat$ is a positive definite matrix.
+The matrices  $\Imat$ and $\zerovec$ denote the identity matrix and the zero matrix with appropriate dimensions, respectively,and  $||\cdot||$ denotes the
+Euclidean $l_2$-norm of vectors. For a vector $\avec$, ${\text{diag}}(\avec)$ is a diagonal matrix whose $n$th diagonal entry is $a_n$.
+The notation 
+$\mathbf{1}_\mathcal{A}$ denotes the indicator  of an event $\mathcal{A}$.
+%%%%%%%%%%%   Contributions   %%%%%%%%%%%%%%%%
+\section{Summary of contributions}
+In Chapter \ref{chapter_state_estimation_in_unobservable_power_systems}, we develop GSP methods for state estimation in power systems based on interpreting  the voltage phases and magnitudes as graph signals.
+The main contributions of this part of the thesis are \begin{itemize}
+
+
+ \item We show that the states  for static PSSE, that may include both the phases and the magnitudes of the voltages, are smooth graph signals with respect to (w.r.t.)  the nodal admittance matrix, which is a Laplacian matrix in the  graph representation of the network.
+ \item  We develop a  GSP-WLS estimation method for PSSE in the DC power flow (DC-PF) model that uses the smoothness of the states. The GSP-WLS estimator does not require observability of the network,  is only based on the current-time measurements, and does not assume a specific structure of the correlations between the buses. 
+ \item We introduce a new approach for  sensor placement  that optimizes the estimation performance obtained by the GSP-WLS estimator.
+
+ \item We extend our estimation method to the more realistic  AC-PF model by
+
+developing a regularized Gauss-Newton method for PSSE that uses the smoothness of the phases and magnitudes of the voltages. 
+ \item  Numerical simulations validate the merit of the new estimators under different setups.
+\end{itemize}
+%%%%%%%%%%%%  Organization and notations  %%%%%%%%%%%%%%%%%%%
+In Chapter \ref{chapter_identify_smooth_graph_signals}, our aim is to determine if the graph filter generating the graph signals is smooth.
+Our work provides the first step towards validation of the smoothness assumption where the graph topology is known.
+Our contributions are
+\begin{itemize}
+\item We formulate the abstract problem of  the smoothness detection as practical hypothesis-testing problem. In particular, two different models are suggested based on modeling the graph signals as the output of graph filters: 1) model with known graph filters under both hypothesis; and 2) model with known graph filter only under the null hypothesis.
+\item For the first model, we develop the likelihood ratio test (LRT) and find its probability of false alarm (PFA).%derivation of the detectors - for the models (1) and (2), the log-likelihood ratio test (LRT) and the generalized likelihood ratio test (GLRT), are derived.
+\item For the second model, we derive 
+the generalized likelihood ratio test (GLRT), show that asymptotically it has a constant false alarm rate (CFAR) and find the asymptotic PFA.%theoretical performance analysis - we find the probability of false alarm (PFA) of the LRT and we show that asymptotically the GLRT has constant false alarm rate (CFAR) and find the asymptotic PFA. 
+\item We apply the proposed detectors on
+a synthetic data set and on  power dataset  and confirm whether the underlying graph filter is smooth. \end{itemize}
+
+
+%%%%%%%%% list of publications
+The research performed as part of this work has been submitted for publication to the following conference
+and journals:\begin{enumerate}
+    \item L. Dabush, A. Kroizer, and T. Routtenberg, ``State Estimation  in Unobservable Power Systems via Graph Signal Processing Tools,`` submitted to IEEE Systems Journal, 2021.  Available: \newline https://arxiv.org/abs/2106.02254. The results of this paper are presented in Chapter \ref{chapter_state_estimation_in_unobservable_power_systems} of this thesis.
+    \item L. Dabush, and T. Routtenberg, ``Identify smooth graph signals,`` in preparation, to be submitted to IEEE Trans. Signal and Information Processing over Networks. The results of this paper are presented in Chapter \ref{chapter_identify_smooth_graph_signals} of this thesis.
+    \item L. Dabush, and T. Routtenberg, ``Detection of False Data Injection Attacks in Unobservable Power Systems by Laplacian Regularization,`` submitted to 2022 IEEE 12th Sensor Array and Multichannel Signal Processing Workshop (SAM).
+    The results of this paper are presented in Section \ref{sec;BDD} of this thesis.
+\end{enumerate}

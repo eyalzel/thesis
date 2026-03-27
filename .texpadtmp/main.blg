@@ -1,0 +1,82 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: /Users/zeltzer/Documents/thesis/.texpadtmp/main.aux
+A level-1 auxiliary file: main_titlepage.aux
+A level-1 auxiliary file: main_abstract.aux
+A level-1 auxiliary file: main_acknowledgement.aux
+A level-1 auxiliary file: main_abbreviations.aux
+A level-1 auxiliary file: main_GSP_background.aux
+A level-1 auxiliary file: main_power_background.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_GSP_properties_of_the_states.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_estimator.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_sampling.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_Bad_data.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_ac_model_v2.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_simulations.aux
+A level-1 auxiliary file: Identifying_Smooth_Graph_Signals/main_detection_smoothness.aux
+A level-1 auxiliary file: main_conclusion.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix.aux
+A level-1 auxiliary file: State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix_power_eq.aux
+A level-1 auxiliary file: Identifying_Smooth_Graph_Signals/appendix_condition_num.aux
+A level-1 auxiliary file: Identifying_Smooth_Graph_Signals/appendix_asymptotic_pfa.aux
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: ../refs.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+Warning--empty author in iEEEdata
+Warning--empty journal in iEEEdata
+Warning--empty year in iEEEdata
+Warning--empty journal in morgenstern2020structuralconstrained
+Warning--empty journal in vanwieringen2020lecture
+Warning--empty journal in zimmerman2011matpower
+Warning--empty year in zimmerman2011matpower
+
+Done.
+You've used 88 entries,
+            4087 wiz_defined-function locations,
+            1351 strings with 23673 characters,
+and the built_in function-call counts, 72168 in all, are:
+= -- 5878
+> -- 1657
+< -- 716
++ -- 973
+- -- 258
+* -- 3437
+:= -- 10431
+add.period$ -- 177
+call.type$ -- 88
+change.case$ -- 79
+chr.to.int$ -- 1650
+cite$ -- 95
+duplicate$ -- 5077
+empty$ -- 5628
+format.name$ -- 332
+if$ -- 17092
+int.to.chr$ -- 0
+int.to.str$ -- 88
+missing$ -- 814
+newline$ -- 295
+num.names$ -- 87
+pop$ -- 1785
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 5651
+stack$ -- 0
+substring$ -- 3928
+swap$ -- 4405
+text.length$ -- 166
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 88
+warning$ -- 7
+while$ -- 303
+width$ -- 90
+write$ -- 885
+(There were 7 warnings)

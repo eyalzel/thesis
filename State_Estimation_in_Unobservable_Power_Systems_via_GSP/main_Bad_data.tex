@@ -1,0 +1,224 @@
+%%%%%%%%%%%%%%%%%   Bad-data detection   %%%%%%%%%%%%%%%%%%%%%
+\section{Detection of bad data and FDI attacks}\label{sec;BDD}
+In this section, we consider the problem of detection of bad data and FDI attacks, in which  the attacker  compromises the measurements of the grid, by relying on the GSP properties of the power system.
+The 
+noisy and attacked partial DC  model can be written as
+\begin{equation}
+\zvec_{\mathcal{S}}=\Hmat_{\mathcal{S},\mathcal{V}}{\thetavec}+\avec+\evec_{\mathcal{S}}.\label{reduced_model}
+\end{equation}
+where $\avec$ is the vector that contains the contributions of both the bad data and the FDI attack on the set ${\mathcal{S}}$.
+We assume that
+\beqna \label{eq_attacks_bdd}
+\avec=\Hmat_{\mathcal{S},\nu}\Delta\thetavec+\Delta\zvec, 
+\eeqna
+where the bad-data term, $\Delta\zvec$, is a sparse vector, representing a  bad data/outage error on several sensors, and $\Hmat_{\mathcal{S},\nu}\Delta\thetavec$, represents a well-designed stealth FDI attack, which is  considered as a sparse attack   that is launched only at few nodes \cite{Kosut_Jia_Thomas_Tong_2011}. 
+By substituting
+ \eqref{eq_attacks_bdd} in the model
+ \eqref{reduced_model}, we obtain
+\beqna\label{eq_attacked_states}
+\zvec_{\mathcal{S}}=\Hmat_{\mathcal{S},\mathcal{V}}({\thetavec}+\Delta\thetavec)+\Delta\zvec+\evec_{\mathcal{S}}.
+\eeqna
+From a comparison between the models in \eqref{reduced_model} and in \eqref{eq_attacked_states}, it
+can be verified that by observing $\zvec_{\mathcal{S}}$, the state vector in \eqref{reduced_model}, $\thetavec$,
+cannot be distinguished from its attacked version
+in \eqref{eq_attacked_states}, $\thetavec+\Delta\thetavec$, since both $\thetavec$ and $\Delta\thetavec$ are unknown. In contrast, $\Delta\zvec$ can be distinguished by a simple  BDD (energy detector).
+
+We consider the problem of detecting bad data and stealth FDI attacks in unobservable systems by using GSP concepts.
+The detection problem can be formulated as
+\beqna
+\label{eq:hypothesis}
+\left\{\begin{array}{lr}\mathcal{H}_{0}:\avec=\zerovec\\ \mathcal{H}_{1}:\avec\neq \zerovec\end{array}\right.,     
+\eeqna
+where $\mathcal{H}_{0}$ represents the hypothesis of no bad data and no attack, and $\mathcal{H}_{1}$ is the alternative
+hypothesis, where there is bad data and/or attack.
+The  problem in \eqref{eq:hypothesis} is a composite hypothesis testing problem since the 
+measurements in \eqref{reduced_model} depend on the unknown parameter vectors, $\thetavec$ and $\avec$. Hence, the GLRT is a natural detector (Chapter 6.4.2 in \cite{Kay_detection}). 
+
+% The  partial measurement  vector  from \eqref{reduced model} with bad data and/or  FDI attacks can be modeled  as follows:
+% \beqna
+% \label{eq:H1}
+% \zvec_{\mathcal{S}}={\Hmat}_{\mathcal{S},{\mathcal{V}}}\thetavec+\avec+\evec_{\mathcal{S}},
+% \eeqna
+% where $\avec$ is the vector that contains the contributions of both the bad data and the FDI attack on the set ${\mathcal{S}}$.
+% The detection problem can be formulated as composite hypothesis testing:
+% \beqna
+% \label{eq:hypothesis}
+% \left\{\begin{array}{lr}\mathcal{H}_{0}:\avec=\zerovec\\ \mathcal{H}_{1}:\avec\neq \zerovec\end{array}\right.,     
+% \eeqna
+% where $\mathcal{H}_{0}$ represents the hypothesis of no bad data and no attack, and $\mathcal{H}_{1}$ the alternative
+% hypothesis, where there is bad data and/or attack.
+\subsection{Bad-data and FDI attack Detection}\label{sec_fdi_detection}
+% Part 1: introduce the problem, why we need smoothness
+In this subsection, we develop  the LR-GLRT for the detection of bad data and FDI attacks as formulated in  the hypothesis testing in \eqref{eq:hypothesis}, 
+where the system might be unobservable.
+As a result, we need to incorporate
+additional information  beyond the  power flow equations in \eqref{reduced_model} to detect the stealth FDI attack.
+To this end, we use the smoothness property of the state vector from \eqref{smothness_full_theta}.
+
+ In order to incorporate the smoothness property of the states into the likelihood function of the  measurement vector from \eqref{reduced_model}, we use the Laplacian-regularized log-likelihood function:
+%, which is equal to the minus of the r.h.s. on \eqref{eq:lagrange_pro} with the addition of $\avec$:
+\beqna
+    \mathcal{Q}(\thetavec,\avec)=-(\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\mathcal{V}}\thetavec-\avec)^T\Rmat_{\mathcal{S}}^{-1}
+    (\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\mathcal{V}}\thetavec-\avec)-\mu{\thetavec}^T {\Lmat} {\thetavec},\label{log-like}
+\eeqna
+where $\mu>0$ is a  tuning parameter.
+
+
+ The modified log-likelihood function in \eqref{log-like} 
+ can be interpreted as the Bayesian extension of the state estimation problem, where
+ $\thetavec$ is a random vector from a smooth generative function \cite{Dong_Vandergheynst_2016}.
+ Since under $\mathcal{H}_0$ (where $\avec=\zerovec$), $   \mathcal{Q}(\thetavec_{\bar{\mathcal{V}}},\avec)$ from \eqref{log-like}  equals to the objective function in \eqref{eq:lagrange_pro},  the Laplacian -regularized ML (LR-ML) estimator which maximizes \eqref{log-like} is the GSP-WLS estimator from \eqref{estimator}-\eqref{estimator_matrix}, $\hat{\thetavec}{}^{\text{GSP-WLS}}$.
+Additionally,
+under $\mathcal{H}_1$, it can be shown that the LR-ML estimators of $\thetavec$ and $\avec$ are
+$\hat{\thetavec}=\zerovec$ and $\hat{\avec}=
+\zvec_{\mathcal{S}}$, respectively.
+
+%  \subsection{LR-GLRT}
+%  \label{subsec_GLRT}
+ The LR-GLRT is the difference between the
+Laplacian-regularized log-likelihood function from \eqref{log-like} under $\mathcal{H}_1$ and $\mathcal{H}_0$, after substituting the associated LR-ML estimators under the hypotheses:
+ \beqna
+ \label{LR-GLRT}
+ T^{\text{LR-GLRT}}({\zvec}_{\mathcal{S}})
+=\mathcal{Q}(\thetavec=\zerovec,\avec=\zvec_{\mathcal{S}})-\mathcal{Q}(\thetavec=\hat{\thetavec}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}},\avec=\zerovec).
+\eeqna
+ It can be verified that substituting $\hat{\thetavec}= \zerovec$ and $\hat{\avec}=\zvec_{\mathcal{S}}$ in \eqref{log-like} under $\mathcal{H}_1$, one obtains that  $\mathcal{Q}(\zerovec,\zvec_{\mathcal{S}})=0$.
+Thus, \eqref{LR-GLRT} is reduced to
+\beqna\label{GSP_detector}
+T^{\text{LR-GLRT}}({\zvec}_{\mathcal{S}})
+=-\mathcal{Q}(\thetavec=\hat{\thetavec}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}},\avec=\zerovec)\hspace{8cm}
+\nonumber\\=
+({\zvec}_{\mathcal{S}}-{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}\hat{\thetavec}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}})^T{\Rmat}_{\mathcal{S}}^{-1}
+({\zvec}_{\mathcal{S}}-{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}\hat{\thetavec}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}})+\mu(\hat{\thetavec}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}})^T\Lmat_{\bar{\mathcal{V}}}\hat{\thetavec}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}}\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma, \eeqna
+where $\gamma$ is a chosen threshold.
+By substituting $\hat{\thetavec}{}^{\text{GSP-WLS}}$ from \eqref{estimator} in \eqref{GSP_detector}, the LR-GLRT can be rewritten as
+\beqna\label{eq_bdd_smooth_detector} 
+{\zvec}_{\mathcal{S}}^T((\Imat-{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}\bar{\Kmat}(\mathcal{S},\mu))^T{\Rmat}_{\mathcal{S}}^{-1}
+(\Imat-{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}\bar{\Kmat}(\mathcal{S},\mu))
++\mu\bar{\Kmat}^{T}(\mathcal{S},\mu)\Lmat_{\bar{\mathcal{V}}}\bar{\Kmat}(\mathcal{S},\mu)\, ){\zvec}_{\mathcal{S}}\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma.\eeqna
+
+
+
+
+The main advantages of the proposed LR-GLRT  in \eqref{eq_bdd_smooth_detector} are that: 1) it does not require the observability of the system; and 
+2) it 
+is able to detect also a well-designed stealth FDI attack for $\mu>0$. The last property can be concluded from the smoothness of the states  in \eqref{smothness_full_theta},  where the attack on the grid states, $\Delta\thetavec$,  increases the Dirichlet energy  in \eqref{GSP_detector} in the general case.
+%Thus, it is useful in practical settings that cannot be considered before. 
+In the following, we discuss the properties and special cases  of the proposed LR-GLRT:\begin{enumerate}
+    \item In the special case where we only have nodal measurements, i.e. where ${\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}=\Lmat_{\bar{\mathcal{V}}}$, and the noise  covariance  matrix is $\Rmat=\sigma^2\Imat$, the LR-GLRT is reduced to
+\beqna{\zvec}_{\bar{\nu}}^T\frac{1}{\mu}(\sigma^2\mu\Imat+\Lmat_{\bar{\mathcal{V}}})^{-1}{\zvec}_{\bar{\nu}}\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma. \label{Bayes1}
+\eeqna 
+The term in \eqref{Bayes1} has  a Bayesian interpretation as the GLRT for the case where  $\thetavec$ is generated from a smooth Gaussian generative function $\thetavec_{\bar{\nu}}\sim\mathcal{N}(\zerovec,\frac{1}{\mu}\Lmat_{\bar{\nu}}^{\dagger})$  \cite{Dong_Vandergheynst_2016} and 
+ is  independent of the noise, $\evec\sim\mathcal{N}(\zerovec,\sigma^2\Imat)$. In this case, $\zvec_{\bar{\nu}}|\mathcal{H}_0\sim\mathcal{N}(\zerovec,\sigma^2\Imat+\frac{1}{\mu}\Lmat_{\bar{\mathcal{V}}})$ and  the detector in \eqref{Bayes1} has a centralized $\chi{}^2$ distribution with $N-1$ degrees of freedom under hypothesis $\mathcal{H}_0$. Thus, in this case, the probability of false alarm  is tractable and can be used to set the threshold.
+
+%2) Another interesting relation is where the system is observable and noiseless, and $\thetavec_{\bar{\nu}}\sim\mathcal{N}(\zerovec,\Lmat_{\bar{\nu}}^{-1})$. In this case we get the naive Dirichlet energy detector from \cite{shaked2021identification} for the ML estimation of the states from \eqref{WLS}: 
+%\beqna
+%{\zvec}_{\mathcal{S}}^T\Big({\Hmat}_{\mathcal{S},\bar{{\nu}}}\Lmat_{\bar{\mathcal{V}}}{\Hmat}_{\mathcal{S},\bar{{\nu}}}^T\Big)^{-1}{\zvec}_{\mathcal{S}}
+%=\hat{\thetavec}_{\bar{\nu}}^T\Lmat_{\bar{\nu}}\hat{\thetavec}_{\bar{\nu}},\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma.
+%\eeqna
+%which is reasonable result, since we assume that $\thetavec$ is smooth, and the attack is not-smooth. Thus, the smoothness of the state estimator is indicator to the 
+%presence or the absence of an attack.  
+% Explanation: 
+% \beqna
+% \Imat=\Big({\Hmat}_{\mathcal{S},\bar{{\nu}}}\Lmat_{\bar{\mathcal{V}}}{\Hmat}_{\mathcal{S},\bar{{\nu}}}^T\Big)\hspace{4cm}\nonumber\\\times{\Hmat}_{\mathcal{S},\bar{{\nu}}}({\Hmat}_{\mathcal{S},\bar{{\nu}}}^T{\Hmat}_{\mathcal{S},\bar{{\nu}}})^{-1}\Lmat_{\bar{\mathcal{V}}}^{-1}{\Hmat}_{\mathcal{S},\bar{{\nu}}}^T({\Hmat}_{\mathcal{S},\bar{{\nu}}}{\Hmat}_{\mathcal{S},\bar{{\nu}}}^T)^{-1},\eeqna
+%  where ${\Hmat}_{\mathcal{S},\bar{{\nu}}}$ is full column rank since the system is observable.
+\item It can be seen that if the system is observable %, i.e.   $\text{rank}(\Hmat_{\mathcal{S},\nu\setminus i})=N-1$, 
+and $\mu=0$, then by substituting 
+$\mu=0$ in
+\eqref{estimator_matrix}-\eqref{GSP_detector},  we obtain that the  LR-GLRT in 
+\eqref{GSP_detector}  is reduced to the commonly-used $J(\thetavec)$-test from \eqref{eq_BDD}, where $\thetavec=\hat{\thetavec}^{\text{WLS}}$ from \eqref{WLS}.
+% :
+% \be \label{eq_BDD}
+%  (\zvec_{\mathcal{S}}-{\Hmat}_{\mathcal{S},\nu}\hat{\thetavec}^{\text{ML}})^T\Rmat^{-1}(\zvec_{\mathcal{S}}-{\Hmat}_{\mathcal{S},\nu}\hat{\thetavec}^{\text{ML}})
+% \,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma,
+% \ee
+% where  the maximum likelihood (ML) estimator  is given by
+% \beqna
+% \label{WLS}
+% \hat{\thetavec}{}_{\bar{\mathcal{V}}}^{\text{ML}}=\bar{\Kmat}(\mathcal{S},\mu=0)\times \zvec_{\mathcal{S}}{\text{ and }}
+% \hat{\theta}_1^{\text{ML}}=0.
+% \eeqna
+% %in which $\bar{\Kmat}$ is defined in
+% %\eqref{estimator_matrix}.
+% %\be
+% %\label{K_def}
+% %\Kmat\define (\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}})^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat^{-1}.
+% %\ee 
+However, the conventional $J(\thetavec)$-test from \eqref{eq_BDD} with the WLS estimator from \eqref{WLS} %which is the conventional GLRT  for the problem in \eqref{reduced_model},
+is only applicable for  observable systems.
+The $J(\thetavec)$-test can be extended to unobservable systems 
+by replacing the WLS estimator, $\hat{\thetavec}{}^{({\text{WLS}})}$, with the pseudo measurements WLS (pm-WLS) estimator from \eqref{eq:pseudo_estimator}.
+%This extended version still not capable to detect the FDI attacks.
+%  \cite{5233865}:
+% \beqna
+% \label{eq:pseudo_estimator}
+% \hat{\thetavec}^{({\text{pm-WLS}})}_{\bar{\mathcal{V}}}=\Kmat_1 \zvec_{\mathcal{S}}+
+% \Kmat_2\hat{\thetavec}_{prior}{\text{ and }}
+% \hat{\theta}_1=0,
+% \eeqna
+% where 
+% $
+% \Kmat_1\define ({\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}+\Rmat_{prior}^{-1})^{-1}{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1},
+% $
+% $\Kmat_2\define ({\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}+\Rmat_{prior}^{-1})^{-1}\Rmat_{prior}^{-1}$, 
+% and
+% $\hat{\thetavec}_{prior}$ and $\Rmat_{prior}$ are the {\em{a-priori}} mean and  covariance matrix of the states, respectively, that can be obtained from   historical data \cite{5233865}.
+% The estimator in \eqref{eq:pseudo_estimator} is also  the maximum
+% {\em a-posteriori} probability  estimator.
+It should be noted that $J(\thetavec)$-test  with $\hat{\thetavec}{}^{({\text{pm-WLS}})}$ can be implemented in unobservable  systems, but  cannot detect  stealth FDI attacks, as explained before \eqref{eq:hypothesis}.
+
+\item  The LR-GLRT in \eqref{GSP_detector} can be interpreted as the sum of two components: I)  a conventional $J(\thetavec)$-test from the l.h.s. of \eqref{eq_BDD},  where the GSP-WLS estimator replaces the WLS estimator; and II)  $\mu(\hat{\thetavec}_{\bar{\mathcal{V}}}{}^{\text{GSP-WLS}})^T\Lmat_{\bar{\mathcal{V}}}\hat{\thetavec}_{\bar{\mathcal{V}}}{}^{\text{GSP-WLS}}$, which is the $\ell_2$ norm of the output of a high-pass graph filter as defined in \eqref{graph_filter}, where
+\be
+\label{our_filter}
+\psi(\lambda_n)=\sqrt{\lambda_n}, ~n=1,\ldots, N.
+\ee
+and the input is $\hat{\thetavec}_{\bar{\mathcal{V}}}{}^{\text{GSP-WLS}}$.
+
+\item  %comparison to the detector of elizabeth
+The main competing approach is the 
+GFT-based detector of  anomalies and  FDI attacks from \cite{drayer2019detection}, which is based on   high-pass graph filtering.
+The GFT-based detector assumes a preliminary step of bad-data detection, based on the $J(\thetavec)$-test.
+Then,  the GFT-based detector is given by \cite{drayer2019detection,Sandryhaila_Moura_2014}
+ \begin{equation}
+\label{equ:maxPsi}
+| | {\text{diag}}(\psi_{HPF}(\lambda_1),\dots,\psi_{HPF}(\lambda_{N}))
+%\psi_{HPF}(\Lambdamat)
+\tilde{\hat{\thetavec}}| |_{\infty}\,\mathop{\gtrless}^{H_1}_{H_0}\,\tau,
+\end{equation} 
+where $\tilde{\hat{\thetavec}}$ is the GFT of a
+ state estimator, ${\hat{\thetavec}}$, and
+\begin{equation}
+\label{equ:frequencyResponseHard}
+\psi_{HPF}\left( \lambda_n\right) =  \begin{cases}
+    1,& \lambda_n > \lambda_\text{cut}\\
+    0,& \lambda_n \leq \lambda_\text{cut}
+\end{cases},\; n = 1,\dots,N,
+\end{equation}
+is an   ideal  high-pass graph filter with a cutoff frequency $\lambda_\text{cut}$.
+The GFT-based detector  can be implemented with the ML estimator \eqref{WLS} or with the pm-WLS estimator  \eqref{estimator} for observable or unobservable systems, respectively. 
+% When the system is observable, the WLS estimator from \eqref{WLS} can be used, otherwise, the Laplacian-regularized state estimation from \eqref{estimator} or the commonly-used pm-WLS estimator from \eqref{estimator}-\eqref{estimator_matrix} can be used.
+%  The pm-WLS estimator for unobservable systems can be described as the MAP estimator of $\thetavec$ in Bayesian estimation where the {\em{a-priori}} distribution of $\thetavec$ is 
+%  $\thetavec\sim\mathcal{N}(\thetavec_{prior},\Rmat_{prior})$ and it is based on typical power injection/consumption values from  historical data  \cite{Abur_Gomez_book},  \cite{Do_Coutto_Filho2007Schilling}.
+ 
+%If one or more of the Fourier transform coefficients $\{\psi_{HPF}(\lambda_1)\tilde{\hat{\theta}}_1,\ldots,\psi_{HPF}(\lambda_N)\tilde{\hat{\theta}}_N\}$ exceeds the threshold value, it concludes that there is an attack. That is, the maximum absolute element of $\tilde{\hat{\thetavec}}$ is compared to a threshold $\tau$
+
+%In order to heuristically compare between the detectors,
+%in this subsection, we assume that the input signals to the detectors are equal and refer only to term $\mu(\hat{\thetavec})^T\Lmat\hat{\thetavec}$ as the Laplacian-regularized detector. 
+The main difference between the GFT-based detector  and  the  LR-GLRT is
+the high-pass graph filters they use: the ideal  filter from  \eqref{equ:frequencyResponseHard} and
+   the  filter from \eqref{our_filter},  respectively.  
+ Thus, for the GFT-based detector, only the high graph frequency components of $\hat{\thetavec}$ contribute to the detection approach, while in the LR-GLRT,  all  graph frequency components are taken into account. 
+ The two graph filters are presented in  Fig. \ref{fig_hpf_filters}.	
+% If the input signal $\hat{\thetavec}$ is a bandlimited graph signal with cutoff frequency $k$, i.e. $\tilda{\hat{\theta}}_n=0,~\forall n>k$, which is smaller then the cutoff frequency of the filter from \eqref{equ:frequencyResponseHard} , then the  detector \eqref{equ:maxPsi} suppose to "win" the soft threshold detector,    
+%Illustration of the filters effects can be seen in Figure \ref{fig_hpf_filters}. The second and third sub-figure present the frequency components of the output vector from a graph filtering for the input vector $\tilde{a}_n=1,~~n=1,\ldots,N$ that is presented in the first figure.  
+\begin{figure}[hbt]
+\begin{center}
+\centering\includegraphics[width=8cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/high_pass_filters.eps}
+% 	\vspace{-0.2cm}
+\caption{The frequency responses of the graph filters from 
+    \eqref{our_filter} (top) and \eqref{equ:frequencyResponseHard} (bottom).}
+% \vspace{-0.5cm}
+\label{fig_hpf_filters}	
+\end{center}
+\end{figure}
+\end{enumerate}

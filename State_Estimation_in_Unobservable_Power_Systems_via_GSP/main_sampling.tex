@@ -1,0 +1,117 @@
+%%%%%%%%%%%%%%%%%%%  Optimization of the sampling policy %%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Optimization of the sampling policy} \label{sec;sampling}
+Sensor locations have a significant impact on the estimation performance in power systems  \cite{zhao2014identification}. Therefore,
+ in this section, we design a sensor allocation policy
+ for the  model in  \eqref{reduced model} that aims to minimize the  mean-squared-error (MSE) of the GSP-WLS estimator, where the MSE of an estimator $\hat{\thetavec}$  is 
+\beqna
+\label{MSE1}
+{\text{MSE}}(\hat{\thetavec})={\rm{E}}[(\hat{\thetavec}-\thetavec)^T(\hat{\thetavec}-\thetavec)].
+\eeqna
+ However, it can be shown that the MSE of $\hat{\thetavec}{}^{\text{GSP-WLS}}$ is a function of the unknown state vector, $\thetavec$, and thus, cannot be used as an objective function for the optimization of the sensor locations. 
+ Therefore, we replace the MSE by the 
+  Cram$\acute{\text{e}}$r-Rao  bound (CRB) \cite{Kayestimation}, which is a lower bound on the MSE.
+
+%The MSE when the value of the reference bus in $\thetavec$, and in $\hat{\thetavec}$ is determined as $0$ is:
+%\begin{equation} {\text{MSE}}={\rm{E}}[(\hat{\thetavec}_{\bar{\mathcal{V}}}-\thetavec_{\bar{\mathcal{V}}})^T(\hat{\thetavec}_{\bar{\mathcal{V}}}-\thetavec_{\bar{\mathcal{V}}})]\label{MSE_type1}.\end{equation} 
+
+In this section,  we treat the MSE, bias, and CRB of the vector $\thetavec_{\bar{\mathcal{V}}}$ (without the reference bus) for the sake of simplicity. By substituting  $\theta_1=0$ in the model in \eqref{reduced model} we obtain that the partial measurement vector obtained from a sensor subset $\mathcal{S}$  is a
+Gaussian vector with mean $\Hmat_{\mathcal{S},\bar{\mathcal{V}}}\thetavec_{\bar{\mathcal{V}}}$ and  covariance $\Rmat_{\mathcal{S}}$
+\beqna\label{pdf}
+\zvec_{\mathcal{S}}\sim\mathcal{N}(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}\thetavec_{\bar{\mathcal{V}}},\Rmat_{\mathcal{S}}).
+\eeqna
+The CRB for this Gaussian vector,
+which is a lower bound on the MSE,
+%, which is a lower bound on the MSE of any 
+%the Fisher information matrix (FIM)  for the estimation of $\thetavec_{\bar{\mathcal{V}}}$ from $\zvec_{\mathcal{S}}$ is p. 47 in %\cite{Kayestimation}
+%\beqna\label{FIM}
+%\Fmat(\thetavec)=\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}.
+%\eeqna
+%Note that the FIM in \eqref{FIM} is singular matrix for unobservable systems by Definition \ref{def_obs}.
+%The lower bound on the MSE is obtained by applying the trace operator on the CRB for 
+is given by
+%%%%%\footnote{It should be noted that there is a tighter version of the CRB for biased estimators. However, the tighter version (pp. 45-46 in \cite{Kayestimation})  is a function of the unknown states, and thus, it is not a useful tool as an objective function for optimization.} 
+(pp. 45-46 in \cite{Kayestimation}):
+\beqna\label{bias_CRB}
+%{\text{MSE}}(\hat{\thetavec})
+%{\rm{E}}[(\hat{\thetavec}_{\bar{\mathcal{V}}}-\thetavec_{\bar{\mathcal{V}}})^T(\hat{\thetavec}_{\bar{\mathcal{V}}}-\thetavec_{\bar{\mathcal{V}}})]
+%\geq 
+{\text{CRB}}({\mathcal{S}})\define
+ \text{Tr}\left((\Imat+\frac{\partial \bvec(\mathcal{S})}{\partial\thetavec_{\bar{\mathcal{V}}}})
+(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}})^\dagger(\Imat+\frac{\partial \bvec(\mathcal{S})}{\partial\thetavec_{\bar{\mathcal{V}}}})^T\right),
+\eeqna
+where 
+ $\bvec(\mathcal{S})\define {\rm{E}}[\hat{\thetavec}_{\bar{\mathcal{V}}}-\thetavec_{\bar{\mathcal{V}}}]$ is the bias of the estimator  and 
+$\frac{\partial \bvec(\mathcal{S})}{\partial\thetavecsmall_{\bar{\mathcal{V}}}}$ is its
+ gradient.
+%It has been shown in \cite{Hero1996Usman} that in the case of singular FIM, the CRB should be modified by replacing ${\Fmat(\thetavec)}^{-1}$ with the pseudo-inverse of ${\Fmat(\thetavec)}$
+Using the model in \eqref{reduced model} and the estimator in \eqref{estimator}, we obtain that
+the bias of the GSP-WLS estimator
+ is
+\beqna\label{bias}
+\bvec(\mathcal{S})={\rm{E}}[\hat{\thetavec}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}}-\thetavec_{\bar{\mathcal{V}}}]=\tilde{\Kmat}(\mathcal{S},\mu)\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{\thetavec}_{\bar{\mathcal{V}}}-{\thetavec}_{\bar{\mathcal{V}}},
+\eeqna
+where 
+$\tilde{\Kmat}(\mathcal{S},\mu)$ is defined in \eqref{estimator_matrix}.
+Thus, the gradient of \eqref{bias} w.r.t. $\thetavec_{\bar{\mathcal{V}}}$ is
+\beqna\label{bias_grad}
+\frac{\partial \bvec(\mathcal{S})}{\partial\thetavec_{\bar{\mathcal{V}}}}=\tilde{\Kmat}(\mathcal{S},\mu)\Hmat_{\mathcal{S},\bar{\mathcal{V}}}-\Imat.
+\eeqna
+By substituting  \eqref{bias_grad} in \eqref{bias_CRB}, we obtain that the CRB on the MSE  of estimators with the GSP-WLS bias  is given by
+\beqna\label{CRB2}
+{\text{CRB}}({\mathcal{S}})=
+\text{Tr}\Big(\tilde{\Kmat}(\mathcal{S},\mu)\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}})}^{\dagger}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\tilde{\Kmat}^T(\mathcal{S},\mu)\Big).
+\eeqna
+By substituting \eqref{estimator_matrix} in \eqref{CRB2} and using the pseudo-inverse property, $\Amat=\Amat\Amat^{\dagger}\Amat$, we obtain 
+\begin{equation}
+    {\text{CRB}}({\mathcal{S}})= \text{Tr}\big(\tilde{\Kmat}(\mathcal{S},\mu)\Rmat_{\mathcal{S}}\tilde{\Kmat}^T(\mathcal{S},\mu)\big).\label{MSE_bound}
+\end{equation}
+
+
+The CRB in \eqref{MSE_bound} 
+is not a function of the unknown state vector, $\thetavec$ and
+can be used as  an optimization criterion  for choosing the optimal  sensor locations.
+%We thus state the sensor placement problem as follows:
+We assume a constrained amount of sensing resources, e.g. due to a limited energy and communication budget.
+We thus state the problem of the selection of sensor locations with only $\tilde{q}$ sensors as follows:
+\beqna
+\label{prob_0}
+\mathcal{S}^{opt}=\arg\min_{\mathcal{S}\subset\mathcal{M}}{\text{CRB}}({\mathcal{S}})~{\text{s.t. }} |\mathcal{S}|=\tilde{q}\hspace{2.4cm}
+\nonumber\\
+=\arg\min_{\mathcal{S}\subset\mathcal{M}}\big(\tilde{\Kmat}(\mathcal{S},\mu)\Rmat_{\mathcal{S}}\tilde{\Kmat}^T(\mathcal{S},\mu)\big)~{\text{s.t. }} |\mathcal{S}|=\tilde{q},
+\eeqna
+where
+%|\mathcal{S}|$  is the set cardinality and
+the last equality is obtained by substituting \eqref{MSE_bound}.
+
+
+We assume that in the measured buses all the relevant power measurements are given, including active power injections  and flows at the bi-directional connected transmission lines. Thus,  $\mathcal{S}$ is uniquely determined by the chosen buses to measure.
+For the sake of simplicity, in the optimization approach, we take ${\Hmat}_{\mathcal{V},\bar{\mathcal{V}}}=\Lmat_{\mathcal{V},\bar{\mathcal{V}}}$ and replace the selection of $\tilde{q}$ sensors by the selection of  $q$ buses.
+%By this replacement, each bus represents one corresponding measurement, and $\mathcal{S}$ is equivalent to the set of measured buses.  
+Thus,  by substituting ${\Hmat}_{\mathcal{V},\bar{\mathcal{V}}}=\Lmat_{\mathcal{V},\bar{\mathcal{V}}}$, we
+replace the problem in \eqref{prob_0}  by the  problem of selecting the optimal buses  in the CRB sense.
+However, finding the set of $q$ locations among
+all the $N$ buses with the smallest CRB  is a combinatorial optimization which has a computational complexity of $\binom{N}{q}$, which is practically infeasible.
+Therefore, we propose a  greedy algorithm in Algorithm \ref{Algorithm} for practical implementation of the sampling scheme. The idea behind this algorithm is to iteratively add to the sampling set those buses  that lead to the minimal CRB.
+
+%%%%%%%%%%%%%%%%%   algorithm1  %%%%%%%%%%%%%%%%%%%%%%%
+\begin{algorithm}[hbt]
+	\textbf{Input:}{\\ 1) Laplacian matrix, $\Lmat$\\
+2) Number of buses, $q$\\ 3) Noise covariance matrix, $\Rmat$\\4)  Regularization parameter, $\mu$}\\
+	\textbf{Output:}{ Subset of $q$ buses, $\mathcal{S}$}
+	\begin{algorithmic}[1]
+	\item Initialize the bus subset $\mathcal{S}^{(0)}=\emptyset$ and the iteration, $i=0$
+		 \item\textbf{While}{$i<q$}
+		 \begin{enumerate}
+		     \item Update the set of available locations, $\mathcal{L}=\mathcal{V}\setminus\mathcal{S}^{(i)}$
+	 \item Find the optimal bus to add:
+\beqna\label{objective}
+w^{opt}  = \arg \min_{w\in {\mathcal{L}}} \text{Tr}\big(\tilde{\Kmat}(\mathcal{S}^{(i)}\cup w,\mu)\Rmat_{(\mathcal{S}^{(i)}\cup w)}\\\nonumber\times\tilde{\Kmat}^T(\mathcal{S}^{(i)}\cup w,\mu)),
+ \eeqna
+where $\tilde{\Kmat}$ is defined in \eqref{estimator_matrix} with ${\Hmat}_{\mathcal{V},\bar{\mathcal{V}}}=\Lmat_{\mathcal{V},\bar{\mathcal{V}}}$ 
+ \item  Update the subset of buses, $\mathcal{S}^{(i+1)}
+\leftarrow \mathcal{S}^{(i)}\cup w^{opt}$, and the iteration, $i\leftarrow i+1$		 \end{enumerate} 
+\item 	Update the subset of buses: $\mathcal{S}=\mathcal{S}^{(i)}$
+	\end{algorithmic}
+	\caption{{Greedy selection of the measured buses} \label{Algorithm}}
+\end{algorithm} 
+\vspace{-0.5cm}

@@ -1,0 +1,191 @@
+\section{AC model}
+We adopt a static system model defined by a set of equations
+that characterize the relationship among the vector of system
+states $\xvec=[\theta_2,,\theta_N,|v_1|,\dots,|v_N|]$, 
+the vector of measurements $\zvec = [z_1,\dots, z_M]^T$, and
+measurement noise $\evec$:
+\begin{equation}\label{eq:ac_model}\zvec=h(\xvec)+\evec\end{equation}
+$h(\xvec)$ is the measurement function defined by the
+sensor types and the locations in the network.
+Vector $\zvec$ above
+includes standard types of measurements such as branch power
+flows, and power injections \cite{4538401}.%\textcolor{red}{voltage magnitudes,} 
+The specific
+forms and parameters of \eqref{eq:ac_model} with different levels of modeling
+details can be found in \cite{Abur_Gomez_book} ch. 2.
+The measurement errors are assumed stochastic and the following properties of these are usually being assumed: Gaussian probability distribution, zero mathematical expectation values and mutual independence \cite{4538401}. Therefore, Equation \eqref{eq:ac_model} can be solved giving the most likely values of the state variables based on the available measurements.
+
+Since the measurement error expectation values have been assumed to be zero, the most likely estimation in this case \cite{Abur_Gomez_book} corresponds to the states minimizing the following objective function:
+\begin{equation}
+    J=(\zvec-h(\xvec))^T\Rmat^{-1}(\zvec-h(\xvec)).
+\end{equation}
+%The weights $W_{ii}$ are inversely proportional to the measurement error variance $W_{ii}=\frac{1}{\sigma_i^2}$.
+Minimum of $J$ can be determined using the first order optimality conditions \begin{equation}\label{eq:condition}
+g(\xvec)\define\nabla_{\xvec} J=-\Hmat^{T}(\xvec^{(k)})\cdot \Rmat^{-1}\cdot(\zvec-h(\xvec^{(k)}))=0,
+\end{equation} 
+where $\nabla_{\xvec} J\in\mathbb{R}^{(2N-1)\times 1}$
+is the gradient of $J$.
+Expanding $g(\xvec)$ in Taylor series around $\xvec^{(k)}$ and neglecting the higher order terms, we obtain:
+\begin{equation}\label{eq:condition2}
+    g(x^{(k)})+\frac{\partial g(x^{(k)})}{\partial x}(x-x^{(k)})=0.
+\end{equation}
+
+
+Eq. \eqref{eq:condition2} can be iteratively solved using the Newton-Raphson method:
+
+% Thus, the Gauss-Newton iterative solution scheme can be employed to find $\xvec$ satisfying \eqref{eq:condition}. Proceeding with rearrangements leads to the formulation known as Normal equations:
+% \begin{equation}\label{eq:iteration_step}
+%     G(\xvec^{(k)})\Delta \xvec^{(k+1)}=H^{T}(\xvec^{(k)})\cdot \Rmat^{-1}\cdot(\zvec-h(\xvec^{(k)})),
+% \end{equation}
+
+\begin{equation}\label{eq:iteration_step}
+    \xvec^{(k+1)}=\xvec^{(k)}+G(\xvec^{(k)})^{-1}\Hmat^{T}(\xvec^{(k)})\cdot \Rmat^{-1}\cdot(\zvec-h(\xvec^{(k)})),
+\end{equation}
+where\begin{itemize}
+    \item $G(\xvec)=\Hmat^T(\xvec)\Rmat^{-1}\Hmat(\xvec)$  is the Hessian matrix of $J$ which is also called the gain matrix.
+    % \item $\Delta\xvec^{(k+1)}$ is the update of the solution at iteration $k$, so $\xvec^{(k+1)}=\xvec^{(k)}+\Delta\xvec^{(k+1)}$.
+\item $\xvec^{(k+1)}$ is the update of the solution at iteration $k$.
+    \item $\Hmat(\xvec)=\frac{\partial h(\xvec)}{\partial\xvec}$ is measurement Jacobian.
+\end{itemize}
+Solving this equation for $\Delta\xvec^{(k+1)}\define \xvec^{(k+1)}-\xvec^{(k)}$ and iterating until the required accuracy $\varepsilon$ is reached, i.e. $\Delta\xvec^{(k+1)}\leq\varepsilon$, one will obtain the solution of state estimation.
+%%%%%%%%%%%%%%% %%%%%%%%%%%%%%%%%%%%%
+\subsection{Observability analysis}
+% Observability analysis ensures that a state estimate can
+% be obtained using the set of measurements received at the last measurement
+% scan.
+A unique solution for $\Delta \xvec$ can be calculated if $G(\xvec)$ evaluated at $\xvec_0$ is non-singular
+or equivalently if $\Hmat(\xvec)$ evaluated at $\xvec_0$ has full column rank, i.e. $\text{rank}[\Hmat(\xvec)] = n$, where $n$ is the
+total number of states \cite{Abur_Gomez_book}, Ch.4.6.
+%%%%%%%%%%%%%%%%%%%%   %%%%%%%%%%%%%%%%%%
+\subsection{GSP properties of the voltages magnitude signal}
+In this section, we demonstrate the smoothness of the voltages magnitude signal in the graph spectrum domain for  the IEEE test case systems \cite{iEEEdata} under normal operation conditions and where the Laplacian matrix is set to be the nodal admittance matrix, as defined in \eqref{L_is_B}.
+That is, by using the smoothness defined in \eqref{eq:Dirichlet energy}-\eqref{smothness_full}, we show that 
+ \begin{equation}
+\label{eq:smothness_full_v}
+{\mathcal{E}}_{\Lmat}(\vvec)=
+{\vvec^T}\Lmat\vvec\leq\varepsilon,
+ \end{equation}
+ where $\vvec\define[|v|_1 ,\dots,|v|_N]^T$ vector of bus voltage magnitude, and $\varepsilon$ is small relative to the other parameters in the system.
+ %vector of bus voltage phase angles
+\subsubsection{Experimental validation in IEEE  systems}
+First, in Fig. \ref{fig40}
+we compare between 
+the normalized  voltages magnitude vector, $\frac{\vvec}{||\vvec||}$ and its GFT calculated   by using \eqref{GFT},
+$\frac{\tilde{\vvec}}{||\tilde{\vvec}||}$,   versus bus or spectral indices, for the IEEE 30-bus system, IEEE 57-bus system, and IEEE 118-bus system \cite{iEEEdata}.
+For the sake of clarity,
+the vectors of the IEEE 118-bus system in Fig.  \ref{fig40} have been decimated by a factor of $3$. It can be seen that most of the energy of the state signal is concentrated in the low graph frequencies region and thus, we can conclude that the {\bf{state vector}} is a smooth signal  as defined in  \eqref{eq:smoothness_def_GFT}. 
+% \vspace{-0.45cm}
+% 		\begin{figure}[htb]
+% 		\begin{center}
+% 		\centering\includegraphics[width=6.4cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_v_gft.eps}
+%   \caption{The voltages magnitude vector (top) and its GFT (bottom) for IEEE 57-bus system.}
+% 		\label{fig40}	
+% 		\end{center}
+% 	\end{figure}
+% 		\begin{figure}[htb]
+% 		\begin{center}
+% 		\centering\includegraphics[width=6.4cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_v_gft.eps}
+%   \caption{The voltages magnitude vector (top) and its GFT (bottom) for IEEE 118-bus system.}
+% 		\label{fig41}	
+% 		\end{center}
+% 	\end{figure}
+	\begin{figure*}[hbt]
+\centering
+\subfloat{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_v_gft.eps}\label{fig:gft_v_30}}\\
+\subfloat{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_v_gft.eps}\label{fig:gft_v_57}}\\
+\subfloat{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_v_gft.eps}\label{fig:gft_v_118}}
+\caption{The voltages magnitude vector (top) and its GFT (bottom) for IEEE 30-bus system (first), IEEE 57-bus system (second), and IEEE 118-bus system (third).}
+    \label{fig40}
+\end{figure*}
+
+
+Second, we validate experimentally that the voltages magnitude vector, $\vvec$, is significantly smoother than the power vector, $\zvec_{\text{bus}}$, by comparing their associated normalized Dirichlet energy, $\frac{{\mathcal{E}}_{\Lmat}(\vvec)}{||\vvec||^2}$ and  $\frac{{\mathcal{E}}_{\Lmat}(\zvec_{\text{bus}})}{||\zvec_{\text{bus}}||^2}$, for typical
+ IEEE systems.
+The 
+ results of this comparison are presented in Table \ref{tabSmooth_v}, where   the Laplacian matrix, $\Lmat=\Bmat$, the states, and the power data are  taken from   \cite{iEEEdata}.
+ It can be seen that the states are much smoother than the power injection  vectors. This result is reasonable since the phase differences between connected buses are   small under normal conditions \cite{Giannakis_Wollenberg_2013}, while the power may be very different since any generator/load injects  different power to the system.
+\begin{table}[hbt]
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\text{}&\multicolumn{5}{|c|}{\textbf{IEEE test-case system}} \\
+\cline{2-6} 
+Measure & \textbf{\textit{14-bus}}& \textbf{\textit{30-bus}}& \textbf{\textit{57-bus}}& \textbf{\textit{118-bus}}& \textbf{\textit{300-bus}} \\
+%\hline
+%$\tau$ &4.1 &8.1 &13.8 &33 & -\\
+\hline
+$\frac{{\mathcal{E}}_{\Lmat}(\vvec)}{||\vvec||^2}$ &0.0036 &0.0022 &0.008 &0.0082 & 0.0199\\
+\hline
+$\frac{{\mathcal{E}}_{\Lmat}(\zvec_{\text{bus}})}{||\zvec_{\text{bus}}||^2}$ &16.4079 & 18.3307 & 50.8035 & 56.1047 & 138.8024 \\
+\hline
+\end{tabular}
+\caption{Normalized smoothness values of IEEE  systems.} 
+%and thresholds, $\tau$, associated with p-value of $0.01$.  }
+\label{tabSmooth_v}
+\end{center}
+\vspace{-0.75cm}
+\end{table}
+
+
+\subsection{State estimation}
+In order to do state estimation in unobservable systems, we incoperate the smoothness constraint.
+Thus, the GSP-AC estimator is defined by
+\beqna\label{eq:Smooth_wls_ac}
+\hspace{-0.2cm}\hat{\xvec}{}^{\text{GSP-AC}}\hspace{-0.1cm}=\hspace{-0.1cm}\arg\min_{{{\xvec}\in \mathbb{R}^{N}}} (\zvec_{\mathcal{S}}-h(\xvec))^T\Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-h(\xvec))\nonumber\\
+{\text{such that }} 1)~{\thetavec}_{\bar{\mathcal{V}}}^T {\Lmat}_{\bar{\mathcal{V}}}  {\thetavec}_{\bar{\mathcal{V}}} \leq \varepsilon {\text{ and }} 2)~{\vvec}^T {\Lmat}  {\vvec} \leq \varepsilon.
+\eeqna
+The problem of finding the GSP-AC estimator can be reformulated  as 
+\beqna\label{eq:smooth_wls_ac_L}
+\hspace{-0.2cm}\hat{\xvec}{}^{\text{GSP-AC}}\hspace{-0.1cm}=\hspace{-0.1cm}\arg\min_{{{\xvec}\in \mathbb{R}^{2N-1}}} (\zvec_{\mathcal{S}}-h(\xvec))^T\Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-h(\xvec))\nonumber\\
+{\text{such that }} \xvec^T \bar{\Lmat}  {\xvec} \leq \varepsilon,\hspace{4cm}
+\eeqna  
+where \begin{equation}\label{eq:def_L_bar}
+    \bar{\Lmat}\define\begin{pmatrix}\Lmat_{\bar{\nu}} & \zerovec \\ \zerovec & \Lmat \end{pmatrix}.
+\end{equation}
+Then,
+by using the Karush-Kuhn-Tucker (KKT) conditions \cite{Boyd_2004}, the minimization problem in \eqref{eq:Smooth_wls_ac} can be replaced by the following regularized optimization problem 
+(see, e.g. pp. 17-19 in \cite{vanwieringen2020lecture}):%p. 63 in \cite{Hastie2009Friedman},   
+\beqna\label{eq:min_pro}
+\hat{\xvec}{}^{\text{GSP-AC}}=\hspace{-0.1cm}\arg\min_{{{\xvec}\in \mathbb{R}^{2N-1}}}J(\xvec),
+\eeqna
+where \begin{equation}
+J(\xvec)\define(\zvec_{\mathcal{S}}-h(\xvec))^T\Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-h(\xvec))+\mu{\xvec}^T \bar{\Lmat}  {\xvec}.
+\end{equation}
+The term ${\xvec}^T \bar{\Lmat}  {\xvec}$ is a regularization term, which is based on the smoothness from \eqref{eq:smooth_reduce},\eqref{eq:smothness_full_v}.
+The parameter $\mu\geq 0$ is a Lagrange multiplier,  which is a tuning parameter that replaces $\varepsilon$ as a regularization parameter and is its tunning is similar to the linear case which discussed in  Subsection \ref{subsec;remarks}.
+If the system is unobservable based on the sensors at $\mathcal{S}$, then,  we have to choose $\mu>0$.
+Thus, the Newton-Raphson iterative solution scheme can be employed to find $\xvec$ satisfying \eqref{eq:condition}. Proceeding with rearrangements of \eqref{eq:min_pro} leads to the formulation known as Normal equations:
+\begin{equation}\label{eq:gauss_newton_iteration}
+    (G(\xvec^{(k)})+\mu\bar{\Lmat})\Delta\xvec^{(k+1)}=\Hmat^{T}(\xvec^{(k)})\cdot \Rmat^{-1}\cdot(\zvec_{\mathcal{S}}-h(\xvec^{(k)}))+\mu\bar{\Lmat}\xvec^{(k)},
+\end{equation}
+where all the matrices and vectors defined after \eqref{eq:iteration_step}.
+% Other way to write the iteration equation from \eqref{eq:iteration_step}:
+% \begin{equation}
+%     \xvec^{(k+1)}= \xvec^{(k)}+G(\xvec^{(k)})^{-1}H^{T}(\xvec^{(k)})\cdot \Wmat\cdot[\zvec-h(\xvec^{(k)})],
+% \end{equation}
+This can be written equivalently as:
+\begin{equation}\label{eq:gauss_newton_iteration_2}
+    \xvec^{(k+1)}=(\Imat+\mu\bar{\Lmat})\xvec^{(k)}+(G(\xvec^{(k)})+\mu\bar{\Lmat})^{-1}\cdot \Hmat^{T}(\xvec^{(k)})\cdot \Rmat^{-1}\cdot(\zvec_{\mathcal{S}}-h(\xvec^{(k)})).
+\end{equation}
+\begin{algorithm}[hbt]
+	\textbf{Input:}{\\ 1) Laplacian matrix, $\Lmat$\\
+2) stopping parameter, $\xi$\\ 3) Noise covariance matrix, $\Rmat$\\4)  Regularization parameter, $\mu$}\\ 5) Measurements vector $\zvec$ \\ 6) The measurements function $h(\cdot)$
+	\newline\textbf{Output:}{ Solution for the state estimation, $\xvec$}
+	\begin{algorithmic}[1]
+	\item Initialize the state vector $\xvec^{(0)}$, typically all bus voltages are assumed to be $1.0$ per unit and in phase with each other and the iteration, $i=0$
+		 \item \textbf{Do:}
+		 \begin{enumerate}
+		  %   \item Calculate the gain matrix, $\Gmat(\xvec^{(i)})+\mu\bar{\Lmat}$.
+% 	 \item Calculate the right hand side of \eqref{eq:gauss_newton_iteration_2}
+\item Calculate the right hand side of \eqref{eq:gauss_newton_iteration_2} for $\xvec^{(i+1)}$
+%  \item Decompose $\Gmat(\xvec^{(i)})+\mu\bar{\Lmat}$ and solve for $\Delta\xvec^{(i)}$
+%  \item  Update the state vector, $\xvec^{(i+1)}=\xvec^{(i)}+\Delta\xvec^{(i)}$, and the iteration, $i\leftarrow i+1$		 
+\item  Calculate $\Delta\xvec^{(i+1)}=\xvec^{(i+1)}-\xvec^{(i)}$
+\item Update the iteration, $i\leftarrow i+1$	
+ \end{enumerate} 
+	\item\textbf{While: }{$|\Delta\xvec^{i}|<\xi$}
+	\item 	Update the state vector: $\xvec=\xvec^{(i)}$
+	\end{algorithmic}
+	\caption{{Iterative solution of the WLS State Estimation} \label{Algorithm2}}
+\end{algorithm} 
+\vspace{-0.5cm}

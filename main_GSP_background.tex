@@ -1,0 +1,224 @@
+%%%%%%%%%% Background %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Background and Model}
+\label{sec; Background}
+In this chapter, 
+we first present the background on the theory of GSP in Section \ref{GSP_sec}.
+Then, we present the considered power-flow 
+measurement model 
+in Section \ref{DCmodel_sec}.
+Finally, we describe the
+state estimation, network observability, and bad-data detection for this model in Section \ref{PSSE_sec}. 
+
+
+
+%%%%%%%%%%%%%%
+\section{Background: GSP framework}
+\label{GSP_sec}
+Let ${\mathcal{G}}({\mathcal{V}},\xi)$ be a general undirected  weighted graph,
+where ${\mathcal{V}}=\{1,\ldots,N\}$ and ${\xi}=\{1,\ldots,P\}$ are the sets of nodes and edges, respectively.
+The matrix $\Wmat\in{\mathbb{R}}^{N\times N}$ is the weighted adjacency matrix of the graph $\mathcal{G}({\mathcal{V}},\xi)$, where $W_{k,n}$ denotes the weight of the edge between node $k$ and node $n$.
+We assume  that $W_{k,n}\geq 0$ and that
+$W_{k,n}= 0$ if no  edge exists between $k$ and $n$.
+The graph Laplacian matrix is defined as 
+\begin{equation}
+\label{L_def}
+\displaystyle L_{k,l} = \begin{cases}
+	\displaystyle \sum\nolimits_{n=1}^N  W_{k,n},& k = l \\
+  \displaystyle  -W_{k,l},& {\text{otherwise}} 
+\end{cases},~~~k,l=1,\ldots,N.
+\end{equation}
+For example, the weighted adjacency matrix and the Laplacian matrix of the graph in Figure \ref{fig_general_graph} given that all its weights are equal to $1$, are 
+\beqna
+\Wmat=\begin{bmatrix}0 & 1 & 0 & 0 & 1\\
+1 & 0 & 1 & 1 & 1\\
+0 & 1 & 0 & 1 & 0\\0 & 1 & 1 & 0 & 1\\1 & 1 & 0 & 1 & 0\end{bmatrix} 
+ \text{, and }
+\Lmat=\begin{bmatrix}2 & -1 & 0 & 0 & -1\\
+-1 & 4 & -1 & -1 & -1\\
+0 & -1 & 2 & -1 & 0\\0 & -1 & -1 & 3 & -1\\-1 & -1 & 0 & -1 & 3\end{bmatrix},
+\eeqna
+respectively.
+		\begin{figure}[hbt]
+		\begin{center}
+		\centering\includegraphics[width=0.5\textwidth]{general_figs/undirectedgraph.png}
+	%	\vspace{-0.35cm}
+		\caption{Example of an undirected graph with $5$ nodes and $7$ edges \cite{geeks_for_geeks}.}
+		\label{fig_general_graph}	
+		\end{center}
+	\end{figure}
+
+The Laplacian matrix, $\Lmat$, is a real and positive semidefinite matrix with the  eigenvalue-eigenvector decomposition
+ \begin{equation}
+\Lmat = \Vmat\Lambdamat \Vmat^T,   \label{SVD_new_eq}
+ \end{equation}
+
+where the columns of $\Vmat$ are the eigenvectors of $\Lmat$, $\Vmat^{-1}=\Vmat^T$, and $\Lambdamat \in {\mathbb{R}}^{N \times N}$ is a diagonal matrix consisting of the ordered eigenvalues of 
+$\Lmat$: $0= \lambda_1 < \lambda_2 \leq \ldots \leq \lambda_N $. 
+%We assume that ${\mathcal{G}}({\mathcal{V}},\xi)$ is a connected graph, and thus, $\lambda_2\neq0$ \cite{Newman_2010}.
+By analogy to the  frequency of signals in DSP,
+ the Laplacian eigenvalues,
+$\lambda_1,\ldots,\lambda_N$, can be interpreted as the graph frequencies, and the eigenvectors in
+$\Vmat$  can be interpreted as the corresponding graph frequency components.
+Together, they define the spectrum of the graph ${\mathcal{G}}({\mathcal{V}},\xi)$ \cite{Shuman_Ortega_2013}.
+
+
+A graph signal is a function that resides on a graph, assigning a scalar value to each node, which is 
+an $N$-dimensional vector in our case.
+The GFT of a graph signal $\avec$  with respect to (w.r.t.) the graph ${\mathcal{G}}({\mathcal{V}},\xi)$ is defined as  \cite{Shuman_Ortega_2013,Sandryhaila_Moura_2013}:
+ \begin{equation}
+\label{GFT}
+\tilde{\avec}\triangleq \Vmat^{-1}\avec.  
+ \end{equation}
+  Similarly,  the inverse GFT is obtained by left multiplication of a vector by $\Vmat$.
+The Dirichlet energy of a graph signal, $\avec$, w.r.t. a graph is defined as 
+\beqna
+{\mathcal{E}}_{\Lmat}(\avec)\define {\avec^T}\Lmat\avec &=&\frac{1}{2} \mathop \sum \nolimits_{k=1}^N\sum\nolimits_{n=1}^N W_{k,n}\big(a_k - a_n\big)^2
+\label{eq:Dirichlet energy}\\
+&=&\sum\nolimits_{k=1}^N\lambda_k\tilde{a}_k^2,\label{eq:smoothness_def_GFT}
+\eeqna where  the second equality is obtained by substituting  \eqref{L_def} and the last equality is obtained 
+by substituting \eqref{SVD_new_eq} and \eqref{GFT}, in which 
+ $\lambda_k$ is the $k$th eigenvalue of the Laplacian matrix, $\Lmat$.
+The Dirichlet energy from \eqref{eq:Dirichlet energy} and \eqref{eq:smoothness_def_GFT} is a smoothness measure, which is used in graphs to quantify changes w.r.t. the variability that is encoded by the weights of the graph \cite{Shuman_Ortega_2013}.
+A graph signal, $\avec$, is smooth if
+ \begin{equation}
+\label{smothness_full}
+{\mathcal{E}}_{\Lmat}(\avec)\leq\varepsilon,
+ \end{equation}
+where $\varepsilon$ is small in accordance with the specific application  \cite{Shuman_Ortega_2013}.
+It can be seen that the smoothness condition in \eqref{smothness_full}  requires connected nodes to have similar values (according to \eqref{eq:Dirichlet energy}) and  forces the graph spectrum of the graph signal to be concentrated in the small eigenvalues region (according to \eqref{eq:smoothness_def_GFT}).
+Since $\vvec_1=\frac{1}{\sqrt{N}}\onevec$ is always an  eigenvector of the Laplacian matrix, and is associated with the smallest eigenvalue $\lambda_1=0$, it can be seen that imposing $\varepsilon=0$ in \eqref{smothness_full} implies that the state signal is a constant vector, i.e. $\avec=c\onevec$. 
+At the other extreme, since $\frac{\avec^T\Lmat\avec}{\avec^T\avec}\leq \lambda_N$, then $\varepsilon >\lambda_N||\avec||_2^2$ does not impose any restriction on $\avec$   \cite{drayer2018detection,drayer2019detection}.
+
+% \section{Graph filters}\label{Smooth graph filter}
+A graph filter  is a function $\psi(\cdot)$ applied to a graph shift operator (GSO)
+that allows an eigendecomposition as follows (where here we use the GSO given by $\Lmat$) \cite{8347162}:
+\begin{equation}\label{graph_filter} \psi(\Lmat)\define\Vmat{\text{diag}}(\psi(\lambda_1),\dots,\psi(\lambda_{N}))\Vmat^T,\end{equation}
+  where   $\psi(\lambda)$ is the graph  filter  frequency response  at the graph frequency $\lambda$. 
+
+A graph filter applied on a graph signal is a linear operator   that satisfies the following \cite{8347162}:
+\begin{equation}
+\label{a_out_a_in}
+   \avec_{out}=\psi(\Lmat)\avec_{in},
+\end{equation}
+where $ \avec_{out}$ and $\avec_{in}$ are the output and input graph signals, and
+  $\psi(\lambda_n)$ is the graph  filter  frequency response  at the graph frequency $\lambda_n$, $n=1,\ldots,N$.
+  
+The graph Fourier transform \eqref{GFT} allows us to characterize the effect of a filter on the frequency content of an input signal.
+As follows from \eqref{GFT}, \eqref{graph_filter}, and \eqref{a_out_a_in},
+\beqna\label{frequency_response}
+\tilde{\avec}_{out}=\psi(\Lambdamat)\tilde{\avec}_{in}.
+\eeqna
+  
+  
+  
+  
+Low-pass graph filters of order $K$ are defined as follows \cite{Rama2020Anna}.
+%%%%%%%
+\begin{definition}\label{def_LPF}
+The graph filter 
+ $\psi(\Lmat)$
+is a  low-pass graph filter of order $K$
+with a cutoff frequency at $\lambda_K$ 
+if  $\eta_K<1$, where 
+\begin{equation}
+\label{eta_k_def}
+    {\eta}_{k}\define \frac{\max\{\vert{\psi}({\lambda}_{k+1})\vert,\ldots,\vert{\psi}({\lambda}_{N})\vert\}}{\min\{\vert{\psi}({\lambda}_{1})\vert,\ldots,\vert{\psi}({\lambda}_{k})\vert\}},~ k=1,\ldots,N-1.
+\end{equation}
+\end{definition}
+This definition implies that if $\eta_K<1$, then
+ most of the energy of the graph filter is concentrated in the first $K$ frequency
+bins of the graph filter \cite{Rama2020Anna}. 
+Hence, the graph filter is a  low-pass graph filter of order $K$ even if there exist $k>K$ such that $\eta_k>1$.
+The ratio $\eta_1$ quantifies the strength of the low-pass graph filter. 
+Upon
+passing a graph signal through $\Vmat {\text{diag}}(\psi(\lambda_1),\dots,\psi(\lambda_{N})) \Vmat^T$, the high-frequency
+components (related to graph frequencies greater than $\lambda_K$) are attenuated relative to the low-frequency components (related to graph frequencies
+lower than $\lambda_K$).
+%by a factor that is
+%less than or equal to $\eta_k$. 
+%Using this definition, the ideal $k$-low pass
+%graph filter, with the transfer function as $\psi(\lambda) = 1,~\lambda\neq \lambda_k$ and zero otherwise, has the ratio $\eta_k = 0$.
+Thus, as long as the input of the filter is a ``well-behaved" excitation and does not possess strong high-pass components, the output signal is a $K$-low-pass graph signal \cite{Rama2020Anna}, and, thus, a {\em{smooth}} graph signal for a small $K$, as defined in  \eqref{smothness_full}.
+In Appendix \ref{appendix_condition_num}, we show the relation between this definition and the condition number of the matrix $\psi(\Lmat)$.
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%this is the only change from the original background in "power systems state estimation in unobservable power systems via graph signal processing"
+%%%%%%%%%%%  smooth graph filters %%%%%%%%%%
+In Chapter \ref{chapter_identify_smooth_graph_signals}, we consider smooth graph filters.
+Table \ref{FT}, which contains equations \eqref{GMRF filter}-\eqref{eq_cov_diffusion},  from \cite{shaked2021identification} presents smooth graph filters that are commonly used in the GSP and network science literature.
+\begin{table}[hbt]
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+% \text{}&\multicolumn{3}{|c|}{\textbf{IEEE test-case system}} \\
+% \cline{2-6} 
+Graph Filter &  $\psi(\lambda)$ &{Covariance matrix of $\avec_{\rm{out}}$ for } \\ & & {input  $\avec_{\rm{in}}$ with covariance matrix $\Imat$  }  \\
+\hline
+ Gaussian Markov random field (GMRF) & & \\ with a Laplacian precision matrix  & {\parbox{0.15\textwidth}{\begin{equation}\label{GMRF filter}
+ \begin{cases}\frac{1}{\sqrt{\lambda}} \quad &\lambda\neq0\\
+    0 \quad& \lambda=0\end{cases}\end{equation}}}& {\parbox{0.15\textwidth}{\begin{align}\label{eq_cov_GMRF}
+ \Lmat^\dagger\end{align}}} \\
+  \hline 
+  Regularized Laplacian by& & \\ Tikhonov Regularization  &  {\parbox{0.15\textwidth}{\begin{equation}\label{Tikhonov filter}\frac{1}{1+\alpha\lambda},~\alpha>0 \end{equation}}}   & {\parbox{0.15\textwidth}{\begin{align}\label{eq_cov_tikhonov}
+ (\Imat+\alpha\Lmat)^{-2}\end{align}}} \\
+  \hline
+  Heat Diffusion Kernel & {\parbox{0.15\textwidth}{\begin{equation}\label{diffusion filter}\exp{(-\tau\lambda}),~\tau>0\end{equation}}} & 
+  {\parbox{0.15\textwidth}{\begin{align}\label{eq_cov_diffusion}
+ \exp{(-2\tau\Lmat})\end{align}}} \\
+\hline
+\end{tabular}
+\caption{Examples of commonly-used smooth graph filters.} 
+%and thresholds, $\tau$, associated with p-value of $0.01$.  }
+\label{FT}
+\end{center}
+\vspace{-0.75cm}
+\end{table}
+To demonstrate the effect of the filters from Table \ref{FT} on the frequency content of an input signal, we illustrate in Figures \ref{fig_GMRF_filter}-\ref{fig_diffusion} the output signal that obtained by applying \eqref{GMRF filter},\eqref{Tikhonov filter}, and \eqref{diffusion filter} on $\tilde{\avec}_{in}=\onevec$, as defined in \eqref{frequency_response}. To compare with, in Figure \ref{fig_all_pass_filter}, we also illustrate the frequency content of the output of the all-pass filter, $\psi(\Lmat)=\Imat$.
+It can be seen that for the GMRF filter, the Tikhonov regularization filter, and the heat diffusion kernel filter, the high-frequency components are attenuated relative to the low-frequency components. In contrast, there is no change in all the frequency components after applying the all-pass filter.
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/GMR_filter.eps}\label{fig_GMRF_filter}}
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/tikhinov_filter.eps}\label{fig_tikhi}}
+\caption{ The GFT of the input signal (top) and of the output signal (bottom) for $\psi(\Lmat)=(\Lmat^{0.5})^{\dagger}$ (a), and
+$\psi(\Lmat)=(\Imat+\Lmat)^{-1}$ (b).}
+\end{figure*}
+
+
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/diffusion_filter.eps}\label{fig_diffusion}}
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/all_pass_filter.eps}\label{fig_all_pass_filter}}
+\caption{ The GFT of the input signal (top) and of the output signal (bottom) for $\psi(\Lmat)=\exp(-\Lmat)$ (a), and
+$\psi(\Lmat)=\Imat$ (b).}
+\end{figure*}
+
+In the following, we use the formal definition of smooth graph filters from our previous work in  \cite{shaked2021identification}, which states that the expected Dirichlet energy  of the output graph signal is lower than that  of the input graph signal.
+\begin{definition}\label{smoothdef}
+Let the elements of the input graph signal, $\avec_{\text{in}}$, be independent and identically distributed (i.i.d.)  
+ zero-mean Gaussian random variables. Then, $\psi(\cdot)$ from  \eqref{graph_filter} is
+a smooth graph filter if 
+ \beqna\label{SGF}
+     \frac{{\rm{E}}[{\mathcal{E}}_{\Lmat}(\avec_{\text{out}})]}{{\rm{E}}[{\mathcal{E}}_{\Lmat}(\avec_{\text{in}})]}<1,
+ \eeqna
+ where the Dirichlet energy, ${\mathcal{E}}_{\Lmat}(\cdot)$, is defined in (\ref{eq:Dirichlet energy})
+ and  $\avec_{\text{out}}$ is given in \eqref{a_out_a_in}.
+\end{definition}
+
+By using (\ref{eq:Dirichlet energy}), it can be verified that smoothness according to Definition \ref{smoothdef} is satisfied for the graph filters in (\ref{Tikhonov filter}) and (\ref{diffusion filter}).
+In addition, 
+for the GMRF graph filter from (\ref{GMRF filter}), 
+\eqref{SGF} holds
+under the assumption that the Laplacian matrix satisfies $\text{Tr}(\Lmat)>1$. Smooth graph signal corresponds to slow variations within the neighboring/connected vertices \cite{Shuman_Ortega_2013,dakovic}.
+Similarly, it can be shown that these filters are low-pass graph filters according to Definition \ref{def_LPF}.
+Since the filters from \eqref{Tikhonov filter} and \eqref{diffusion filter} are monotonically decreasing functions, i.e. $\psi(x_1)<\psi(x_2),~\forall x_1<x_2$, then $\eta_k<1, ~\forall k\in\{1,\ldots,N-1\}$ and these graph filters are low-pass graph filters of order $K$, $K\in\{1,\ldots,N-1\}$.
+The GMRF is also a low-pass graph filters of order $K$, $K\in\{1,\ldots,N-1\}$, full derivation can be found in \cite{Dabush2021Routtenberg}. 
+Definition \ref{smoothdef} is  consistent  with  the definition of smooth signals from a probabilistic generative distribution in \cite{Dong_Vandergheynst_2016}. The authors in \cite{Dong_Vandergheynst_2016} 
+proposed that smooth signals can be generated from a colored Gaussian distribution, \begin{equation}
+    \xvec\sim\mathcal{N}(\avec,\Lmat^{\dagger}),
+\end{equation}
+where $\avec$ is a smooth graph signal and $\Lmat^{\dagger}$ is the square of the GMRF, which is smooth graph filter by Definition \ref{smoothdef}. 
+The above assumptions on $\xvec$ imply that the energy of the signal tends to lie mainly in the low-frequency components; therefore, it promotes the smoothness of the graph signal \cite{Dong_Vandergheynst_2016,Vassilis_2016}.

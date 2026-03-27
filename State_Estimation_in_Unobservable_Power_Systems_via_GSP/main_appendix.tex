@@ -1,0 +1,39 @@
+\chapter{Derivation of the CRB for state estimation in power systems}
+% \begin{figure*}[t]
+%   \centering
+%   \subcaptionbox{IEEE30}[.3\linewidth][c]{%
+%     \includegraphics[width=5cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30.eps}}\quad
+%   \subcaptionbox{IEEE57}[.3\linewidth][c]{%
+%     \includegraphics[width=5cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57.eps}}\quad
+%   \subcaptionbox{IEEE118}[.3\linewidth][c]{%
+%     \includegraphics[width=5cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118.eps}}
+%   \caption{The state vectors and their GFT for different IEEE systems.}
+% \end{figure*}\label{fig30}
+In this section we derive the CRB on the MSE of the GSP-WLS estimator in \eqref{MSE_bound} from \eqref{CRB2}.
+% The CRB on the MSE  of the estimators with the same bias as the GSP-WLS estimator is given by
+% \beqna\label{CRB2.1}
+% {\text{CRB}}({\mathcal{S}})=
+% \text{Tr}\Big(\tilde{\Kmat}(\mathcal{S},\mu)\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}})}^{\dagger}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\tilde{\Kmat}^T(\mathcal{S},\mu)\Big).
+% \eeqna
+By substituting the definition of $\tilde{\Kmat}(\mathcal{S},\mu)$ from \eqref{estimator_matrix} we get
+\beqna\label{CRB2.2}
+{\text{CRB}}({\mathcal{S}})=
+\text{Tr}\Big((\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}+\mu\Lmat_{\bar{\mathcal{V}}})^{-1}\hspace{9cm}\nonumber\\
+\times\underbrace{\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}})}^{\dagger}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}}_{=\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}}((\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}+\mu\Lmat_{\bar{\mathcal{V}}})^{-1})^T\Big).
+\eeqna
+From the pseudo-inverse property, $\Amat=\Amat\Amat^{\dagger}\Amat$, and the non-singularity of $\Rmat_{\mathcal{S}}$, i.e. $\Imat=\Rmat_{\mathcal{S}}\Rmat_{\mathcal{S}}^{-1}$, we obtain 
+\beqna\label{CRB2.3}
+{\text{CRB}}({\mathcal{S}})=
+\text{Tr}\Big(\underbrace{(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}+\mu\Lmat_{\bar{\mathcal{V}}})^{-1}
+\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}}_{=\Kmat}\Rmat_{\mathcal{S}}\underbrace{\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}((\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}+\mu\Lmat_{\bar{\mathcal{V}}})^{-1})^T}_{=\Kmat^T}\Big).
+\eeqna
+By replacing the definition of $\tilde{\Kmat}(\mathcal{S},\mu)$ from \eqref{estimator_matrix} with $\tilde{\Kmat}(\mathcal{S},\mu)$ we get
+\begin{equation}
+    {\text{CRB}}({\mathcal{S}})= \text{Tr}\big(\tilde{\Kmat}(\mathcal{S},\mu)\Rmat_{\mathcal{S}}\tilde{\Kmat}^T(\mathcal{S},\mu)\big).\label{MSE_bound.1}
+\end{equation}
+
+% \section{Future research}
+% The GSP techniques we have described are for transmission systems, focused on extracting information from a static signal of the supervisory control and
+% data acquisition (SCADA) measurements on a static nodal admittance matrix.
+% Some clear extensions of this framework include: 1) expand to distribution systems. 2) combine the traditional SCADA and PMU measurements; 3) considering time series of data on each node in a graph; 4) considering a topology change in the underlying graph.
+% We plan to extend the methods we have developed to cases where there are a number of past samples and to combine the traditional SCADA and PMU measurements. We also plan to expand the tools we have developed for transmission systems to distribution systems as well.

@@ -1,0 +1,504 @@
+\chapter{Identifying Smooth Graph Signals}\label{chapter_identify_smooth_graph_signals}
+% \section{Smoothness Detector}\label{sub_smooth_detect}
+In this chapter, we consider the problem of detecting smooth graph signals.
+In Section \ref{sub;detectors_known_model} and \ref{sub;naive_det} we model the problem as a binary hypothesis testing, where the model is known under both hypotheses/only one hypothesis, respectively.
+In Section \ref{sec;sim} we demonstrate the meaningfulness of the proposed detectors from Chapter \ref{chapter_identify_smooth_graph_signals} on some synthetic signals, and power signals. 
+
+
+
+Our task is to identify whether a set of graph signals was generated from a smooth graph filter, i.e., if they are smooth graph signals. The observed graph signals are modeled as the filter
+outputs from $h(\Lmat)$ subjected to excitations $\{\nvec_l\}_{l=1}^M$. We have:
+$\xvec_l=h(\Lmat)\nvec_l$, where $l=1,\dots,M$,
+Formally, our task is to distinguish between the following two hypothesis:
+\beqna\label{eq:smooth_hypothesis}
+    \mathcal{H}_0: &&\text{the graph filter $h(\Lmat)$ is smooth},\nonumber\\
+    \mathcal{H}_1: &&\text{the graph filter $h(\Lmat)$ is not smooth}.
+\eeqna
+where smooth graph filter is defined in Definition \ref{smoothdef}.
+%Note that $\mathcal{H}_1$ include highpass filters where Definition 1 is not satisfied for any K ∈ {1, ..., n}, as well as lowpass filters with a higher cutoff frequency at λK, K ≥ 2.
+In this section we suggest three models to the problem, that lead to two different detectors of smooth signals: 1) all the parameters of the model under both hypothesis are known and we use the log-likelihood ratio test (LRT); 2) the model parameters are known only under $\mathcal{H}_0$, thus we use the generalize likelihood ratio test (GLRT).
+% \textcolor{red}{In this section we suggest two models to the problem, that lead to two different detectors of smooth signals. In each model, the difference between a smooth signal to a non-smooth signal is:
+% \begin{enumerate}
+% %\item A smooth signal is generated from smooth, deterministic unknown vector with uncorrelated Gaussian noise.
+% \item only in the covariance matrix of the probabilistic generative model (in both cases the mean is zero).
+% \item both in the mean and in the covariance matrix of the probabilistic generative model.
+% \end{enumerate}
+% Moreover, we suggest a non-model detector that uses the Dirichlet energy of the normalized candidate signal and is intuitively fit to the problem.
+% All the tests can be used to calibrate the threshold for some probability of false alarm or in a P-value approach, i.e the output of the test is the probability of obtaining results at least as extreme as the observed results of a statistical hypothesis test, assuming that the null hypothesis is correct. }
+
+
+%%%%%%%%%%%%%%%%%%%    subsection: Detector 1- Known Laplacian matrix     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Detectors based on known model}\label{sub;detectors_known_model}
+We assume that only under $\mathcal{H}_0$ the vectors $\{\xvec_l\}_{l=1}^M$ generated from general smooth generative model, i.e.,
+% \beqna\label{eq:smooth_hypothesis2}
+ %   \mathcal{H}_0: \xvec_{l}&=&\avec+h_{\text{s}}(\Lmat)\nvec_l+\wvec_l,\avec=\mu\onevec\nonumber\\
+ %   \mathcal{H}_1: \xvec_{l}&=&\avec+h_{\text{u}}(\Lmat)\nvec_l+\wvec_l,
+%\eeqna
+ \beqna\label{eq:smooth_hypothesis2}
+    \mathcal{H}_0: \xvec_{l}&=&h_{\text{s}}(\Lmat)\nvec_l\nonumber\\
+    \mathcal{H}_1: \xvec_{l}&=&h_{\text{u}}(\Lmat)\nvec_l,
+\eeqna
+where $h_{\text{s}}(\Lmat),h_{\text{u}}(\Lmat)$ are known.
+The distributions are:
+ %\beqna\label{eq:distrbution2}
+ %   \mathcal{H}_0: \xvec_{l}&\myeq&\mathcal{N}(\mu\onevec,h_{\text{s}}(\Lmat)^2+\sigma^2\Imat), \nonumber\\
+ %   \mathcal{H}_1: \xvec_{l}&\myeq&\mathcal{N}(\avec,h_{\text{u}}(\Lmat)^2+\sigma^2\Imat).
+%\eeqna
+ \beqna\label{eq:distrbution2}
+    \mathcal{H}_0: \xvec_{l}&=&\mathcal{N}(\zerovec,\Rmat_{\text{s}}), \nonumber\\
+    \mathcal{H}_1: \xvec_{l}&=&\mathcal{N}(\zerovec,\Rmat_{\text{u}}),
+\eeqna
+where $\Rmat_{\text{s}}\define h_{\text{s}}(\Lmat)^2$ and $\Rmat_{\text{u}}\define h_{\text{u}}(\Lmat)^2$.
+%One can see, that under $\mathcal{H}_0$ the signal tend to be smooth and under $\mathcal{H}_1$ the signal probably is not smooth.
+%First we have to estimate $\avec$ under each hypothesis.
+%The maximum likelihood estimator of $\avec$ under $\mathcal{H}_1$ is
+%\beqna\label{eq:ML_nonsmooth}
+%    \hat{\avec}_{ML|H_1}= \frac{1}{M}\sum_{l=1}^M\xvec_l.
+%\eeqna
+%Under $\mathcal{H}_0$ we get that $\avec$ canceled in the likelihood function, because $\Lmat\onevec=\zerovec$. 
+The log-likelihood function for the 
+model in \eqref{eq:distrbution2}, after removing constant terms is
+\beqna
+\label{log_trans}
+\log f(\xvec_1,\ldots,\xvec_M|\mathcal{H}_i)
+=-\frac{1}{2}
+\sum_{l=1}^M\xvec_l^T\Rmat_{i}^{\dagger}\xvec_l,
+\eeqna
+where $i=\text{s}$ and $i=\text{u}$ under $\mathcal{H}_0$ and $\mathcal{H}_1$, respectively.
+
+The use of the pseudo-inverse the log-likelihood in \eqref{log_trans} (and also the use of the pseudo-determinant in the next subsections) is since the covariance matrix in \eqref{log_trans} may be a singular matrix. For example, for the GMRF graph filter in (\eqref{eq:GMRF_filter}) from Table \ref{table:smooth_filters},
+ which is a singular matrix. More details about the use of a singular covariance matrix for the Gaussian distribution can be found in \cite{det,Andrew}.
+
+The log-likelihood ratio test:
+\beqna\label{LRT}
+    \text{LRT}(\xvec_1,\ldots,\xvec_M)
+    =\log\Big(\frac{f(\xvec_1,\ldots,\xvec_M|\mathcal{H}_1)}{f(\xvec_1,\ldots,\xvec_M|\mathcal{H}_0)}\Big)
+    =\sum_{l=1}^M\xvec_l^T\left(\Rmat_{\text{s}}^{\dagger}-\Rmat_{\text{u}}^{\dagger}\right)
+    \xvec_l\hspace{0.3cm}
+    \mathop{\gtrless}^{H_1}_{H_0}\,\gamma.
+\eeqna
+
+We tried the following options:
+\begin{table}[hbt]
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+%\text{}&\multicolumn{5}{|c|}{\textbf{C}} \\
+%\cline{2-6} 
+Covariance & \textbf{\textit{detector 1}}& \textbf{\textit{detector 2}}\\
+%\hline
+%$\tau$ &4.1 &8.1 &13.8 &33 & -\\
+\hline
+$\Rmat_{\text{s}}$  & $(\Imat+\alpha\Lmat)^{-2}$ & $\Lmat^{\dagger}$\\
+\hline
+$\Rmat_{\text{u}}$  &$\sigma^2\Imat$ &$\sigma^2\Imat$ \\
+\hline
+\end{tabular}
+\caption{Covariance matrix for the model in \eqref{eq:smooth_hypothesis2}.}
+\end{center}
+\end{table}
+
+%%%%%%%%%% Detectors with unknown parameters  %%%%%%%%%%%%%%%%%%
+\section{Detectors with unknown parameters} \label{sub;naive_det}
+In this subsection we assume that the distribution of the signal is known only under $\mathcal{H}_0$, while under $\mathcal{H}_1$ there is not any assumption on the dataset.
+ \beqna\label{eq:naive_hypothesis}
+    \mathcal{H}_0: \xvec_{l}&=&\mu\onevec+h_{\text{s}}(\Lmat)\nvec_l\nonumber\\
+    \mathcal{H}_1: \xvec_{l}&=&\avec+\Rmat^{0.5}\nvec_l
+\eeqna
+The  problem in \eqref{eq:naive_hypothesis} is a composite hypothesis testing problem since the 
+measurements depend on the unknown matrix, $\Rmat$ and $\avec$. Hence, the GLRT is a natural detector. The GLRT adopts the  hypothesis $\mathcal{H}_{1}$
+if the ratio of the likelihood functions is greater than
+a threshold, where the unknown parameters are replaced by their
+ maximum likelihood (ML) estimators (Chapter 6.4.2 in \cite{Kay_detection}). 
+ 
+ The log-likelihood function under $\mathcal{H}_0$ for the model in \eqref{eq:naive_hypothesis}, after removing constant terms,  is
+\beqna
+\label{log_like_h0}
+\log f(\xvec_1,\ldots,\xvec_M|\mathcal{H}_0)
+=\frac{M}{2}\log\left(\left|\Rmat_{\text{s}}^{\dagger}\right|_{+}\right)-\frac{1}{2}
+\sum_{l=1}^M(\xvec_l-\mu\onevec)^T\Rmat_{\text{s}}^{\dagger}(\xvec_l-\mu\onevec),
+\eeqna
+ 
+ and the log-likelihood under $\mathcal{H}_1$ after removing constant terms,  is
+\beqna\label{log-like_h1}
+   \log f(\xvec_1,\ldots,\xvec_M;\avec,\Rmat|\mathcal{H}_1)
+=\frac{M}{2}\log(\det(\Rmat^{\dagger}))-\frac{1}{2}\sum_{l=1}^{M}(\xvec_l-\avec)^T\Rmat^{\dagger}(\xvec_l-\avec).
+\eeqna
+This is well known estimation problem, it can be shown that the ML estimators of $\Rmat$ and $\avec$ are:
+\beqna\label{ML}
+   \hat{\avec}_{ML}&=&\frac{1}{M}\sum_{l=1}^{M}\xvec_l,\\\nonumber
+   \hat{\Rmat}_{ML}&=&\frac{1}{M}\sum_{l=1}^{M}(\xvec_l-\hat{\avec})(\xvec_l-\hat{\avec})^T.
+\eeqna
+Substituting $\hat{\Rmat}_{ML}$ and $\hat{\avec}_{ML}$ in the log-likelihood function under $\mathcal{H}_1$ from \eqref{log-like_h1}, and using the trace property that $\text{Tr}(\Amat\Bmat)=\text{Tr}(\Bmat\Amat)$ results in a constant contribution to the GLRT that can be ignored.
+Thus,
+the GLRT for the hypothesis-testing problem in \eqref{eq:naive_hypothesis} is:
+\beqna\label{GLRT}
+    \log\left(\frac{f(\xvec_1,\dots,\xvec_M;\hat{\avec}_{ML},\hat{\Rmat}_{ML}|\mathcal{H}_1)}{f(\xvec_1,\dots,\xvec_M|\mathcal{H}_0)}\right)=\log\left(\frac{\left|\hat{\Rmat}_{ML}^{\dagger}\right|_{+}}{\left|\Rmat_{\text{s}}^{\dagger}\right|_{+}}\right)+\frac{1}{M}\sum_{l=1}^{M}(\xvec_l-\mu\onevec)^T\Rmat_{\text{s}}^{\dagger}(\xvec_l-\mu\onevec)\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma.\hspace{0.1cm}
+\eeqna
+%In the simulations we choose $h_{\text{s}}(\Lmat)=(\Lmat^{\dagger})^{0.5}$.
+
+
+\subsubsection{Remark}
+For large data records or asymptotically (as $M\xrightarrow[]{}\infty$), when the conditions from p.205 in \cite{Kay_detection} are hold, the detection performance of the GLRT can be found quite easily. 
+From the ML property, under $\mathcal{H}_0$:
+\beqna
+\lim_{M\xrightarrow[]{}\infty}\hat{\Rmat}_{ML}|\mathcal{H}_0=h_{\text{s}}(\Lmat)^{2},
+\eeqna
+Thus, the GLRT for the hypothesis-testing problem in \eqref{eq:naive_hypothesis} is only the log-likelihood under $\mathcal{H}_0$, where all its parameters are known:
+\beqna\label{GLRT1}
+    \log\Big(\frac{f(\xvec_1,\dots,\xvec_M|\mathcal{H}_1;\hat{\avec}_{ML},\hat{\Rmat}_{ML})}{f(\xvec_1,\dots,\xvec_M|\mathcal{H}_0)}\Big)
+    =\sum_{l=1}^{M}(\xvec_l-\mu\onevec)^T\Rmat_{\text{s}}^{\dagger}(\xvec_l-\mu\onevec)\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma,
+\eeqna
+Since the asymptotic PDF under $\mathcal{H}_0$ does not depend on any unknown parameters,
+the threshold required to maintain a constant probability of false alarm can be found. This type of detector is referred to as a constant false alarm rate (CFAR) detector (p.206 in \cite{Kay_detection}).
+
+Note, that if we choose in \eqref{GLRT1} $h_{\text{s}}(\Lmat)=(\Lmat^{\dagger})^{0.5}$, i.e the GMRF, the dependency in $\mu\onevec$ is disappeared and we get the naive Dirichlet energy detector:
+\beqna\label{GLRT_dric_energy}
+T(\xvec_1,\ldots,\xvec_M)\define\sum_{l=1}^{M}\xvec_l^T\Lmat\xvec_l\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma',
+\eeqna
+In this case, the random variable $T(\xvec)|\mathcal{H}_0$ is distributed according to the central $\chi$-square distribution with $M\times(N-1)$ degrees of freedom.
+The proof can be found in Appendix \ref{Performance_Analysis}.
+% %%%%%%%%%% Detectors with unknown parameters and constraints %%%%%%%%%%%%%%%%%%
+
+% \subsection{Detectors with unknown parameters with constraint}\label{sub;detectors_unknown_cons}
+% In this subsection, we assume that the distribution of the signal under $\mathcal{H}_0$ is known similar to Subsection \ref{sub;naive_det}. Under $\mathcal{H}_1$ we assume that the data created from a general graph filter, $h(\Lmat)$, that is different from the graph filter assumed under $\mathcal{H}_0$.
+%  \beqna\label{eq:hypothesis4}
+%     \mathcal{H}_0: \xvec_{l}&=&\mu\onevec+h_{\text{s}}(\Lmat)\nvec_l\nonumber\\
+%     \mathcal{H}_1: \xvec_{l}&=&\avec+\Rmat^{0.5}\nvec_l,\Rmat=h(\Lmat)^2\neq h_{\text{s}}(\Lmat)^2,
+% \eeqna
+% where $\avec,\Rmat$ are unknown.
+%  The log-likelihood under $\mathcal{H}_1$ is identical to the log-likelihood from \eqref{log-like_h1}, with the constraint $\Rmat\neq h_{\text{s}}(\Lmat)^2$.
+% Similar to Subsection \ref{sub;naive_det}, 
+% \beqna\label{ML_a}
+%   \hat{\avec}_{ML}=\frac{1}{M}\sum_{l=1}^{M}\xvec_l.
+% \eeqna
+
+% To solve the inequality constraint for the covariance estimation, we split the constraint to two problems and search the minimum between them:
+% \beqna
+% \begin{array}{lr}
+% \hat{\Rmat}_{ML|\mathcal{H}_1}=\arg\min\limits_{i=1,2}\{ \log f(\xvec_1,\ldots,\xvec_M;\hat{\avec},\hat{\Rmat}_i|\mathcal{H}_1)\},\end{array} 
+% \label{min_}
+% \eeqna
+% where
+% \beqna
+% \begin{array}{lr}
+% \hat{\Rmat}_1=\arg\min\limits_{\Rmat\in \mathbb{R}^{N\times N}}\sum_{l=1}^{M}(\xvec_l-\avec)^T\Rmat^{\dagger}\nonumber(\xvec_l-\avec)\nonumber\\-M\log(\left|\Rmat^{\dagger}\right|_{+})
+% \\
+% {\text{ such that }}\Rmat\succ h_{\text{s}}(\Lmat)^2,
+% \end{array} 
+% \label{eq:upper}
+% \eeqna
+% and
+% \beqna
+% \begin{array}{lr}
+% \hat{\Rmat}_2=\arg\min\limits_{\Rmat\in \mathbb{R}^{N\times N}}\sum_{l=1}^{M}(\xvec_l-\avec)^T\Rmat^{\dagger}\nonumber(\xvec_l-\avec)\nonumber\\-M\log(\left|\Rmat^{-1}\right|_{+})
+% \\
+% {\text{ such that }}\Rmat\prec h_{\text{s}}(\Lmat)^2.
+% \end{array} 
+% \label{eq:lower}
+% \eeqna
+% since $\Rmat$ is graph filter it can be written as 
+% \beqna\label{r_def}
+% \Rmat^{-1}=\Vmat \text{diag}(\yvec)\Vmat^T,\eeqna where $\Vmat$ is the eigenvectors matrix of the Laplacian, and $\yvec$ is a vector that contains the eigenvalues of $\Rmat$, which are nonnegative.
+% By substituting the GFT definition from \eqref{GFT} in the log-likelihood from \eqref{log-like_h1}, we get
+% \beqna
+% \begin{array}{lr}
+% \yvec=\arg\min\limits_{\yvec\in \mathbb{R}^{N}}\vvec^T\yvec-M\sum_{i=1}^{N}\log(y_i)
+% \\
+% \text{ such that }\yvec >\zvec~(\geq\zerovec),
+% \end{array} 
+% \eeqna 
+% and
+% \beqna
+% \begin{array}{lr}
+% \yvec=\arg\min\limits_{\yvec\in \mathbb{R}^{N}}\vvec^T\yvec-M\sum_{i=1}^{N}\log(y_i)
+% \\
+% \text{ such that }\zerovec\leq\yvec <\zvec,
+% \end{array} 
+% \eeqna
+% where $\vvec\define\sum_{l=1}^{M}((\tilde{\xvec_l}-\tilde{\avec})\odot (\tilde{\xvec_l}-\tilde{\avec}))$ and 
+% \begin{equation}
+% \label{eq:Z}
+% \displaystyle z_i = \begin{cases}
+% 	\displaystyle h_{\text{s}}(\lambda_i)^{-2},& h_{\text{s}}(\lambda_i)\neq 0 \\
+%      \displaystyle 0,& \text{otherwise}
+% \end{cases}.
+% \end{equation}
+% These are convex problems.
+
+
+% By substituting the optimal $\yvec$ in \eqref{r_def} we get the ML estimator of the covariance under $\mathcal{H}_1$, $\hat{\Rmat}_{ML|\mathcal{H}_1}$. The GLRT is obtained by substituting  $\hat{\Rmat}_{ML|\mathcal{H}_1}$ and $\hat{\avec}_{ML|\mathcal{H}_1}$ in the log-likelihood ratio test:
+% \beqna\label{GLRT2}
+%     \log\Big(\frac{f(\xvec_1,\dots,\xvec_M;\hat{\avec}_{ML},\hat{\Rmat}_{ML}|\mathcal{H}_1)}{f(\xvec_1,\dots,\xvec_M|\mathcal{H}_0)}\Big)\hspace{2.2cm}\\\nonumber
+%     =M\log\left(\frac{\left|\hat{\Rmat}_{ML}^{\dagger}\right|_{+}}{\left|\Rmat_{\text{s}}^{\dagger}\right|_{+}}\right)
+%     +\sum_{l=1}^{M}(\xvec_l-\mu\onevec)^T\Rmat_{\text{s}}^{\dagger}(\xvec_l-\mu\onevec)\\\nonumber-\sum_{l=1}^{M}(\xvec_l-\hat{\avec}_{ML})^T\hat{\Rmat}_{ML}^{\dagger}(\xvec_l-\hat{\avec}_{ML})\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma.\hspace{1cm}
+% \eeqna
+% By substituting \eqref{r_def} and using the GFT definition from \eqref{GFT} we get:
+% \beqna\label{GLRT_with_y}
+%     \log\Big(\frac{f(\tilde{\xvec}_1,\dots,\tilde{\xvec}_M;\hat{\avec}_{ML},\hat{\yvec}_{ML}|\mathcal{H}_1)}{f(\tilde{\xvec}_1,\dots,\tilde{\xvec}_M|\mathcal{H}_0)}\Big)\hspace{2.2cm}\\\nonumber
+%     =M\log\left(\frac{\prod\limits_{i=1,y_i\neq0}^N y_i}{\prod\limits_{i=1, h_{\text{s}}(\lambda_i)\neq 0}^N h_{\text{s}}(\lambda_i)^{-2}}\right)+\sum_{l=1}^{M}(\xvec_l-\mu\onevec)^T\Rmat_{\text{s}}^{\dagger}\\\nonumber\times(\xvec_l-\mu\onevec)-\sum_{l=1}^{M}\sum_{i=1}^{N}y_i(\tilde{\xvec}_l-\hat{\tilde{\avec}})_i^2\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma.\hspace{1cm}
+% \eeqna
+% Note, that if we choose in \eqref{GLRT2} $h_{\text{s}}(\Lmat)=(\Lmat^{\dagger})^{0.5}$, i.e the GMRF, the dependency in $\mu\onevec$ is disappeared.
+% %%%%%%%%%
+% \subsection{The naive Dirichlet energy detector}
+% As described in the introduction, the Dirichlet energy is a smoothness measure. We can define the naive test:
+% \beqna\label{GLRT_dric_energy}
+% T(\xvec_1,\ldots,\xvec_M)\define\sum_{l=1}^{M}\xvec_l^T\Lmat\xvec_l\,\mathop{\gtrless}^{H_1}_{H_0}\,\gamma',
+% \eeqna
+% % Since the PDF of the test does not depend on any unknown parameters,
+% % the threshold required to maintain a constant probability of false alarm can be found. This type of detector is referred to as a constant false alarm rate (CFAR) detector (p.206 in \cite{Kay_detection}).
+% % In this case, the random variable $T(\xvec)|\mathcal{H}_0$ is distributed according to the central $\chi$-square distribution with $M\times(N-1)$ degrees of freedom.
+% % The proof can be found in Appendix \ref{Performance_Analysis}.
+
+
+%%%%%%%%%%%%%%%%%%    Simulations %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Simulations}\label{sec;sim}
+In this section, the performance of the  proposed methods is investigated and compared with the existing method. 
+ 
+In Subsection \ref{subsec;synthtic_data_sim} we evaluate the performance of all the proposed detectors  for synthetic data.
+In Subsection \ref{subsec;pfa_sim} we compare the empirical probability of false alarm of the naive Dirichlet energy detector from Subsection \ref{sub;naive_det} to the asymptotically PFA. 
+Lastly, in Subsection \ref{subsec;power_sim} we evaluate the performance of the proposed methods for identifying the smoothness property of the voltages' angles in electrical networks.
+
+In all simulations, the performance is evaluated using at least $1,000$ Monte-Carlo simulations and datasets of $M=100$ samples. %we set the noise covariance matrix to $\Rmat=\sigma^2\Imat$ where, unless
+otherwise stated. 
+
+In Subsections \ref{subsec;synthtic_data_sim},\ref{subsec;power_sim}, we evaluate the detection performance of:\begin{enumerate}
+    \item the proposed LRT detector from \eqref{LRT} with the two couples of smooth and unsmooth filters from Table II, named Smooth detector1 and Smooth detector1 as defined in the Table II, with $\alpha=\sigma^2=1$,
+    \item the GLRT detector from \eqref{GLRT} and the naive Dirichlet energy detector from \eqref{GLRT_dric_energy},
+    % \item \textcolor{red}{the constrained detector from Subsection \eqref{sub;detectors_unknown_cons} - I have not done it yet.}
+    \end{enumerate}
+    and compare it with those of the method from \cite{He2012Hoi-To}.
+This method's aim is to determine if the graph filter generating
+the graph signals a first-order low-pass graph signal without knowing the
+graph topology.
+However, it can detect only first order signals and the decision rule is not in the form of a sufficient statistical comparison against a threshold value. 
+The test:
+\begin{equation}
+\hat {\mathcal{T}} = \begin{cases} {{\mathcal{H}_0},}&{{\text{if }}\Gamma ({{{\mathbf{\hat v}}}_1}) \leq {{\min }_{i = 2, \ldots ,n}}\Gamma ({{{\mathbf{\hat v}}}_i}),} \\ {{\mathcal{H}_0},}&{{\text{otherwise}}.} \end{cases}
+\end{equation}
+where $\hat{\vvec}_i,~i=1,\dots,N$ are the eigenvectors of the estimated covariance matrix of the measurements and
+\begin{equation}
+\Gamma ({\mathbf{v}})\define \min \left\{ {{{\left\| {{\mathbf{v}} - {{({\mathbf{v}})}_ + }} \right\|}_2}{{\left\| {{\mathbf{v}} + {{( - {\mathbf{v}})}_ + }} \right\|}_2}} \right\},
+\end{equation}
+where $(\vvec)_{+} \define \max\{\vvec;\zerovec\}$ is the elementwise maximum of $\vvec$ and
+$\zerovec$.
+The detection performance of the proposed methods are demonstrated by the receiver operating characteristic (ROC) curves.
+%%%%%%%%%%%%%%%%%%%%%% subsec;synthtic_data_sim %%%%%%%%%%%%%%%%%%
+\subsection{Synthetic Data}\label{subsec;synthtic_data_sim}
+We first carry out experiments on synthetic graph of $14$ vertices, namely, a graph whose edges are
+determined based on Euclidean distances between vertices.
+We generate the coordinates of the vertices uniformly
+at random in the unit square, and compute the edge
+weights with a Gaussian radial basis function (RBF), i.e.,
+\begin{equation}
+    \Wmat_{i,j}=\exp\left(-\frac{d(i,j)^2}{2\sigma^2}\right)
+\end{equation}
+where $d(i,j)$ is the distance between vertices
+and $\sigma=0.5$ is a kernel width parameter. We then remove
+all the edges whose weights are smaller than $0.55$.
+The weights $\Wmat_{i,j}$ create the weighted adjacency matrix of the graph, $\Wmat$. 
+Given a synthetic graph, we compute the graph
+Laplacian $\Lmat=\text{diag}\left(\Wmat\onevec\right)-\Wmat$. Then, we generate $M=100$ i.i.d signals $\{\xvec_i\}_{i=1}^{M}$
+that follow the distribution:
+ \beqna\label{eq:distrbution3}
+    \mathcal{H}_0: \xvec_{l}&=&\mathcal{N}(\zerovec,\Rmat_{\text{s-data}}), \nonumber\\
+    \mathcal{H}_1: \xvec_{l}&=q&\mathcal{N}(\zerovec,\Rmat_{\text{u-data}}).
+\eeqna
+with 
+\begin{table}[hbt]
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+%\text{}&\multicolumn{5}{|c|}{\textbf{C}} \\
+%\cline{2-6} 
+Covariance & \textbf{\textit{case 1}}& \textbf{\textit{case 2}}& \textbf{\textit{case 3}} \\
+%\hline
+%$\tau$ &4.1 &8.1 &13.8 &33 & -\\
+\hline
+$\Rmat_{\text{s-data}}$ &$(\Imat+0.2\Lmat)^{-2}$ &$(\Imat-0.2\Wmat)^{-2}$ &$\exp{(-2\cdot 0.02\Lmat)}$ \\
+\hline
+$\Rmat_{\text{u-data}}$ &$(\Imat+0.2\Lmat)^2$ &$(\Imat-0.2\Wmat)^2$ &$\exp{(2\cdot 0.02\Lmat)}$  \\
+\hline
+\end{tabular}
+\caption{Covariance matrix that used to create the data.} 
+%and thresholds, $\tau$, associated with p-value of $0.01$.  }
+\label{table:R_data_123}
+%\label{tabSmooth1}
+\end{center}
+\vspace{-0.75cm}
+\end{table}
+
+
+
+\begin{table}[hbt]
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+%\text{}&\multicolumn{5}{|c|}{\textbf{C}} \\
+%\cline{2-6} 
+Covariance & \textbf{\textit{case 4}}& \textbf{\textit{case 5}}& \textbf{\textit{case 6}} \\
+%\hline
+%$\tau$ &4.1 &8.1 &13.8 &33 & -\\
+\hline
+$\Rmat_{\text{s-data}}$ &$(\Imat+0.8\Lmat)^{-2}$ &$(\Imat-0.2\Wmat)^{-2}$ &$\exp{(-2\cdot 0.08\Lmat)}$ \\
+\hline
+$\Rmat_{\text{u-data}}$ &$\Imat$ &$\Imat$ &$\Imat$\\
+\hline
+\end{tabular}
+\caption{Covariance matrix that used to create the data.} 
+%and thresholds, $\tau$, associated with p-value of $0.01$.  }
+\label{table:R_data_456}
+\end{center}
+
+\end{table}
+
+
+Figs. \ref{fig1} and Figs. \ref{fig2} show that 
+all the proposed detectors significantly outperforms the existing method since the smooth filters are not strictly first order low pass filters.
+Moreover, the PFA of the proposed methods can be tuned, while in the existing method it is not possible.
+%1
+In cases 1-3 the performance is better because the distinguish between the data under the different hypothesis is bigger than in cases 4-6, i.e. under $\mathcal{H}_1$ in cases 1-3 there is high-pass filers while in cases 4-6 under $\mathcal{H}_1$ there is all-pass filter.
+%2
+The ROC of the likelihood ratio test from \eqref{LRT} with $\Rmat_{\text{s}}=(\Imat+\Lmat)^{-2},\Rmat_{\text{u}}=\Imat$ and the naive Dirichlet energy detector from \eqref{GLRT_dric_energy} in most of the figures coincide, because the first orders components in the Taylor series of the covariance matrix difference in the detectors are the same.
+From \cite{Horn2012} p.351:
+\beqna
+\Rmat_{\text{s}}-\Rmat_{\text{u}}=(\Imat+\Lmat)^{-2}-\Imat\approx\Imat+\left(\Imat-(\Imat+\Lmat)^{2}\right) -\Imat\approx-2\alpha\Lmat,
+\eeqna
+and this is the "covariance matrix" in the naive smooth detector from \eqref{GLRT_dric_energy}. 
+%3
+The ROC of the likelihood ratio test from \eqref{LRT} with $\Rmat_{\text{s}}=\Lmat^{\dagger},\Rmat_{\text{u}}=\Imat$ and the GLRT from \eqref{GLRT} in most of the figures are close because they are both contain the Dirichlet energy measure from \eqref{smothness_full}, and second component that evaluate the statistical connection between the measurements (trace of the covariance estimator versus log of the pseudo determinant of the pseudo inverse of the covariance estimator).
+%4
+As we could expect, when the model assumed by the detector (especially under $\mathcal{H}_0$) matches to the data generation model, the performance are better. 
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case1.eps}\label{fig:syntetic2.1}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case2.eps}\label{fig:syntetic2.2}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case3.eps}\label{fig:syntetic2.3}}
+\caption{The ROC of all the detectors for  $\Rmat_{\text{s-data}}$ and $\Rmat_{\text{u-data}}$ of: case1 (a), case2 (b), and case3 (c) from Table \ref{table:R_data_123} with $M=100$. }
+    \label{fig1}
+\end{figure*}
+\clearpage
+
+
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case4.eps}\label{fig:syntetic1.1}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case5.eps}\label{fig:syntetic1.2}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case6.eps}\label{fig:syntetic1.3}}
+\caption{The ROC of all the detectors for  $\Rmat_{\text{s-data}}$ and $\Rmat_{\text{u-data}}$ of: case4 (a), case5 (b), and case6 (c) from Table \ref{table:R_data_456} with $M=100$. .}
+\label{fig2}
+\end{figure*}
+\clearpage
+
+% \begin{figure*}[hbt]
+% \centering
+% {\includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case1.eps}}\label{fig:syntetic2.1}
+% \caption{The ROC of all the detectors for $\Rmat_{\text{s}}=(\Imat+\alpha\Lmat)^{-2}$ and $\Rmat_{\text{u}}=(\Imat+\alpha\Lmat)^2$ with $M=100$. }
+% \end{figure*}
+
+
+% \begin{figure*}[hbt]
+% \centering
+% \includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case2.eps}\label{fig:syntetic2.2}
+% \caption{The ROC of all the detectors for $\Rmat_{\text{s}}=(\Imat-\alpha\Wmat)^{-2}$ and  $\Rmat_{\text{u}}=(\Imat-\alpha\Wmat)^2$ with $M=100$. }
+% \end{figure*}
+
+% \begin{figure*}[hbt]
+% \centering
+% \includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case3.eps}\label{fig:syntetic2.3}
+% \caption{The ROC of all the detectors for $\Rmat_{\text{s}}=\exp{(-2\tau\Lmat)}$ and $\Rmat_{\text{u}}=\exp{(2\tau\Lmat)}$  with $M=100$. }
+% \end{figure*}
+
+
+% \begin{figure*}[hbt]
+% \centering
+% \includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case4.eps}\label{fig:syntetic1.1}
+% \caption{The ROC of all the detectors for $\Rmat_{\text{s}}=(\Imat+\alpha\Lmat)^{-2}$ and $\Rmat_{\text{u}}=\sigma^2\Imat$  with $M=100$.}
+% \end{figure*}
+
+% \begin{figure*}[hbt]
+% \centering
+% \includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case5.eps}\label{fig:syntetic1.2}
+% \caption{The ROC of all the detectors for $\Rmat_{\text{s}}=(\Imat-\alpha\Wmat)^{-2}$ and  $\Rmat_{\text{u}}=\sigma^2\Imat$  with $M=100$.}
+% \end{figure*}
+
+% \begin{figure*}[hbt]
+% \centering
+% \includegraphics[width=0.5\textwidth]{Identifying_Smooth_Graph_Signals/ROC_case6.eps}\label{fig:syntetic1.3}
+% \caption{The ROC of all the detectors for $\Rmat_{\text{s}}=\exp{(-2\tau\Lmat)}$ and $\Rmat_{\text{u}}=\sigma^2\Imat$  with $M=100$.}\label{fig:syntetic1.3}
+% \end{figure*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% pfa_sim  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Performance Analysis of the naive Dirichlet energy detector}\label{subsec;pfa_sim}
+In this subsection we compare the empirical probability of false alarm of the naive detector from subsection \ref{sub;naive_det} to its asymptotic PFA, $\chi^2$ with $M\times (N-1)$ degree of freedom for the synthetic graph which has been described in Subsection \ref{subsec;synthtic_data_sim}. The empirical PFA calculated from $1000$ Monte Carlo simulations where the data created from the smooth GMRF filter, and the thresholds chosen from logarithmic sampling of the inverse of the $\chi^2$ function. 
+
+Fig. \ref{fig:pfa} demonstrates that the empirical ROC coincides with the asymptotic ROC.
+Thus, the PFA of the naive Dirichlet energy detector is constant for any given threshold (CFAR) and can be calculated from the asymptotic PFA.
+\begin{figure}[hbt]
+\begin{center}
+\centering\includegraphics[width=7cm]{Identifying_Smooth_Graph_Signals/Asymptotic_pfa_1.eps}
+%	\vspace{-0.35cm}
+\caption{
+The asymptotic and empirical probability of false alarm of the naive Dirichlet energy detector from \eqref{GLRT_dric_energy} versus the threshold value}
+\label{fig:pfa}	
+\end{center}
+\end{figure}
+
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%% subsec;power_sim  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Power data}\label{subsec;power_sim}
+In Section  \ref{DCmodel_sec} we represent the linear model of the power system. In this section we will introduce the non-linear AC model.
+The complex power generated and/or consumed by plants and loads residing at bus $m$, whose real and imaginary parts are the active and reactive power, $p_m$ and $q_m$, respectively, can be described by the nonlinear model 
+\begin{equation}\label{ACmodel}
+\left[\pvec\right]_n\
+ = \sum_{k=1}^N |v_n||v_k|(G_{n,k}\cos(\theta_n -\theta_{k})+B_{n,k}\sin(\theta_n -\theta_{k}))    
+\end{equation}
+\begin{equation}
+\left[\qvec\right]_n\
+=\sum_{k=1}^N |v_n||v_k|(G_{n,k}\sin(\theta_n -\theta_{k})+B_{n,k}\cos(\theta_n -\theta_{k}))    
+\end{equation}
+$n=1,\ldots,N$, where $\theta_m$ and $|v_m|$ are the voltage phase and amplitude at bus $m$, $\Gmat$ is the conductance matrix, and $\Bmat$ is the susceptance matrix which defined in \eqref{equ:YForm} \cite{Abur_Gomez_book}. 
+Commonly, the power network is mostly inductive, which means that the resistance of the lines is negligible. In high-voltage transmission lines, the ratio $|B_{mn}/G_{mn}|, \forall m,n : G_{mn}$ is large enough so the conductance matrix can be ignored\cite{Giannakis_Wollenberg_2013}.% approximated by zero.
+  Hence, the Laplacian matrix, $\Lmat$, is equal to $\Bmat$.
+
+ In \cite{2021Anna} they show from the power model in time that the complex phasor voltage measurements vector, $\thetavec$,  from the power grid are result of an excitation to a low-pass graph
+filter. 
+In the previous chapter we show that the voltage angles are the output of first order low pass filter.
+ We applied our detectors for the voltage angles vector (i.e. $\xvec_l=\thetavec_l$) in the IEEE 14-bus test case network \cite{iEEEdata}, which has $N=14$ buses. The dataset of the voltage angles vectors was created by solving the nonlinear equations from \eqref{ACmodel} for random power measurements by using Mathpower \cite{zimmerman2011matpower}. 
+We tested the smoothness detection method by doing a permutation on the entries of $\xvec_l$ under $\mathcal{H}_1$.
+ 
+In Fig. \ref{fig:power} all the probability of detection of all the proposed detectors equals to one for all PFA values. This is because the smoothness property is evaluated with respect to the underling graph, and by doing permutation the Dirichlet energy with respect to the original graph is changed dramatically. This simulation emphasis the difference between the problem that we solve in this work, to the problem in \cite{He2012Hoi-To}. The detector from \cite{He2012Hoi-To} can not detect the permutation, because it does not assume anything on the graph. The covariance estimation, which is the base of the method in \cite{He2012Hoi-To} is invariant to permutation.   
+
+ 
+\begin{figure}[hbt]
+\begin{center}
+\centering\includegraphics[width=7cm]{Identifying_Smooth_Graph_Signals/ROC_power.eps}
+%	\vspace{-0.35cm}
+\caption{
+ The ROC of all the detectors, the voltage angles generated by mathpower for the IEEE 14-bus test case network \cite{iEEEdata}, which has $N=14$ 
+buses. Under $\mathcal{H}_{1}$ the data set multiplied by permutation matrix.}
+\label{fig:power}	
+\end{center}
+\end{figure}
+
+% Second, we tested the smoothness detection method by adding constant big noise to one of the measurements, i.e.
+% \begin{equation}
+%     \thetavec_{attacked}=\thetavec+\Delta\thetavec,
+% \end{equation}
+% where $|\Delta\thetavec|=0.1 [\text{rad}]$ .
+% In Fig. \ref{fig:power_attack} the  
+
+% \begin{figure}[hbt]
+% \begin{center}
+% \centering\includegraphics[width=7cm]{Identifying_Smooth_Graph_Signals/ROC_power_attack.eps}
+% %	\vspace{-0.35cm}
+% \caption{
+%  The ROC of all the detectors, the voltage angles generated by mathpower for the IEEE 14-bus test case network \cite{iEEEdata}, which has $N=14$ 
+% buses. Under $\mathcal{H}_{1}$ a constant noise $!\Delta\thetavec|=0.1$ add to the measurements.}
+% \label{fig:power_attack}	
+% \end{center}
+% \end{figure}
+
+% \appendices
+
+

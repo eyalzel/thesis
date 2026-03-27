@@ -1,0 +1,218 @@
+\section{Extension to the AC-PF model}\label{sec;ac_model}
+Since the problem of  low-observability mainly occurs in distribution systems, which requires AC state estimation, in this section we extend the GSP-WLS estimator 
+ to the AC-PF model, where we  estimate voltage magnitudes as well.
+In particular, we  describe the conventional PSSE in the AC-PF model in Subsection \ref{ACPF_model}.   Then, in Subsection \ref{subsec;state_est_ac}  we present the proposed iterative regularized Gauss-Newton method %\cite{5233865},
+that exploits the smoothness property of the voltage phases and magnitudes in each iteration. 
+%to perform state estimation in unobservable systems.
+In Subsection \ref{subsec;remarks_ac} we discuss the properties of the proposed GSP Gauss-Newton algorithm.
+\subsection{Model, state estimation, and observability
+}
+\label{ACPF_model}
+In the following, 
+we replace the DC-PF model from \eqref{DC_model_vec} 
+by the following nonlinear AC-PF model equations:
+\begin{equation}\label{eq:ac_model}\zvec=\hvec(\xvec)+\evec,\end{equation}\vspace{-0.3cm}
+where
+\begin{itemize}
+    \item $\zvec \in\mathbb{R}^M$ is
+the measurement vector that includes the active and reactive branch power
+flows and power injections.
+%%%%%and the remaining $N-1$ buses are PQ buses
+%%%%as usually modeled in  distribution grids \cite{Bhela2018Veeramachaneni}.
+%measurement noise $\evec\in\mathbb{R}^M$:
+\item $\hvec(\xvec)$ is the measurement function, which is determined by the
+sensor types and their locations in the network.
+%i.e. $h_n(\xvec)$ is the nonlinear function relating measurement $n$ to the state vector.
+\item 
+ $\xvec = [\theta_2,\dots,\theta_N,|v_2|,\dots,|v_N|]^T\in\mathbb{R}^{2n-2}$, is the state vector here, where bus $1$ is the reference bus and, thus, $\theta_1=0$ and $v_1$ is known (Chapter 4 \cite{Abur_Gomez_book}).
+ %and the corresponding columns$\backslash$rows in matrices multiply $\xvec$ already been excluded.
+ %Thus, we have  $2n-2$ variables states to estimate.
+ \end{itemize}
+The specific
+forms and parameters of \eqref{eq:ac_model} with different levels of modeling
+details can be found e.g. in Chapter 2 of \cite{Abur_Gomez_book}.
+
+
+Similar to the  WLS estimator  for the DC-PF model in \eqref{WLS}, the  AC-PF state estimation is usually based on  minimizing the following WLS objective function: 
+\beqna\label{eq;obj_ac}
+   J(\zvec,\hvec(\xvec),\Rmat)=(\zvec-\hvec(\xvec))^T\Rmat^{-1}(\zvec-\hvec(\xvec)),
+\eeqna
+w.r.t. $\xvec$ \cite{Abur_Gomez_book}.
+%The weights $W_{ii}$ are inversely proportional to the measurement error variance $W_{ii}=\frac{1}{\sigma_i^2}$.
+The first-order optimality condition 
+ for the unconstrained
+minimization problem in \eqref{eq;obj_ac} is given by
+\beqna \label{eq:g_definition}
+\gvec(\xvec)\define\frac{\partial J(\zvec,\hvec(\xvec),\Rmat)}{\partial\xvec}=-\Hmat^{T}(\xvec) \Rmat^{-1}(\zvec-\hvec(\xvec))=\zerovec,
+\eeqna
+where  $\Hmat(\xvec)\define\frac{\partial\hvec(\xvec)}{\partial \xvec}$ is the  Jacobian  matrix of measurement functions $\hvec(\xvec)$ at $\xvec$.
+The nonlinear equation, $\gvec(\xvec)=\zerovec$, can be solved using
+the Gauss-Newton method \cite{Abur_Gomez_book,Monticelli1999}, which results in the following iterative
+system: 
+%(Normal equations):
+%Substituting $\gvec(\xvec)=-\Hmat^T(\xvec)\Rmat^{-1}(\zvec-\hvec(\xvec))$ and $\Gmat(\xvec)=\Hmat^T(\xvec)\Rmat^{-1}\Hmat(\xvec)$ in \eqref{eq:condition} and 
+%Proceeding with rearrangements leads to the formulation known as Normal equations:
+\begin{equation}\label{eq:iteration_step}
+    \xvec^{(i+1)}=\xvec^{(i)} +\Gmat^{-1}(\xvec^{(i)})\Hmat^{T}(\xvec^{(i)}) \Rmat^{-1}(\zvec-\hvec(\xvec^{(i)})),
+\end{equation}
+where $\xvec^{(i)}$ is the state estimator at the $i$th iteration
+and \beqna
+\label{eq:gain1}
+\Gmat(\xvec)=\Hmat^T(\xvec)\Rmat^{-1}\Hmat(\xvec)
+\eeqna 
+is  the gain matrix.
+Solving this equation  and iterating until the required accuracy $\varepsilon$ is reached, i.e. until $||\xvec^{(i+1)}-\xvec^{(i)}||\leq\delta$, one will obtain the solution of PSSE.
+%\textcolor{red}{Note that when $\Hmat$ is full rank and symmetric $\Hmat^T=\Hmat$, and $\Rmat=\sigma^2\Imat$ this method converges with the commonly-used Newton Raphson method
+%\begin{equation}\label{eq:NR}
+%  \xvec^{(i+1)}= \xvec^{(i)}-\Hmat^{-1}(\xvec^{(i)})\cdot (\zvec-\hvec(\xvec^{(i)})).
+%\end{equation}}
+
+%%%%%%%%%%%%%%% %%%%%%%%%%%%%%%%%%%%%
+ The observability requirement for the AC-PF model can be defined by as follows
+ (see Chapter 4.6 in \cite{Abur_Gomez_book} 
+ and  \cite{Donti2020Zhang}).
+ \begin{definition}
+ \label{def_obs_ac}
+ Assume the AC-PF model from \eqref{eq:ac_model}. 
+The network is observable if $\Gmat(\xvec)$  is a nonsingular
+matrix for any $\xvec$ in the solution space.
+ \end{definition}
+ By observing \eqref{eq:gain1}, it can be seen that  if $\Hmat(\xvec)$  has a full column rank of $2n-2$, then the network is observable in the AC-PF sense.
+   This observability condition should be satisfied in each iteration of the Gauss-Newton iterative algorithm.
+%%%%%%%%%%%%%%%  Regularized Gauss-Newton algorithm for PSSE %%%%%%%%%%%%%%%%%%%%
+\subsection{GSP-based Gauss-Newton algorithm}\label{subsec;state_est_ac}
+Similar to Section \ref{sec;state_est}, 
+we consider the case where only partial observations of  $\zvec$ from \eqref{eq:ac_model} are available
+over  a subset of sensors 
+%from ${\mathcal{M}}$, where this subset is denoted by $\mathcal{S}$ and
+$\mathcal{S}\subseteq {\mathcal{M}}$. 
+%A sensor at a particular location provides one element of the measurements functions vector, $\hvec(\xvec)$. 
+That is, based on the  model in \eqref{eq:ac_model}, the partial measurement AC-PF model can be written  as
+\beqna\label{eq:ac_reduced}
+\zvec_{\mathcal{S}}=\hvec_{\mathcal{S}}(\xvec)+\evec_{\mathcal{S}},
+\eeqna
+where $\evec_{\mathcal{S}}$ 
+is a zero-mean Gaussian noise vector
+ with a covariance matrix $\Rmat_{\mathcal{S}}$,  as in \eqref{reduced model}.
+The
+ Jacobian matrix of the model in \eqref{eq:ac_reduced} is   $\Hmat_{\mathcal{S},\bar{\bar{\mathcal{V}}}}(\xvec)=\frac{\partial \hvec_{\mathcal{S}}(\xvec)}{\partial\xvec}$ where $\bar{\bar{\mathcal{V}}}$ indicates the set of all the columns in $\Hmat(\xvec)$.
+If the columns of $\Hmat_{\mathcal{S},\bar{\bar{\mathcal{V}}}}(\xvec)$ are linearly dependent, then 
+$\Gmat(\xvec)$ is a singular matrix, and from Definition \ref{def_obs_ac}
+ the new system
+in \eqref{eq:ac_reduced} is {\em{unobservable}}. 
+In this case,  the Gauss-Newton iterative procedure for the minimization of  \eqref{eq;obj_ac} cannot be implemented, since  the  update of the solution
+cannot be uniquely determined 
+from \eqref{eq:iteration_step}.
+
+
+In order to tackle this problem, we incorporate
+ the smoothness constraints from \eqref{eq:smooth_reduce} and \eqref{smothness_full} with $\avec=\vvec$. Thus, the GSP-WLS estimator for the AC-PF model is defined by
+\beqna\label{eq:Smooth_wls_ac}
+\hat{\xvec}{}^{\text{GSP-WLS}}=\arg\min_{{{\xvec}=[\thetavecsmall^T_{\bar{\mathcal{V}}},\vvec^T]^T\in \mathbb{R}^{2n-2}}}
+J(\zvec_{\mathcal{S}},\hvec_{\mathcal{S}}(\xvec),\Rmat_{\mathcal{S}})
+%(\zvec_{\mathcal{S}}-\hvec_{\mathcal{S}}(\xvec))^T\Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-\hvec_{\mathcal{S}}(\xvec))
+\nonumber\\
+{\text{such that }} 1)~{\thetavec}_{\bar{\mathcal{V}}}^T {\Lmat}_{\bar{\mathcal{V}}}  {\thetavec}_{\bar{\mathcal{V}}} \leq \varepsilon_ {\thetavecsmall}\hspace{0.2cm} {\text{ and }} 2)~({\vvec}_{\bar{\mathcal{V}}}-v_1\onevec)^T {\Lmat}_{\bar{\mathcal{V}}}  ({\vvec}_{\bar{\mathcal{V}}}-v_1\onevec) \leq \varepsilon_{\vvec},
+\eeqna
+where the function $J$ is defined in \eqref{eq;obj_ac}, and  $\varepsilon_{\thetavecsmall},\varepsilon_{\vvec}$ are the tuning parameters of the smoothness of $\thetavec$ and $\vvec$. 
+%It can be seen that the constraint on the smoothness of the voltage magnitudes in 2) is around the reference bus value, $v_1$.
+
+Then,
+by using the KKT conditions \cite{Boyd_2004}, the minimization problem in \eqref{eq:Smooth_wls_ac} can be replaced by the following regularized optimization problem 
+%(see, e.g. pp. 17-19 in \cite{vanwieringen2020lecture})
+:%p. 63 in \cite{Hastie2009Friedman},   
+\beqna\label{eq:min_pro_ac}
+\hat{\xvec}{}^{\text{GSP-WLS}}=\hspace{-0.1cm}\arg\min_{{{\xvec}\in \mathbb{R}^{2N-2}}}J_{\text{reg}}(\zvec_{\mathcal{S}},\hvec_{\mathcal{S}}(\xvec),\Rmat_{\mathcal{S}},\bar{\Lmat}),
+\eeqna
+where \beqna\label{eq;J_reg_definition}
+J_{\text{reg}}(\zvec,\hvec(\xvec),\Rmat,\bar{\Lmat})\define J (\zvec,\hvec(\xvec),\Rmat)+{(\xvec-\xvec_0)}^T \bar{\Lmat}{(\xvec-\xvec_0)},
+\eeqna
+{\small{\begin{equation}\label{eq:def_L_bar}
+    \bar{\Lmat}\define\begin{bmatrix}\mu_{\thetavecsmall}\Lmat_{\bar{\nu}} & \zerovec \\ \zerovec & \mu_{\vvec}\Lmat_{\bar{\nu}}
+    \end{bmatrix},
+\end{equation}}}
+and ${\xvec}_{0} \define [\zerovec^T,v_1\onevec^T]^T$.
+The term ${\xvec}^T \bar{\Lmat}  {\xvec}$ is a  regularization term, which is based on the smoothness property of the phases and magnitudes of the voltages, established in Section \ref{sub_sec_smooth}.
+The parameters $\mu_{\thetavecsmall},\mu_{\vvec}\geq 0$ are Lagrange multipliers that replace $\varepsilon_{\thetavecsmall},\varepsilon_{\vvec}$ as regularization parameters, and their tuning is  discussed in Subsection \ref{subsec;remarks_ac}.
+%If the system is unobservable based on the sensors at $\mathcal{S}$, then we have to choose $\mu_{\thetavecsmall}>0$ and/or $\mu_{\vvec}>0$.
+
+
+The minimum of the quadratic objective, $J_{\text{reg}}(\zvec_{\mathcal{S}},\hvec_{\mathcal{S}}(\xvec),\Rmat_{\mathcal{S}},\bar{\Lmat})$, can be determined using the first order optimality conditions as follows:
+\beqna \label{eq:J_reg_definition}
+\gvec_{\text{reg}}(\xvec)\define\frac{\partial J_{\text{reg}}(\zvec_{\mathcal{S}},\hvec_{\mathcal{S}}(\xvec),\Rmat_{\mathcal{S}},\bar{\Lmat})}{\partial\xvec}=-\Hmat_{\mathcal{S},\bar{\bar{\mathcal{V}}}}^{T}(\xvec) \Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-\hvec_{\mathcal{S}}(\xvec))+\bar{\Lmat}(\xvec-\xvec_0)=\zerovec.
+\eeqna
+%Expanding $\gvec_{\text{reg}}(\xvec)$ in Taylor series around $\xvec^{(i)}$ and neglecting the higher order terms, we obtain:
+%\begin{equation}\label{eq:condition_regularized}
+%    \gvec_{\text{reg}}(\xvec^{(i)})+\Gmat_{\text{reg}}(\xvec^{(i)})(\xvec-\xvec^{(i)})=\zerovec,
+%\end{equation}
+Then, similar to \eqref{eq:iteration_step},
+the nonlinear equation, $\gvec_{\text{reg}}(\xvec)=\zerovec$, is  solved using
+the (approximated) Gauss-Newton method,  which results in this case in the following iterative
+system:
+%Thus, the Gauss-Newton iterative solution scheme can be employed to find $\xvec$ satisfying \eqref{eq:condition_regularized}.
+%Proceeding with rearrangements leads to the formulation known as Normal equations:
+\beqna\label{eq:iteration_step_regulrized}
+   \xvec^{(i+1)}=\xvec^{(i)}+
+    \Gmat_{\text{reg}}^{-1}(\xvec^{(i)})\left(\Hmat_{\bar{\bar{\mathcal{V}}},\mathcal{S}}^{T}(\xvec^{(i)}) \Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-\hvec_{\mathcal{S}}(\xvec^{(i)}))
+    -\bar{\Lmat}(\xvec^{(i)}-\xvec_0)\right),
+\eeqna
+where \beqna\label{eq;regularized_G}
+\Gmat_{\text{reg}}(\xvec)\define\frac{\partial \gvec_{\text{reg}}(\xvec)}{\partial\xvec}=\Hmat_{\mathcal{S},\bar{\bar{\mathcal{V}}}}^{T}(\xvec) \Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\bar{\mathcal{V}}}}(\xvec)+\bar{\Lmat}
+\eeqna is the new gain matrix.
+%which is the Hessian of $J_{\text{reg}}$ from \eqref{eq;J_reg_definition} w.r.t. $\xvec$. 
+Solving this equation  and iterating until the required accuracy $\delta$ is reached, i.e. $||\xvec^{(i+1)}-\xvec^{(i)}||\leq\delta$, one will obtain the  proposed GSP-WLS estimator for the AC-PF model.
+%The convergence of the iterative solution of \eqref{eq:iteration_step_regulrized} is discussed in \cite{BauerFrank2009IRGM}.
+It can be seen that for an unobservable system, the matrix $\Hmat_{\mathcal{S},\bar{\bar{\mathcal{V}}}}^{T}(\xvec) \Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\bar{\mathcal{V}}}}(\xvec)$ is a singular matrix and the additional  terms in \eqref{eq;regularized_G}, $\bar{\Lmat}$ from \eqref{eq:def_L_bar} with $\mu_{\thetavecsmall}> 0$, and/or $\mu_{\vvec}> 0$, can enable the matrix inversion of $\Gmat_{\text{reg}}(\xvec)$ and improve the numerical stability of the GSP-WLS AC-PF model based estimator.
+%Full observability
+The iterative solution is summarized in Algorithm \ref{Algorithm2}. For the initialization, we suggest to use the ``flat voltage profile", in which all bus voltages are assumed to be $1.0$ per unit and in phase with each other \cite{Abur_Gomez_book}.
+
+\vspace{1cm}
+\begin{algorithm}[hbt]
+	\textbf{Input:}{\\ 1) Laplacian matrix, $\Lmat$, and noise covariance matrix, $\Rmat_{\mathcal{S}}$\\
+2) Tuning  parameters: $\delta$,  $\mu_{\thetavecsmall}$, $\mu_{\vvec}$ and number of iterations, $l$\\ 3)    Measurements vector, $\zvec_{\mathcal{S}}$ and the measurements function, $\hvec_{\mathcal{S}}(\cdot)$}
+	\newline\textbf{Output:}{State estimator, $\hat{\xvec}$}
+	\begin{algorithmic}[1]
+	\item Initialize the state vector $\xvec^{(0)}$
+			 \item\textbf{for: }{$i=0,\dots,l$}
+			 % \begin{enumerate}
+ \item\quad Calculate the right hand side of \eqref{eq:iteration_step_regulrized} for $\xvec^{(i)}$
+ \item\quad  Solve \eqref{eq:iteration_step_regulrized} for  $\xvec^{(i+1)}$
+ \item\quad \textbf{if} $||\xvec^{(i+1)}-\xvec^{(i)}||<\delta$: \textbf{break}
+
+	\item\textbf{end for } 
+	\item 	Update the state vector: $\hat{\xvec}=\xvec^{(i+1)}$
+	\end{algorithmic}
+
+	\caption{{Regularized Gauss-Newton (GSP-WLS)} \label{Algorithm2}}
+\end{algorithm} 
+
+
+
+\subsection{Discussion}
+\label{subsec;remarks_ac}
+In the following, we present special cases of the proposed GSP-WLS estimator for the AC-PF model implemented by the regularized Gauss-Newton method.
+\begin{enumerate}
+\item\label{special_case_1_ac} \underline{Full observability:} If we have access to all sensors, i.e. if  $\hvec_{\mathcal{S}}(\xvec)=\hvec(\xvec)$, then, by substituting 
+ $\mu_{\thetavecsmall}=\mu_{\vvec}=0$ in
+\eqref{eq:iteration_step_regulrized} we obtain that
+$\Gmat_{\text{reg}}(\xvec)= \Gmat(\xvec)$,
+where $\Gmat(\xvec)$ and 
+$\Gmat_{\text{reg}}(\xvec)$
+are defined in \eqref{eq:gain1} and \eqref{eq;regularized_G}.
+Thus, in this case,  the Gauss-Newton iteration of the GSP-WLS estimator in \eqref{eq:iteration_step_regulrized} coincides with the Gauss-Newton iteration in \eqref{eq:iteration_step}.
+
+
+\item \underline{Relation with the pm-WLS estimator:}
+Similar to the DC-PF model, the pm-WLS estimator for unobservable systems is calculated based on  the  measurements and the {\em{a-priori}} estimated (predicted) states,  $\hat{\xvec}_{prior}\in\mathbb{R}^{ 2n-2}$, with the forecasting error covariance matrix, $\Rmat_{prior}$.
+ Thus, the following pm-WLS estimator is used  \cite{5233865}:
+\beqna\label{eq:min_pro_pseudo_ac}
+\hat{\xvec}{}^{\text{pm-WLS}}=\arg\min_{{{\xvec}\in \mathbb{R}^{2n-2}}} J (\zvec_{\mathcal{S}},\hvec_{\mathcal{S}}(\xvec),\Rmat_{\mathcal{S}})+({\xvec}-\hat{\xvec}_{prior})^T \Rmat_{prior}^{-1}({\xvec}-\hat{\xvec}_{prior}).
+\eeqna
+%where $\dagger$ represents the pseudo-inverse operation.
+The pm-WLS estimator for the AC-PF model can be calculated with the Gauss-Newton method \cite{5233865}.
+
+It can be seen that if we substitute $\hat{\xvec}_{prior}=\xvec_0$  and $\Rmat_{prior}^{-1}=\bar{\Lmat}$ 
+%(in case where $\mu_{\theta}>0, \mu_{\vvec}>0$),
+then the pm-WLS estimator from \eqref{eq:min_pro_pseudo_ac} coincides with the GSP-WLS estimator from \eqref{eq:min_pro_ac}-\eqref{eq;J_reg_definition}. 
+Thus, similar to the DC-PF model, the proposed GSP-WLS estimator can be interpreted as a special case of the pm-WLS estimator, where the GSP theory gives the mathematical justification for the determination of the pseudo-data information.
+\end{enumerate}

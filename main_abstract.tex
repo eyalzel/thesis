@@ -1,0 +1,28 @@
+\chapter*{Abstract}
+A general power system can be represented as an undirected weighted graph, where the set of nodes is the set of the buses (generators or loads) and the edge set is the set of the transmission lines. In this research, we use current methods from the emerging field of Graph Signal Processing (GSP)  to develop techniques for data-processing tasks in power systems.
+Our two main goals are:
+(1) use existing tools from GSP to solve practical problems from power systems (chapter \ref{chapter_state_estimation_in_unobservable_power_systems} in this thesis), and (2) develop novel tools in GSP in the general case that are inspired by 
+problems that arise from power systems (chapter \ref{chapter_identify_smooth_graph_signals} in this thesis). 
+
+In Chapter \ref{chapter_state_estimation_in_unobservable_power_systems}, we consider the problem of estimating the states and detecting bad data in an unobservable power system by using GSP methods. 
+For simplicity, we start with analyzing the DC power flow (DC-PF) model and then extend our algorithms to the AC power flow (AC-PF) model. The main assumption behind the proposed GSP approach is that the grid states, which include the vector of phases and the vector of the magnitudes of the voltages in the system, is a smooth graph signal with respect to the system admittance matrix that represents the underlying graph. Thus, the first step in this chapter is to validate the graph-smoothness assumption of the states, both empirically and theoretically. Then, we develop the regularized GSP weighted least squares (GSP-WLS) state estimator, which does not require observability of the network. 
+In addition, we propose a sensor (meter) placement strategy that aims to optimize the estimation performance of the proposed GSP-WLS estimator. 
+We develop a joint bad-data and false-data injected (FDI) attacks detector that integrates the GSP-WLS state estimator into the conventional $J(\thetavec)$-test with an additional smoothness regularization.
+Finally, we extend the GSP-WLS estimation method to the AC-PF model by integrating a smoothness regularization term into the Gauss-Newton algorithm.
+Numerical results on the IEEE 118-bus system demonstrate that the new GSP methods outperform commonly-used estimation and detection approaches in electric networks, and are robust to missing data.
+
+In Chapter \ref{chapter_identify_smooth_graph_signals}, inspired by the need to prove that the state vector is smooth w.r.t. the graph in Chapter \ref{chapter_state_estimation_in_unobservable_power_systems}, we develop GSP-based detectors to verify the validity of the smoothness assumption for a given data and an associated graph. To this end, 
+we represent the data obtained
+from a network process  as the 
+output of a graph filter with a given graph topology.
+Then, we develop two detectors that determine if a given data set is produced by a smooth graph filter under different sets of assumptions: the likelihood ratio test (LRT), and the generalized LRT (GLRT),  which we prove is a constant false alarm rate (CFAR) detector for large data records. 
+Numerical results  on synthetic data and on the IEEE $30$-bus power system
+ demonstrate the effectiveness of the proposed
+approach and indicates a wide application for signal
+processing.
+
+
+\section*{Key words}
+Graph signal processing, power system state estimation, network observability,
+bad-data detection,  least squares methods,  sensor allocation, 
+smooth graph signals, smooth graph filters, detection of smoothness,  generalized likelihood ratio test, constant false alarm rate detector.

@@ -1,0 +1,209 @@
+%%%%%%%%%%%%55%%%  Simulations   %%%%%%%%%%%%%%%%%%%%%%%
+\section{Simulations}
+\label{sec;Simulation}
+In this section, the performance of the  proposed methods is investigated and compared with existing methods. 
+%for the  IEEE 118-bus system . 
+In Subsection \ref{state_est_subsec}, we evaluate the performance of the  GSP-WLS estimator from Section \ref{sec;state_est}. In Subsection \ref{ac_state_est_subsec}, we evaluate the performance of the regularized Gauss-Newton method GSP-WLS (AC-model based) from Section \ref{sec;ac_model}.
+The influence of 
+ the sampling policy from Section \ref{sec;sampling} is examined for both cases.
+Finally, in Subsection \ref{BDD_subsec} we evaluate the detection performance of the detector from Section \ref{sec;BDD}.
+%for detecting bad data and FDI attacks.
+
+
+In all simulations, the measurements were generated according to the AC model  \cite{Abur_Gomez_book} and are written explicitly in Appendix \ref{appendix_power_eq}, with the parameters taken from   \cite{iEEEdata} for the IEEE 118-bus system, which has $N=118$ 
+buses and at most $M=952$ measurements (of active and reactive power). The state estimator of  the reference bus is set to $\hat{\theta}_1=0$, and the  noise covariance matrix to $\Rmat=\sigma^2\Imat$, where, unless
+otherwise stated, $\sigma^2=0.01$. The regularization parameters are $\mu=0.1$ for the estimator in \eqref{estimator}-\eqref{estimator_matrix}, and $\mu_{\theta}=0.045$, $\mu_{\vvec}=10$ in \eqref{eq:min_pro_ac}-\eqref{eq:def_L_bar}.
+The performance is evaluated using  $1,000$ Monte-Carlo simulations, unless otherwise stated.
+
+
+
+In order to demonstrate the system observability,
+in Fig. \ref{fig:probability_2_be_observable} we present the estimated probability of the system to be observable, according to Definition \ref{def_obs}, versus the number of  measured buses.
+ The estimated probability of observability is calculated as the  percentage of  the scenarios of observable systems in $100,000$ Monte-Carlo simulations for randomly selected buses in the system.
+It can be seen that this probability  increases as the number of measured buses increases and that the system becomes unobservable with probability $1$ for less than $72$ measured buses.
+		\begin{figure}[hbt]
+		\begin{center}
+		\centering\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/probability_2_be_observable.eps}
+	%	\vspace{-0.35cm}
+		\caption{The estimated probability of  the IEEE 118 bus system to be observable versus the number of measured buses.}
+		\label{fig:probability_2_be_observable}	
+		\end{center}
+	\end{figure}
+%	\vspace{-1cm}
+%%%%%%%%%% Smoothness Check   %%%%%%%%%
+%%%%%%%%%%%%%    algorithm performance  %%%%%%%%%%%%%%%%%%%%%
+\subsection{State estimation and sampling  under the DC-PF model}
+\label{state_est_subsec}
+In the following, we evaluate the performance of the GSP-WLS estimator from \eqref{estimator} and  compare it with the performance of the pm-WLS estimator from \eqref{eq:pseudo_estimator}.
+%Since we assume that there is no historical data,
+The pm-WLS estimator was generated as follows: First, the {\em{a-priori}} estimated  states, $\hat{\thetavec}_{prior}$, were generated from a zero-mean Gaussian distribution with covariance  $0.015\Imat$.
+%which represents a typical variance of the state vector. 
+Second,
+for each simulation 
+we implement the estimator in \eqref{eq:pseudo_estimator}-\eqref{K_2} by using the random value of $\hat{\thetavec}_{prior}$
+and the covariance $\Rmat_{prior}^{-1}=0.5\Imat$.
+%which  represents the low confidence in this pseudo-data.
+
+We compare the estimation performance 
+for the following bus selection policies:
+\begin{enumerate}
+    \item Random bus selection policy (rand.) -  the measured buses  are randomly chosen 
+ independently  from $\{1,\ldots,N\}$,
+ where for more than $72$ buses only observable systems are taken.
+\item Experimentally designed sampling (E-design) \cite{chen2015discrete} -  the basic assumption behind this method is that the measured graph signal (here the power signal) is an $R$ bandlimited  signal in the graph frequency domain. That is,  the GFT of $\zvec_{\text{bus}}$, as defined in \eqref{GFT}, satisfies
+$(\tilde{z}_{\text{bus}})_n=0$,  $n=R+1,\ldots,N$, where $R$ is the cutoff frequency.  Practically, this method maximizes the smallest singular value of the matrix $\Vmat_{{\mathcal{S}},\{1,\ldots,R\}}$, where  we set  $R=48$, by trial and error.
+ %In order to have a fair comparison, we implement this method  in a similar manner to the implementation of Algorithm \ref{Algorithm}.
+Since in practice the $R$-low-pass assumption does not hold for the power injection signal  (as can be seen in Fig. \ref{fig31}), this  commonly-used method that was suggested 
+ in \cite{bandlimite_PSSE} for power systems, is expected to yield poor performance.
+    \item  Minimum  CRB (Alg. 1) - the proposed bus selection policy from Algorithm \ref{Algorithm}, which does not necessarily result in an  observable system.
+\end{enumerate}
+
+
+
+In Figs. \ref{fig:MSE_vs_setSize} and  \ref{fig:MSE_vs_SNR} the MSE of the GSP-WLS estimator  and  of the pm-WLS estimator  are presented 
+ versus the number of measured buses, $q$, and  versus $\frac{1}{\sigma^2}$, respectively, %for the IEEE 118-bus system 
+ with the sampling policies  1)-3). 
+Figure \ref{fig:MSE_vs_SNR} is obtained for
+ $q=48$ measured buses, for which the system is unobservable with  probability almost 1.
+ It can be seen that
+ the MSE decreases as the number of measured buses increases and as $\sigma^2$ decreases.
+ %3
+ In both figures,
+the GSP-WLS estimator outperforms the pm-WLS estimator for any tested sampling policy.
+ %2
+ In Fig. \ref{fig:MSE_vs_setSize}, it can be seen that
+%for the sampling policy from Algorithm \ref{Algorithm},  the pm-WLS,  and the GSP-WLS estimators  %coincide for the case where more than $90$ buses are measured.
+%, since in this case the system is observable. 
+for each sampling policy, the MSE of the GSP-WLS  and the pm-WLS estimators separate from each other where the system becomes  unobservable  (i.e. where $q<72$ for the random sampling, $q<76$ for the E-design sampling, and $q<79$ for Algorithm \ref{Algorithm}). 
+%1
+In addition, it can be seen that the proposed sampling policy from Algorithm \ref{Algorithm} results in a significantly lower MSE than that obtained for the random  and the E-design sampling policies for both  estimators.
+In Fig.   \ref{fig:MSE_vs_SNR} we can see that
+ %For the IEEE 118-bus system the probability to chose randomly a subset of $72$ buses or less, for which the system is observable is neglect (considered power injection and power flow measurements only).%For this network, $72$ optimally placed sensors make the system observable. 
+%We did the experiment with 
+%As expected, the MSE decreases as the the value of $\frac{1}{\sigma^2}$ increases for any estimator and any bus allocation policy.
+%It can be seen that the GSP-WLS estimator with the proposed sampling allocation from Algorithm \ref{Algorithm} outperforms the existing methods for any value of $\frac{1}{\sigma^2}$. Additionally, for each sampling policy the GSP-WLS estimator achieve better MSE that the pm-WLS estimator. Both estimators perform better where the buses are chosen by the proposed Algorithm 1, compared with the other methods. 
+for small values of $\sigma^2$, the differences in the MSE performance of the two estimators are than those obtained for large values of $\sigma^2$. 
+This is because the noise impairs the smoothness of the state signal.
+%Where the 118-bus system was fully measured, including all bus injections and all line flows (in both directions for each line) were measured by buses,
+% we validate by simulations (not shown here) that the performance of the proposed GSP-WLS estimator is better than or equal  to those of the pm-WLS estimator from \eqref{eq:pseudo_estimator} and the classical WLS estimator from \eqref{WLS2}.  
+
+
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_state_vs_samples.eps}\label{fig:MSE_vs_setSize}}
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_state_vs_snr.eps}\label{fig:MSE_vs_SNR}}
+\caption{  State estimation under the DC-PF model: The MSE of the GSP-WLS  and the pm-WLS estimators for 
+    random, E-design, and Algorithm \ref{Algorithm} bus selection methods, for the IEEE 118-bus system  versus: (a) the number of  buses, $q$, with $\sigma^2=0.01$; and (b) $\frac{1}{\sigma^2}$ with $q=48$  buses. }
+    \label{fig:PSSE}
+\end{figure*}
+
+
+
+
+
+
+
+
+ Figure \ref{fig:mse_power} shows the MSE of the power estimator $\hat{\zvec}$  from \eqref{eq:power_estimator}    with the three sampling policies. 
+		 It can be seen  that the MSE decreases as the network size increases, as expected, since  we have fewer  parameters to  estimate with the increase in the number of samples (the estimation error in the measured buses is zero) and the state estimation is more accurate, as we presented in Fig. \ref{fig:MSE_vs_setSize}.
+    %2
+    In addition, the relations between the sampling policies and the estimation methods are similar to in Fig. \ref{fig:MSE_vs_setSize}, where the GSP-WLS estimator with the proposed bus selection policy of Algorithm \ref{Algorithm} achieves the lowest MSE.
+		\begin{figure}[htb]
+		\begin{center}
+		\centering\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_power_vs_samples.eps}
+	%	\vspace{-0.35cm}
+		\caption{Power estimation based on the DC-PF model: 
+		The MSE of the GSP-WLS  and the pm-WLS estimators for  random, E-design, and Algorithm \ref{Algorithm} bus selection methods, for the IEEE 118-bus system and $\sigma^2=0.01$ versus the number of  buses, $q$.}
+		\label{fig:mse_power}	
+		\end{center}
+	\end{figure}
+
+
+\subsection{State estimation and sampling  under the AC-PF model}\label{ac_state_est_subsec}
+In the following, we evaluate the performance of the 
+regularized Gauss-Newton  method for implementing the
+GSP-WLS estimator from Algorithm \ref{Algorithm2}, and  of the pm-WLS estimator from \eqref{eq:min_pro_pseudo_ac} in the estimation of both the phases and the magnitude.
+The  pm-WLS estimator was also implemented by  Algorithm \ref{Algorithm2} with the appropriate  replacements of the regularization terms, i.e. where we use $\hat{\xvec}_{prior}$  and $\Rmat_{prior}^{-1}=\Imat$  instead of $\xvec_0$ and  $\bar{\Lmat}$ (see the discussion after \eqref{eq:min_pro_pseudo_ac}). The maximal number of iterations is set to $l=20$ and $\delta=10^{-8}$.
+
+%We compare the estimation performance  for the bus selection policies from the previous section: rand., E-design and Alg.1. We assume that except the reference bus, all the uses are PQ buses,
+% Let $\nu$ denote the set of buses, where bus 1 is the reference bus
+% and the remaining $|\nu|-1$ buses are PQ buses.
+% In this section we compare to the matrix completion method from \cite{Donti2020Zhang},\cite{zamzam2020modelfree} to the pseudo measurements estimator $(\Hmat^T\Hmat+\rho\Imat)^{-1}\Hmat^T\zvec_{\mathcal{S}}$, now is without the power flow measurements, without noise, simple sampling set, IEEE 14.
+
+% The data created by substituting $\theta$ from \cite{iEEEdata} in the model in \eqref{eq:ac_model}.
+In Fig. \ref{fig:PSSE_phases}
+%and  \ref{fig:MSE_vs_SNR_phases} 
+the MSE of phase estimation by the GSP-WLS estimator (implemented by the regularized Gauss-Newton  method)  and  by the pm-WLS estimator  are presented 
+ versus the number of measured buses, $q$,
+ %and  versus $\frac{1}{\sigma^2}$, respectively, 
+ for  the sampling policies  1)-3). 
+ Similarly, in Fig. \ref{fig:PSSE_magnitudes} 
+ %and  \ref{fig:MSE_vs_SNR_magnitudes} 
+ the MSE of the magnitude estimation is presented.
+%Figures \ref{fig:MSE_vs_SNR_phases} and \ref{fig:MSE_vs_SNR_magnitudes} are obtained for
+ %$q=48$ measured buses, for which the system is unobservable with  probability 1.
+ %1
+ It can be seen that
+ the MSE  decreases as the number of measured buses increases for both the magnitudes and the phases.
+ %   In Figs. \ref{fig:MSE_vs_SNR_phases} and \ref{fig:MSE_vs_SNR_magnitudes} the MSE of the estimators for the bus selection policy from Algorithm \ref{Algorithm2} decreases 
+%  as $\sigma^2$ decreases, while for the other policies the MSE is approximately constant, since for $q=48$ these methods are non-informative.
+ %2 
+It can be seen that the GSP-WLS estimator outperforms the pm-WLS estimator for any sampling policy.
+In Figs. \ref{fig:PSSE_phases} and \ref{fig:PSSE_magnitudes}, it can be seen that
+ for each sampling policy, the MSE of the GSP-WLS  and the pm-WLS estimators separate from each other where the system becomes  unobservable  (i.e. where $q<72$ for the random sampling, $q<76$ for the E-design sampling, and $q<79$ for Algorithm \ref{Algorithm}). 
+%5
+Finally, it can be seen that the  sampling policy from Algorithm \ref{Algorithm} results in a significantly lower MSE than that obtained for the random  and the E-design sampling policies for the GSP-WLS estimator.
+
+
+
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/mse_magnitude_samples.eps}\label{fig:PSSE_phases}}
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/mse_magnitude_samples.eps}\label{fig:PSSE_magnitudes}}
+\caption{State estimation under the AC-PF model: The phase estimation MSE (a) and the magnitude estimation MSE (b) of the GSP-WLS  and the pm-WLS estimators for 
+    random, E-design, and Algorithm \ref{Algorithm} bus selection methods, for the IEEE 118-bus system  versus the number of  buses, $q$.    }
+    \label{fig:PSSE_ac}
+\end{figure*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  Bad-Data Detection  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\subsection{Detection of bad data and FDI attacks}
+	\label{BDD_subsec}
+In the following, we evaluate the detection performance of  the proposed GSP-based detector from \eqref{GSP_detector}  and compare it with those of 1)  $J(\thetavec)$-test from \eqref{eq_BDD}; and
+2) The GFT-based detector from \cite{drayer2018detection}, where the cutoff frequency is chosen such that in normal states $35\%$ of the frequencies pass the filter. In both detectors we use either the WLS estimator from \eqref{WLS2} or the pm-WLS estimator from \eqref{eq:pseudo_estimator} when the system is observable and
+or unobservable, respectively. % \textcolor{red}{Note that before using this detector, a bad-data identification and removal is performed by the Largest Normalized Residual Test from \cite{Abur_Gomez_book}.}
+%For both scenarios, 
+ We tested the bad-data detection method by adding a constant large noise ($\Delta z=4\sigma$) on some random measurements and an undetectable FDI attack ($\Delta\theta=0.1$) on one of the states, i.e. $z_i+\Delta z$ and $\theta_i+\Delta\theta$ in \eqref{reduced model}. This was done on two scenarios: 1) in Fig. \ref{fig:roc_obs}, we have full observability and thus, we use all the injection and flow measurements; 2) in Fig. \ref{fig:roc_unobs},  $q=48$ buses are chosen by  Algorithm \ref{Algorithm} and the system is unobservable.
+The detection performance of the proposed method is demonstrated by the receiver operating characteristic (ROC) curves. For the GSP-based detector in \eqref{GSP_detector}, we choose $\mu=200$ for scenario 1 and $\mu=120$ for scenario 2. This choice reflects the trade-off  between the two  terms on the r.h.s of \eqref{GSP_detector}. %is significantly larger than the right term, and the left term's size increase with the number of measurements.
+
+Figures \ref{fig:roc_obs} and Fig. \ref{fig:roc_unobs} show that 
+the proposed GSP-based detector significantly outperforms the existing methods. 
+%1
+In both scenarios,   the GSP-based  and the GFT-based detectors are able to detect the undetectable FDI attack in addition to the bad data. Thus, these graphical detectors outperform the $J(\thetavec)$-test, which cannot detect the FDI attack \cite{Kosut_Jia_Thomas_Tong_2011,drayer2018detection,morgenstern2020structuralconstrained}.
+%2
+The GSP-based detector is better than the GFT-based detector 
+%because, as can be seen in Fig. \ref{fig30}, many of the entries of the state vector have a value bigger than $0.1$, so the addition of $\Delta\theta$ on some indices does not create dominant high graph frequency component, and because 
+since the state signal is not perfectly bandlimited, as can be seen in Fig.\ref{fig30}.
+%3
+The GSP-based detector, which uses the GSP-WLS estimator, outperforms the two other detectors that are based on  the pm-WLS (or the WLS) estimator.
+This is reasonable since the MSE of the state estimation  by the GSP-WLS estimator  is significantly lower than the MSE of the pm-WLS (or the WLS) estimator, as shown in Fig. \ref{fig:PSSE}.
+% \begin{figure}[hbt]
+%     \centering
+%     \subcaptionbox{\label{fig:roc_obs}}[\linewidth]
+%     {\includegraphics[width=7cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_obs.eps}}
+%     \subcaptionbox{\label{fig:roc_unobs}}[\linewidth]
+%     {\includegraphics[width=7cm]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_unobs.eps}}
+%     \caption{
+%     Detection of bad data and FDI attacks: The ROC of 
+%         the GSP-based detector, the $J(\thetavec)$-test, and the GFT-based detector for the IEEE 118-bus system  with $\Delta z=4\sigma$ and $\Delta\theta=0.1$  [rad] in two scenarios: a) observable network; and b) unobservable network, with $q=48$ buses  chosen by  Algorithm \ref{Algorithm}.}
+% \label{fig:BDD_FDI}
+% \end{figure}
+	
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_obs.eps}\label{fig:roc_obs}}
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_unobs.eps}\label{fig:roc_unobs}}
+\caption{ Detection of bad data and FDI attacks: The ROC of 
+        the GSP-based detector, the $J(\thetavec)$-test, and the GFT-based detector for the IEEE 118-bus system  with $\Delta z=4\sigma$ and $\Delta\theta=0.1$  [rad] in two scenarios: a) observable network; and b) unobservable network, with $q=48$ buses  chosen by  Algorithm \ref{Algorithm}. }
+    \label{fig:BDD_FDI}
+\end{figure*}
+\clearpage

@@ -1,0 +1,122 @@
+\chapter{The measurement function $h(\xvec)$ in the AC-PF model} \label{appendix_power_eq}
+In this section we first introduce the complex power equation derive from  Ohm’s and Kirchoff’s laws from \cite{Giannakis_Wollenberg_2013} and then the formulation of them as real equations that we used in the simulations in Section \ref{sec;Simulation}. The formulation is similar to \cite{Abur_Gomez_book}.
+
+
+
+Letting $v_m$ denote
+the complex voltage at node $m$, $i_{mn}$ the current flowing from node $m$ to $n$, and invoking Ohm’s and Kirchoff’s laws yields $i_{mn} = (jb_{c,mn}/2 + y_{mn})v_m - y_{mn}v_n$, where $y_{mn}$ and $ b_{c,mn}$
+are the line series admittance and the total charging susceptance, respectively. 
+By Kirchoff’s current law, the complex current at bus $m$ denoted by $i_m$ must equal the sum of currents on the lines incident to bus $m$; that is, $i_{m} = \sum\limits_{n\in\mathcal{N}_m}(jb_{c,mn}/2 + y_{mn})v_m - \sum\limits_{n\in\mathcal{N}_m}y_{mn}v_n$ where $\mathcal{N}_m$ is the set of buses directly connected to bus $m$.
+Collecting node voltages (currents) in the vector $v$ ($i$), leads to the multivariate Ohm’s law $\textbf{i}=\Ymat\vvec$, where 
+\begin{equation}
+\label{equ:Y}
+\displaystyle Y_{m,n} = \begin{cases}
+	\displaystyle \sum_{k\in{\mathcal{N}}_m } (y_{m,k}+jb_{c,mk}/2),& m = n \\
+  \displaystyle  -y_{m,n},& (m, n) \in \xi \\
+     \displaystyle 0,& \text{otherwise}
+\end{cases}.
+\end{equation}
+
+Let $s_m \define p_m + jq_m$ be the complex power injected at bus $m$ whose real and imaginary parts are the active (reactive) power $p_m$ ($q_m$). For bus $m$ and with $*$ denoting conjugation, it holds that $s_m = v_mi^*_m$ , or after collecting all power injections in
+$\svec \in \mathbb{C}^N$ one arrives at \begin{equation}\label{eq:power_inj}
+\svec=\text{diag}(\vvec)\Ymat^*\vvec^*.    
+\end{equation}
+ The complex power flowing from bus $m$ to a neighboring bus $n$
+is similarly given by 
+\beqna\label{eq:power_flows}
+s_{mn} = v_{m}i_{mn}^*.
+\eeqna
+We denote in  $\svec_{flows} \in \mathbb{C}^P$ the vector of all complex power flows.
+% In \cite{Abur_Gomez_book} they organize the power equation as follows:
+In the simulations we implement the power injection measurements by \eqref{eq:power_inj} and $\svec_{flows}$ calculated by $\eqref{eq:power_flows}$ as follows:
+\begin{equation}
+    \hvec(\xvec)=\begin{bmatrix}\pvec\\\qvec\\\pvec_{flows}\\\qvec_{flows}\end{bmatrix}=\begin{bmatrix}\text{real}(\svec)\\\text{imag}(\svec)\\\text{real}(\svec_{flows})\\\text{imag}(\svec_{flows})\end{bmatrix}
+,~~
+    \xvec=\begin{bmatrix}\thetavec_{\bar{\nu}} \\ \vvec_{\bar{\nu}}\end{bmatrix}.
+    \end{equation}
+Correspondingly, the gradient of $\hvec(\xvec)$ by $\xvec$ is
+\beqna
+\Hmat\define\frac{\partial\hvec(\xvec)}{\partial\xvec}=\begin{bmatrix}\frac{\partial\pvec }{\partial \thetavecsmall} 
+&\frac{\partial\pvec }{\partial \vvec}  \\ \frac{\partial\qvec }{\partial \thetavecsmall} & \frac{\partial\qvec }{\partial \vvec}  \\
+\frac{\partial\pvec_{flows} }{\partial \thetavecsmall} 
+&\frac{\partial\pvec_{flows} }{\partial \vvec}  \\ \frac{\partial\qvec_{flows} }{\partial \thetavecsmall} & \frac{\partial\qvec_{flows} }{\partial \vvec}  
+\end{bmatrix},
+\eeqna
+By using $\Ymat=\Gmat+j\Bmat$ and neglecting the admittance of the shunt branch connected to the buses, the expressions for each partition are given below \cite{Abur_Gomez_book}:\begin{itemize}
+    
+\item Elements corresponding to real power injection measurements:
+\beqna
+\frac{\partial p_m}{\partial\theta_m}&=&\sum\limits_{k=1}^N v_m v_k(-G_{mk}\sin(\theta_{mk})+B_{mk}\cos(\theta_{mk}))-v_m^2B_{mm}\label{eq;p_m_theta_m}\\
+\frac{\partial p_m}{\partial\theta_n}&=&v_m v_n(G_{mn}\sin(\theta_{mk})-B_{mn}\cos(\theta_{mn}))\label{eq;p_m_theta_n}\\
+\frac{\partial p_m}{\partial v_m}&=&\sum\limits_{k=1}^N  v_k(G_{mk}\cos(\theta_{mk})+B_{mk}\sin(\theta_{mk}))+v_m G_{mm}\label{eq;p_m_v_m}\\
+\frac{\partial p_m}{\partial v_n}&=&v_n(G_{mn}\cos(\theta_{mn})+B_{mn}\sin(\theta_{mn}))\label{eq;p_m_v_n}
+\eeqna
+\item Elements corresponding to reactive power injection measurements:
+\beqna
+\frac{\partial q_m}{\partial\theta_m}&=&\sum\limits_{k=1}^N v_m v_k(G_{mk}\cos(\theta_{mk})+B_{mk}\sin(\theta_{mk}))-v_m^2G_{mm}\label{eq;q_m_theta_m}\\
+\frac{\partial q_m}{\partial\theta_n}&=&v_m v_n(-G_{mn}\cos(\theta_{mn})-B_{mn}\sin(\theta_{mn}))\label{eq;q_m_theta_n}\\
+\frac{\partial q_m}{\partial v_m}&=&\sum\limits_{k=1}^N  v_k(G_{mk}\sin(\theta_{mk})-B_{mk}\cos(\theta_{mk}))-v_m B_{mm}\label{eq;q_m_v_m}\\
+\frac{\partial q_m}{\partial v_n}&=&v_n(G_{mn}\sin(\theta_{mn})-B_{mn}\cos(\theta_{mn}))\label{eq;q_m_v_n}
+\eeqna
+\item Elements corresponding to real power flow measurements:
+\beqna
+\frac{\partial p_{mn}}{\partial\theta_m}&=& v_m v_n(-G_{mn}\sin(\theta_{mn})+B_{mn}\cos(\theta_{mk}))\\
+\frac{\partial p_{mn}}{\partial\theta_n}&=&v_m v_n(G_{mn}\sin(\theta_{mk})-B_{mn}\cos(\theta_{mn}))\\
+\frac{\partial p_{mn}}{\partial v_m}&=&  v_n(G_{mn}\cos(\theta_{mn})+B_{mn}\sin(\theta_{mn}))-2v_m G_{mn}\\
+\frac{\partial p_{mn}}{\partial v_n}&=&v_m(G_{mn}\cos(\theta_{mn})+B_{mn}\sin(\theta_{mn}))
+\eeqna
+\item Elements corresponding to reactive power flow measurements:
+\beqna
+\frac{\partial q_{mn}}{\partial\theta_m}&=& v_m v_n(G_{mn}\cos(\theta_{mn})+B_{mn}\sin(\theta_{mn}))\\
+\frac{\partial q_{mn}}{\partial\theta_n}&=&v_m v_n(-G_{mn}\cos(\theta_{mn})-B_{mn}\sin(\theta_{mn}))\\
+\frac{\partial q_{mn}}{\partial v_m}&=&v_n(G_{mn}\sin(\theta_{mn})-B_{mn}\cos(\theta_{mn}))+2v_m B_{mn}\\
+\frac{\partial q_{mn}}{\partial v_n}&=&v_m(G_{mn}\sin(\theta_{mn})-B_{mn}\cos(\theta_{mn}))
+\eeqna
+\end{itemize}
+
+The sub-matrix of $\Hmat$ corresponding to the power injection measurements can be written only by matrices and vectors:
+\beqna\label{eq:injection_jacobian_vector}
+\begin{bmatrix}\frac{\partial\pvec}{\partial\xvec}\\\frac{\partial\qvec}{\partial\xvec}\end{bmatrix}=\begin{bmatrix}\text{real}\left(\Jmat_{\theta}\right) 
+& \text{real}\left(\Jmat_{\vvec}\right)  \\ \text{imag}\left(\Jmat_{\theta}\right) & \text{imag}\left(\Jmat_{\vvec}\right) 
+\end{bmatrix},
+\eeqna
+where
+\beqna\label{eq;J_theta}
+    \Jmat_{\theta}&\define& j\text{diag}(\vvec)\left(\text{diag}(\Ymat^*\vvec^*)-\Ymat^*\text{diag}(\vvec^*)\right)
+\\\label{eq;J_v}
+    \Jmat_{\vvec}&\define& \text{diag}(\exp(j\thetavec))\text{diag}(\Ymat^*\vvec^*)+\text{diag}(\vvec)\Ymat^*\text{diag}(\exp(-j\thetavec))
+\eeqna
+\textbf{Connection between Eqs. \eqref{eq:injection_jacobian_vector}-\eqref{eq;J_v} to Eqs.\eqref{eq;p_m_theta_m}-\eqref{eq;q_m_v_n}:}\newline
+By writing a general entry in $\Jmat_{\theta}$ and in $\Jmat_{\vvec}$ we validate that the equation in \eqref{eq:injection_jacobian_vector}-\eqref{eq;J_v} coincides with Eqs.\eqref{eq;p_m_theta_m}-\eqref{eq;q_m_v_n} from \cite{Abur_Gomez_book}.  By substituting $Y_{mn}=G_{mn}+B_{mn}$, using the Kronecker delta, i.e. $\delta_{mn}=1\text{ if } m=n\text{, else } 0$, and group together the real and imaginary parts we get:
+% \begin{equation}
+% [\Jmat_{\theta}]_{k,n}=iv_k(\sum_{j=1}^N y_{k,j}^*v_j^*\delta_{n,k}-y_{k,n}^*v_{n}^*)
+% \end{equation}
+
+\beqna
+[\Jmat_{\theta}]_{m,n}&=&j(\sum_{k=1}^N (G_{m,k}-jB_{m,k})|v_m||v_k|(\cos(\theta_{m,k})+j\sin(\theta_{m,k}))\delta_{n,m}-(G_{m,n}-jB_{m,n})|v_m ||v_{n}|(\cos(\theta_{m,n})+j\sin(\theta_{m,n})))
+\nonumber\\&=&j(\sum_{k=1}^N |v_m||v_k|((G_{m,k}\cos(\theta_{m,k})+B_{m,k}\sin(\theta_{m,k}))+j((G_{m,k}\sin(\theta_{m,k})-B_{m,k}\cos(\theta_{m,k}))))\delta_{n,m}\nonumber\\&&-|v_m ||v_{n}|((G_{m,k}\cos(\theta_{m,n})+B_{m,n}\sin(\theta_{m,n}))+j((G_{m,n}\sin(\theta_{m,n})-B_{m,n}\cos(\theta_{m,n})))))
+\nonumber\\&=&j\sum_{k=1}^N |v_m||v_k|(G_{m,k}\cos(\theta_{m,k})+B_{m,k}\sin(\theta_{m,k}))\delta_{n,m}-(\sum_{k=1}^N |v_m||v_k|((G_{m,k}\sin(\theta_{m,k})-B_{m,k}\cos(\theta_{m,k})))\delta_{n,m}\nonumber\\&&-j|v_m ||v_{n}|(G_{m,k}\cos(\theta_{m,n})+B_{m,n}\sin(\theta_{m,n}))+|v_m ||v_{n}|((G_{m,n}\sin(\theta_{m,n})-B_{m,n}\cos(\theta_{m,n}))))
+\nonumber\\&=&j(\sum_{k=1}^N |v_m||v_k|(G_{m,k}\cos(\theta_{m,k})+B_{m,k}\sin(\theta_{m,k}))\delta_{n,m}-|v_m ||v_{n}|(G_{m,k}\cos(\theta_{m,n})+B_{m,n}\sin(\theta_{m,n})))
+\\\nonumber&-&\sum_{k=1}^N |v_m||v_k|((G_{m,k}\sin(\theta_{m,k})-B_{m,k}\cos(\theta_{m,k})))\delta_{n,m}+|v_m ||v_{n}|((G_{m,n}\sin(\theta_{m,n})-B_{m,n}\cos(\theta_{m,n}))).
+\eeqna
+By separating the real and the imaginary part of $\Jmat_{\thetavecsmall}$:
+\beqna\label{eq;real_J_theta}
+\text{real}([\Jmat_{\theta}]_{m,n})&=&-\sum_{k=1}^N |v_m||v_k|((G_{m,k}\sin(\theta_{m,k})-B_{m,k}\cos(\theta_{m,k})))\delta_{n,m}+|v_m ||v_{n}|((G_{m,n}\sin(\theta_{m,n})-B_{m,n}\cos(\theta_{m,n})))
+\nonumber\\&=&\sum_{k=1}^N |v_m||v_k|((-G_{m,k}\sin(\theta_{m,k})+B_{m,k}\cos(\theta_{m,k})))-|v_m |^2B_{m,m},\\
+\label{eq;imag_J_theta}
+\text{imag}([\Jmat_{\theta}]_{m,n})&=&\sum_{k=1}^N |v_m||v_k|(G_{m,k}\cos(\theta_{m,k})+B_{m,k}\sin(\theta_{m,k}))\delta_{n,m}-|v_m ||v_{n}|(G_{m,k}\cos(\theta_{m,n})+B_{m,n}\sin(\theta_{m,n})).
+\eeqna
+One can see that \eqref{eq;real_J_theta} with $m=n$ coincides with \eqref{eq;p_m_theta_m} and  when $m\neq n$ \eqref{eq;real_J_theta} coincides with \eqref{eq;p_m_theta_n}. Similarly, \eqref{eq;imag_J_theta} coincides with \eqref{eq;q_m_theta_m} when $m=n$ and with \eqref{eq;q_m_theta_n} otherwise.
+ By substituting $Y_{mn}=G_{mn}+B_{mn}$ and group together the real and imaginary parts we get:
+\beqna
+    [\Jmat_{\vvec}]_{m,n}&=& \sum_{k=1}^N (G_{m,k}-jB_{m,k})|v_k|(\cos(\theta_{m,k})+j\sin(\theta_{m,k}))\delta_{n,m}+|v_m|(G_{m,n}-jB_{m,n})(\cos(\theta_{m,n})+j\sin(\theta_{m,n}))\nonumber\\
+&=& \sum_{k=1}^N |v_k|((G_{m,k}\cos(\theta_{m,k})+B_{m,k}\sin(\theta_{m,k}))+j((G_{m,k}\sin(\theta_{m,k})-B_{m,k}\cos(\theta_{m,k}))))\delta_{n,m}\nonumber\\ &&+|v_m |((G_{m,k}\cos(\theta_{m,n})+B_{m,n}\sin(\theta_{m,n}))+j((G_{m,n}\sin(\theta_{m,n})-B_{m,n}\cos(\theta_{m,n}))))\nonumber\\
+&=& \sum_{k=1}^N |v_k|(G_{m,k}\cos(\theta_{m,k})+B_{m,k}\sin(\theta_{m,k}))\delta_{n,m}+|v_m |(G_{m,n}\cos(\theta_{m,n})+B_{m,n}\sin(\theta_{m,n}))\nonumber\\ 
+    &&+j\sum_{k=1}^N |v_k|(G_{m,k}\sin(\theta_{m,k})-B_{m,k}\cos(\theta_{m,k}))\delta_{n,m}+j|v_m |(G_{m,n}\sin(\theta_{m,n})-B_{m,n}\cos(\theta_{m,n}))
+\eeqna
+By separating the real and the imaginary part of $\Jmat_{\vvec}$:
+\beqna\label{eq;real_J_v}
+\text{real}([\Jmat_{\vvec}]_{m,n})&=& \sum_{k=1}^N |v_k|(G_{m,k}\cos(\theta_{m,k})+B_{m,k}\sin(\theta_{m,k}))\delta_{n,m}+|v_m |(G_{m,n}\cos(\theta_{m,n})+B_{m,n}\sin(\theta_{m,n}))\\\label{eq;imag_J_v}
+\text{imag}([\Jmat_{\vvec}]_{m,n})&=& \sum_{k=1}^N |v_k|(G_{m,k}\sin(\theta_{m,k})-B_{m,k}\cos(\theta_{m,k}))\delta_{n,m}+|v_m |(G_{m,n}\sin(\theta_{m,n})-B_{m,n}\cos(\theta_{m,n}))
+\eeqna
+One can see that \eqref{eq;real_J_v} with $m=n$ coincides with \eqref{eq;p_m_v_m} and  when $m\neq n$ \eqref{eq;real_J_v} coincides with \eqref{eq;p_m_v_n}. Similarly, \eqref{eq;imag_J_v} coincides with \eqref{eq;q_m_v_m} when $m=n$ and with \eqref{eq;q_m_v_n} otherwise.

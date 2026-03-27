@@ -1,0 +1,738 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.17)  26 MAR 2026 18:20
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2026/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count271
+\c@chapter=\count272
+\c@section=\count273
+\c@subsection=\count274
+\c@subsubsection=\count275
+\c@paragraph=\count276
+\c@subparagraph=\count277
+\c@figure=\count278
+\c@table=\count279
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+) (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count280
+\Gm@cntv=\count281
+\c@Gm@tempcnt=\count282
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks20
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/subfig/subfig.sty
+Package: subfig 2005/06/28 ver: 1.3 subfig package
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen157
+\captionmargin=\dimen158
+\caption@leftmargin=\dimen159
+\caption@rightmargin=\dimen160
+\caption@width=\dimen161
+\caption@indent=\dimen162
+\caption@parindent=\dimen163
+\caption@hangindent=\dimen164
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count283
+\c@continuedfloat=\count284
+)
+\c@KVtest=\count285
+\sf@farskip=\skip51
+\sf@captopadj=\dimen165
+\sf@capskip=\skip52
+\sf@nearskip=\skip53
+\c@subfigure=\count286
+\c@subfigure@save=\count287
+\c@lofdepth=\count288
+\c@subtable=\count289
+\c@subtable@save=\count290
+\c@lotdepth=\count291
+\sf@top=\skip54
+\sf@bottom=\skip55
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 106.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/xetex.def
+File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
+))
+\Gin@req@height=\dimen166
+\Gin@req@width=\dimen167
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count292
+\calc@Bcount=\count293
+\calc@Adimen=\dimen168
+\calc@Bdimen=\dimen169
+\calc@Askip=\skip56
+\calc@Bskip=\skip57
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count294
+\calc@Cskip=\skip58
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip59
+
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen170
+)) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen171
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count295
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count296
+\leftroot@=\count297
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count298
+\DOTSCASE@=\count299
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen172
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count300
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count301
+\dotsspace@=\muskip17
+\c@parentequation=\count302
+\dspbrk@lvl=\count303
+\tag@help=\toks22
+\row@=\count304
+\column@=\count305
+\maxfields@=\count306
+\andhelp@=\toks23
+\eqnshift@=\dimen173
+\alignsep@=\dimen174
+\tagshift@=\dimen175
+\tagwidth@=\dimen176
+\totwidth@=\dimen177
+\lineht@=\dimen178
+\@envbody=\toks24
+\multlinegap=\skip60
+\multlinetaggap=\skip61
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+\g_MT_multlinerow_int=\count307
+\l_MT_multwidth_dim=\dimen179
+\origjot=\skip62
+\l_MT_shortvdotswithinadjustabove_dim=\dimen180
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen181
+\l_MT_above_intertext_sep=\dimen182
+\l_MT_below_intertext_sep=\dimen183
+\l_MT_above_shortintertext_sep=\dimen184
+\l_MT_below_shortintertext_sep=\dimen185
+\xmathstrut@box=\box55
+\xmathstrut@dim=\dimen186
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (/usr/local/texlive/2026/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks26
+\thm@bodyfont=\toks27
+\thm@headfont=\toks28
+\thm@notefont=\toks29
+\thm@headpunct=\toks30
+\thm@preskip=\skip63
+\thm@postskip=\skip64
+\thm@headsep=\skip65
+\dth@everypar=\toks31
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/bbm-macros/bbm.sty
+Package: bbm 1999/03/15 V 1.2 provides fonts for set symbols - TH
+LaTeX Font Info:    Overwriting math alphabet `\mathbbm' in version `bold'
+(Font)                  U/bbm/m/n --> U/bbm/bx/n on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathbbmss' in version `bold'
+(Font)                  U/bbmss/m/n --> U/bbmss/bx/n on input line 35.
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/epsfig.sty
+Package: epsfig 2024/01/14 v1.7b (e)psfig emulation (SPQR)
+\epsfxsize=\dimen187
+\epsfysize=\dimen188
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/varioref.sty
+Package: varioref 2025/01/14 v1.6g package for extended references (FMi)
+\c@vrcnt=\count308
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/natbib/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip66
+\bibsep=\skip67
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count309
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/arydshln/arydshln.sty
+Package: arydshln 2019/02/21 v1.76 
+\dashlinedash=\dimen189
+\dashlinegap=\dimen190
+\adl@box=\box56
+\adl@height=\dimen191
+\adl@heightsave=\dimen192
+\adl@depth=\dimen193
+\adl@depthsave=\dimen194
+\adl@finaldepth=\dimen195
+\adl@columns=\count310
+\adl@ncol=\count311
+\adl@currentcolumn=\count312
+\adl@currentcolumnsave=\count313
+\adl@totalheight=\count314
+\adl@totalheightsave=\count315
+\adl@dash=\count316
+\adl@gap=\count317
+\adl@cla=\count318
+\adl@clb=\count319
+\adl@everyvbox=\toks32
+\adl@LTpagetotal=\dimen196
+)
+==> First Aid for arydshln.sty applied!
+(/usr/local/texlive/2026/texmf-dist/tex/latex/paralist/paralist.sty
+Package: paralist 2017/01/22 v2.7 Extended list environments
+\pltopsep=\skip68
+\plpartopsep=\skip69
+\plitemsep=\skip70
+\plparsep=\skip71
+\pl@lab=\toks33
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+Package: algpseudocode 
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count320
+\c@ALG@rem=\count321
+\c@ALG@nested=\count322
+\ALG@tlm=\skip72
+\ALG@thistlm=\skip73
+\c@ALG@Lnr=\count323
+\c@ALG@blocknr=\count324
+\c@ALG@storecount=\count325
+\c@ALG@tmpcounter=\count326
+\ALG@tmplength=\skip74
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/algorithms/algorithm.sty
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating environment
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count327
+\float@exts=\toks34
+\float@box=\box57
+\@float@everytoks=\toks35
+\@floatcapt=\box58
+)
+\@float@every@algorithm=\toks36
+\c@algorithm=\count328
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/color.sty
+Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: xetex.def on input line 149.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/usr/local/texlive/2026/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/commath/commath.sty
+Invalid UTF-8 byte or sequence at line 6 replaced by U+FFFD.
+Invalid UTF-8 byte or sequence at line 9 replaced by U+FFFD.
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/appendix/appendix.sty
+Package: appendix 2020/02/08 v1.2c extra appendix facilities
+\c@@pps=\count329
+\c@@ppsavesec=\count330
+\c@@ppsaveapp=\count331
+)
+\c@theorem=\count332
+\c@lemma=\count333
+\c@remark=\count334
+\c@definition=\count335
+\c@proposition=\count336
+\c@conjecture=\count337
+ (./myshorts.tex) (/usr/local/texlive/2026/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2025/10/21 v1.2g Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup6
+\symboldletters=\mathgroup7
+\symboldsymbols=\mathgroup8
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/oberdiek/stackrel.sty
+Package: stackrel 2016/05/16 v1.3 Adding subscript option to stackrel (HO)
+ (/usr/local/texlive/2026/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+ (/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)) (/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+)) (/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-xetex.def
+File: l3backend-xetex.def 2025-10-09 L3 backend support: XeTeX
+\g__graphics_track_int=\count338
+\g__pdfannot_backend_int=\count339
+\g__pdfannot_backend_link_int=\count340
+) (/Users/zeltzer/Documents/thesis/.texpadtmp/main.aux (/Users/zeltzer/Documents/thesis/.texpadtmp/main_titlepage.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_abstract.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_acknowledgement.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_abbreviations.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_GSP_background.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_power_background.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_GSP_properties_of_the_states.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_estimator.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_sampling.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_Bad_data.aux)
+(/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_ac_model_v2.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_simulations.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/Identifying_Smooth_Graph_Signals/main_detection_smoothness.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_conclusion.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix_power_eq.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/Identifying_Smooth_Graph_Signals/appendix_condition_num.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/Identifying_Smooth_Graph_Signals/appendix_asymptotic_pfa.aux))
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 52.
+LaTeX Font Info:    ... okay on input line 52.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* driver: xetex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(56.9055pt, 483.69687pt, 56.9055pt)
+* v-part:(T,H,B)=(56.9055pt, 731.23584pt, 56.9055pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=483.69687pt
+* \textheight=731.23584pt
+* \oddsidemargin=-15.36449pt
+* \evensidemargin=-15.36449pt
+* \topmargin=-52.36449pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=57.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: subfig package v1.3 is loaded.
+Package caption Info: float package is loaded.
+Package caption Info: End \AtBeginDocument code.
+\openout2 = `main_titlepage.aux'.
+
+(./main_titlepage.tex
+File: BGU.png Graphic file (type bmp)
+<BGU.png>
+ [1
+
+
+]
+File: BGU.png Graphic file (type bmp)
+<BGU.png>
+ [1])
+\openout2 = `main_abstract.aux'.
+
+ (./main_abstract.tex
+LaTeX Font Info:    Trying to load font information for U+msa on input line 10.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 10.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [2
+
+
+
+
+]) [3]
+\openout2 = `main_acknowledgement.aux'.
+
+ (./main_acknowledgement.tex) [4
+
+
+
+
+] (/Users/zeltzer/Documents/thesis/.texpadtmp/main.toc [5
+
+
+
+])
+\tf@toc=\write3
+\openout3 = `main.toc'.
+
+ [6] (/Users/zeltzer/Documents/thesis/.texpadtmp/main.lof [1
+
+
+])
+\tf@lof=\write4
+\openout4 = `main.lof'.
+
+ [2] (/Users/zeltzer/Documents/thesis/.texpadtmp/main.lot)
+\tf@lot=\write5
+\openout5 = `main.lot'.
+
+ (/Users/zeltzer/Documents/thesis/.texpadtmp/main.loa)
+\tf@loa=\write6
+\openout6 = `main.loa'.
+
+ [3
+
+]
+\openout2 = `main_abbreviations.aux'.
+
+ (./main_abbreviations.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 2--84
+
+ []
+
+[4
+
+
+
+] (./main_introduction_GSP.tex
+Chapter 1.
+[5
+
+
+
+]) (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_introduction.tex [6]) (./Identifying_Smooth_Graph_Signals/main_identify_smooth_graph_signals_introduction.tex [7]) (./main_contributions.tex [8] [9]) [10]
+\openout2 = `main_GSP_background.aux'.
+
+ (./main_GSP_background.tex
+Chapter 2.
+[11
+
+
+]
+File: general_figs/undirectedgraph.png Graphic file (type bmp)
+<general_figs/undirectedgraph.png>
+ [12] [13]
+Overfull \hbox (1.78644pt too wide) detected at line 169
+[][] []\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 ;  ^^\ > \OT1/cmr/m/n/10 0
+ []
+
+File: Identifying_Smooth_Graph_Signals/GMR_filter.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/GMR_filter.eps>
+File: Identifying_Smooth_Graph_Signals/tikhinov_filter.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/tikhinov_filter.eps>
+[14]
+File: Identifying_Smooth_Graph_Signals/diffusion_filter.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/diffusion_filter.eps>
+File: Identifying_Smooth_Graph_Signals/all_pass_filter.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/all_pass_filter.eps>
+ [15]) [16]
+\openout2 = `main_power_background.aux'.
+
+ (./main_power_background.tex [17
+
+
+
+]
+File: general_figs/ieee30.eps Graphic file (type eps)
+<general_figs/ieee30.eps>
+File: general_figs/30_bus_graph.eps Graphic file (type eps)
+<general_figs/30_bus_graph.eps>
+ [18] [19]) [20]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_GSP_properties_of_the_states.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_GSP_properties_of_the_states.tex
+Chapter 3.
+[21
+
+
+
+
+] [22]
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_phase_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_phase_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_phase_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_phase_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_phase_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_phase_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_v_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_v_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_v_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_v_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_v_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_v_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_power_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_power_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_power_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_power_gft.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_power_gft.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_power_gft.eps>
+ [23]) [24] [25] [26] [27]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_estimator.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_estimator.tex [28
+
+
+
+] [29] [30]) [31]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_sampling.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_sampling.tex [32
+
+
+
+]) [33] [34]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_Bad_data.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_Bad_data.tex [35
+
+
+
+] [36] [37]
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/high_pass_filters.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/high_pass_filters.eps>
+) [38]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_ac_model_v2.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_ac_model_v2.tex [39
+
+
+
+] [40] [41] [42]) [43]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_simulations.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_simulations.tex
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/probability_2_be_observable.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/probability_2_be_observable.eps>
+ [44
+
+
+
+]
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_state_vs_samples.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_state_vs_samples.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_state_vs_snr.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_state_vs_snr.eps>
+ [45]
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_power_vs_samples.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/DC_power_vs_samples.eps>
+ [46]
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/mse_magnitude_samples.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/mse_magnitude_samples.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/mse_magnitude_samples.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/mse_magnitude_samples.eps>
+ [47]
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_obs.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_obs.eps>
+File: Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_unobs.eps Graphic file (type eps)
+<Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/roc_unobs.eps>
+ [48] [49])
+\openout2 = `Identifying_Smooth_Graph_Signals/main_detection_smoothness.aux'.
+
+ (./Identifying_Smooth_Graph_Signals/main_detection_smoothness.tex
+Chapter 4.
+[50
+
+
+
+
+
+] [51] [52] [53] [54] [55] [56] [57]
+File: Identifying_Smooth_Graph_Signals/ROC_case1.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/ROC_case1.eps>
+File: Identifying_Smooth_Graph_Signals/ROC_case2.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/ROC_case2.eps>
+File: Identifying_Smooth_Graph_Signals/ROC_case3.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/ROC_case3.eps>
+ [58] [59]
+File: Identifying_Smooth_Graph_Signals/ROC_case4.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/ROC_case4.eps>
+File: Identifying_Smooth_Graph_Signals/ROC_case5.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/ROC_case5.eps>
+File: Identifying_Smooth_Graph_Signals/ROC_case6.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/ROC_case6.eps>
+ [60]
+File: Identifying_Smooth_Graph_Signals/Asymptotic_pfa_1.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/Asymptotic_pfa_1.eps>
+ [61
+
+
+]
+File: Identifying_Smooth_Graph_Signals/ROC_power.eps Graphic file (type eps)
+<Identifying_Smooth_Graph_Signals/ROC_power.eps>
+) [62]
+\openout2 = `main_conclusion.aux'.
+
+ (./main_conclusion.tex
+Chapter 5.
+) [63
+
+
+
+
+] [64] [65
+
+
+
+
+]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix.tex
+Appendix A.
+) [66
+
+
+]
+\openout2 = `State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix_power_eq.aux'.
+
+ (./State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix_power_eq.tex
+Appendix B.
+[67
+
+
+
+
+] [68] [69]
+Overfull \hbox (52.21649pt too wide) in alignment at lines 95--101
+ [][][] []
+ []
+
+
+Overfull \hbox (39.87407pt too wide) in alignment at lines 103--108
+ [][][] []
+ []
+
+
+Overfull \hbox (6.78235pt too wide) in alignment at lines 111--116
+ [][][] []
+ []
+
+[70]) [71]
+\openout2 = `Identifying_Smooth_Graph_Signals/appendix_condition_num.aux'.
+
+ (./Identifying_Smooth_Graph_Signals/appendix_condition_num.tex
+Appendix C.
+) [72
+
+
+
+
+] [73]
+\openout2 = `Identifying_Smooth_Graph_Signals/appendix_asymptotic_pfa.aux'.
+
+ (./Identifying_Smooth_Graph_Signals/appendix_asymptotic_pfa.tex
+Appendix D.
+[74
+
+
+
+
+]) [75] (/Users/zeltzer/Documents/thesis/.texpadtmp/main.bbl
+Underfull \hbox (badness 2644) in paragraph at lines 25--27
+[]\TU/lmr/m/n/10 GeeksForGeeks. Graph data structure and algorithms. [Online]. Available:
+ []
+
+[76
+
+
+
+] [77] [78] [79] [80] [81] [82]) [83] (/Users/zeltzer/Documents/thesis/.texpadtmp/main.aux (/Users/zeltzer/Documents/thesis/.texpadtmp/main_titlepage.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_abstract.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_acknowledgement.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_abbreviations.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_GSP_background.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_power_background.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_GSP_properties_of_the_states.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_estimator.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_sampling.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_Bad_data.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_ac_model_v2.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_simulations.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/Identifying_Smooth_Graph_Signals/main_detection_smoothness.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/main_conclusion.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix_power_eq.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/Identifying_Smooth_Graph_Signals/appendix_condition_num.aux) (/Users/zeltzer/Documents/thesis/.texpadtmp/Identifying_Smooth_Graph_Signals/appendix_asymptotic_pfa.aux))
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 8941 strings out of 468168
+ 178658 string characters out of 5432815
+ 562161 words of memory out of 5000000
+ 37313 multiletter control sequences out of 15000+600000
+ 647156 words of font info for 132 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 70i,22n,79p,892b,592s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on /Users/zeltzer/Documents/thesis/.texpadtmp/main.pdf (90 pages).

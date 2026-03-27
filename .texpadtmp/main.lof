@@ -1,0 +1,53 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Example of an undirected graph with $5$ nodes and $7$ edges \cite {geeks_for_geeks}.}}{12}{}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces The GFT of the input signal (top) and of the output signal (bottom) for $\psi ({\bf {L}})=({\bf {L}}^{0.5})^{\dagger }$ (a), and $\psi ({\bf {L}})=({\bf {I}}+{\bf {L}})^{-1}$ (b).}}{15}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{15}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{15}{}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces The GFT of the input signal (top) and of the output signal (bottom) for $\psi ({\bf {L}})=\exp (-{\bf {L}})$ (a), and $\psi ({\bf {L}})={\bf {I}}$ (b).}}{15}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{15}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{15}{}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Motivating example: IEEE 30-bus system \cite {iEEEdata} (a) and its representation as a graph (b). The node color represents the state signal value \cite {Tirza_GSP}. }}{18}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{18}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{18}{}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces The state vector (top) and its GFT (bottom) for IEEE 30-bus system (a), IEEE 57-bus system (b), and IEEE 118-bus system (c).}}{25}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{25}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{25}{}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{25}{}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces The voltages magnitude vector (top) and its GFT (bottom) for IEEE 30-bus system (a), IEEE 57-bus system (b), and IEEE 118-bus system (c).}}{26}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{26}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{26}{}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{26}{}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces The active power measurements vector (top) and its GFT (bottom) for IEEE 30-bus system (a), IEEE 57-bus system (b), and IEEE 118-bus system (c).}}{27}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{27}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{27}{}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{27}{}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces The frequency responses of the graph filters from \eqref {our_filter} (top) and \eqref {equ:frequencyResponseHard} (bottom).}}{38}{}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces The estimated probability of the IEEE 118 bus system to be observable versus the number of measured buses.}}{44}{}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces State estimation under the DC-PF model: The MSE of the GSP-WLS and the pm-WLS estimators for random, E-design, and Algorithm \ref {Algorithm} bus selection methods, for the IEEE 118-bus system versus: (a) the number of buses, $q$, with $\sigma ^2=0.01$; and (b) $\frac {1}{\sigma ^2}$ with $q=48$ buses. }}{46}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{46}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{46}{}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Power estimation based on the DC-PF model: The MSE of the GSP-WLS and the pm-WLS estimators for random, E-design, and Algorithm \ref {Algorithm} bus selection methods, for the IEEE 118-bus system and $\sigma ^2=0.01$ versus the number of buses, $q$.}}{46}{}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces State estimation under the AC-PF model: The phase estimation MSE (a) and the magnitude estimation MSE (b) of the GSP-WLS and the pm-WLS estimators for random, E-design, and Algorithm \ref {Algorithm} bus selection methods, for the IEEE 118-bus system versus the number of buses, $q$. }}{47}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{47}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{47}{}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Detection of bad data and FDI attacks: The ROC of the GSP-based detector, the $J({\mbox {\boldmath $\theta $}})$-test, and the GFT-based detector for the IEEE 118-bus system with $\Delta z=4\sigma $ and $\Delta \theta =0.1$ [rad] in two scenarios: a) observable network; and b) unobservable network, with $q=48$ buses chosen by Algorithm \ref {Algorithm}. }}{49}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{49}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{49}{}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces The ROC of the LRTs and the GLRTs with the Tikhonov regularization, with the GMRF, and with the diffusion kernel, and the naive Dirichlet energy detector, where the covariance matrices of the data defined in Table \ref {tabSmooth_data}: (a) case 1; (b) case 2; and (3) case 3 with $M=100$. }}{59}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{59}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{59}{}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{59}{}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces The ROC of the LRTs and the GLRTs with the Tikhonov regularization, with the GMRF, and with the diffusion kernel, and the naive Dirichlet energy detector, where the covariance matrices of the data defined in Table \ref {tabSmooth_data}: (a) case 4; (b) case 5; and (3) case 6 with $M=100$.}}{60}{}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{60}{}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{60}{}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{60}{}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces The asymptotic and empirical PFA of the naive Dirichlet energy detector from \eqref {GLRT_dric_energy} versus the threshold value}}{61}{}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces The ROC of the LRTs with the Tikhonov regularization, with the GMRF, and with the diffusion kernel, the GLRT with the Tikhonov regularization, and the naive Dirichlet energy detector. The voltage angles generated by Mathpower for the IEEE 14-bus test case network \cite {iEEEdata}, which has $N=14$ buses.}}{62}{}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

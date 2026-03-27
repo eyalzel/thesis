@@ -1,0 +1,72 @@
+% \section{Introduction and Motivation}
+% % \chapter{State Estimation in Unobservable Power Systems via Graph Signal Processing Tools}
+% \chapter{Introduction}
+\section{Power System State Estimation}
+%%%motivation
+Power system state estimation (PSSE) is a critical component of modern Energy Management Systems (EMSs) for multiple  purposes, including monitoring,   analysis,   security, control, and   management of the power delivery \cite{Abur_Gomez_book}. 
+The PSSE is conducted  using topological information, power measurements, and physical constraints \cite{Routtenberg_Tong_KCL} to estimate the voltages (states) at the system buses. 
+The performance and reliability of the PSSE largely depend on the availability and the quality of the measurements \cite{Monticelli1999}.
+However, there are various realistic scenarios where the system is {\em{unobservable}}, that is, 
+ the number of sensors is not sufficiently
+large or sensors are not well
+placed in the network. In addition, a system may become unobservable
+due to 
+communication errors, topology changes,  sensor failures
+ \cite{Abur_Gomez_book}, malicious attacks \cite{Kosut_Jia_Thomas_Tong_2011,drayer2018detection,morgenstern2020structuralconstrained}, and  electrical blackouts  \cite{buldyrev2010catastrophic}.
+A direct implication of system unobservability is that estimators that assume deterministic states, such as the commonly-used weighted least-squares (WLS) estimator, can no longer be used since they are inaccurate,  inconsistent, and may have large estimation errors even in the absence of noise \cite{Gao2016Stefopoulos,Bayesian_tong}.
+Therefore, 
+developing new estimation 
+methods that enable
+the full functionality of  unobservable systems
+is crucial for reliable operation of the power grid.
+
+ %%%works on state estimation without observability
+ State estimation in unobservable systems must incorporate
+additional properties or information  beyond the  power flow equations in order to obtain a meaningful estimation.
+Most existing approaches are
+two-step solutions that first produce additional pseudo-measurements, e.g.
+based on 
+short-term load forecasting,
+to make
+the system observable, and then estimate the states  by any existing  technique
+ \cite{5233865,6039370,Zhao2018La_Scala,Zhao2019Meliopoulos}.
+ However, pseudo-measurements do not contain real-time data and thus, result in an inaccurate estimation.
+Dynamic state estimation utilizes measurements  at different time instants \cite{Zhao2019Meliopoulos,Bhela2018Veeramachaneni}, but  needs fast scan rates to capture the dynamics  and are based on restrictive stationary system assumptions  \cite{Zhao2019Meliopoulos}.
+PSSE that uses data from  smart meters and phasor measurement units (PMUs)  to overcome observability issues \cite{Xu2004Abur,Gao2016Stefopoulos,zamzam2020modelfree} is usually inapplicable due to the limited deployment of these sensors \cite{deep_learning}, their  investment cost, and the  computational complexity of these approaches \cite{Zhang2011Huang}.
+Sparse signal recovery methods \cite{Donti2020Zhang} use  matrix completion 
+%with power flow constraints, 
+to estimate the states under low-observability conditions. However,
+%In \cite{Donti2020Zhang} they augmenting matrix completion with power flow constraints, to estimate the states under low-observability conditions in distributions systems. 
+to employ the matrix completion framework,  the measurements matrix should  be a low-rank matrix. Unfortunately, this assumption is system-dependent and does not always hold due to, e.g. the spatial correlation between loads at neighboring buses.
+%the low dimension of the data in distribution systems caused by the spatial correlation between different locations in the power grid which is system dependent (e.g., correlation between loads at neighboring buses).
+Deep-learning techniques  have been recently used  for pseudo-measurement generation and for reconstructing missing  data for  PSSE \cite{deep_learning,zamzam2019physicsaware}. However,
+the success of these techniques heavily depends on the availability of
+numerous high-quality event labels that are rarely available in practice  \cite{Do_Coutto_Filho2007Schilling}.
+ In addition, some of these methods  do not utilize the physical model \cite{deep_learning}, which may result in poor performance in physical systems.
+%%%%%The interpolation of missing PMU measurement has been considered in \cite{Gao2016Stefopoulos} by using low-rank matrix completion representing the low-dimensionality part of the PMU data. In \cite{Donti2020Zhang} they augmenting matrix completion with noise-resilient power flow constraints, to estimate voltage phasors under low-observability conditions in distributions systems. Unfortunately, the low dimension of the data in distribution systems caused by the spatial correlation between different locations in a power grid; this property is system dependent (e.g., correlation between loads at neighboring buses) and \textcolor{red}{it doesn't true for transmission systems in general since the distances between the sensors are much bigger}.
+%%%The work in \cite{Bhela2018Veeramachaneni} investigates necessary and sufficient conditions for observability of a related power flow problem coupling two system states under the full AC-PF model in distribution systems by developing a graph-theoretic criterion. 
+
+
+
+
+%%%%Works on graphs and power systems. why GSP?
+In Chapter \ref{chapter_state_estimation_in_unobservable_power_systems}, we consider the use of GSP tools  for state estimation in unobservable systems. 
+A power system 
+ can be represented as an undirected weighted graph, where the nodes (vertices) of the  graph
+are the grid buses and its edges are the transmission lines.
+In the literature, several  works have used concepts from graph theory
+and graphical models in power systems for sensor placement \cite{Pourali2013Mosleh},
+ topology identification \cite{Soltan2017Zussman,7541005,Grotas_Routtenberg_2019}, state estimation \cite{6687941,Giannakis_Wollenberg_2013,Kosut_Jia_Thomas_Tong_2011}, analysis
+\cite{8347161,Guo_2018},
+and optimal power flow calculation \cite{Dvijotham_2016,Caputo_2020}. However, the graphical model methods assume a specific statistical structure, which does not necessarily apply in power systems, and often do not use the physical models, which may result in poor performance in practice.
+%%%
+% GSP is a new and emerging field that extends concepts and techniques from traditional digital signal processing (DSP) to data on graphs. GSP theory includes methods such as the Graph Fourier Transform (GFT), graph filters \cite{Sandryhaila_Moura_2013,8347162,Shuman_Ortega_2013}, and sampling and recovery of graph signals \cite{chen2015discrete,7352352}.
+  
+Recent works propose the integration of GSP in power systems, such as the GSP framework for the power grid  based on PMU data in
+\cite{2021Anna}, the spectral graph analysis of power flows  in \cite{Caputo_2020}, and  false-data injection (FDI)
+attacks detection by GSP in \cite{drayer2018detection}.
+However,  state estimation without observability by GSP tools has not been demonstrated before. 
+
+
+
+

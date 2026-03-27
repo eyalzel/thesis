@@ -1,0 +1,170 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%    State estimation in the DC model   %%%%%%%%%%%%%
+\section{Measurement model}
+\label{DCmodel_sec}
+A power system 
+ is a network of buses connected by transmission lines that can be represented as an undirected weighted graph, ${\mathcal{G}}({\mathcal{V}},\xi)$, where the set of nodes, $\mathcal{V}$, is the set of  $N$ buses (generators or loads) and the edge set, $\xi$, is the set of $P$ transmission lines between these buses, as illustrated in Figure \ref{fig_power_system_as_a_graph}.
+%We consider a power system with $N$ buses and $P$ transmission lines. 
+We denote the set of all
+%potential locations to collect
+sensor measurements by $\mathcal{M}$,  which includes
+$M\define2P+N$ active power measurements at the $N$ buses and at the $P$ transmission lines. 
+According to the  $\pi$-model \cite{Abur_Gomez_book},
+each transmission line, $(k,n)\in \xi$, which connects buses $k$ and $n$, is characterized by an admittance value, $Y_{k,n}$. 
+The control center receives measurements from  sensors
+deployed throughout the system, from which it performs state
+estimation.
+%We assume $M\define2P+N$ active power measurements: $2P$ transmission line flow meters (in both directions for each line), and $N$ bus injection meters, which measure
+%the total outgoing flow on all transmission lines connected to
+%each bus.
+We consider a standard DC power flow model with the following noisy  measurements of the active power \cite{Abur_Gomez_book}:
+\begin{equation}
+ \zvec =\Hmat\thetavec+\evec,\label{DC_model_vec}
+\end{equation}
+where
+\begin{itemize}
+    \item 
+$\zvec = [z_1,\dots,z_M]^T \in {\mathbb{R}}^M$ is the active power vector.% which includes $M\define2P+N$ active power measurements at the $N$ buses and at the $P$ transmission lines. 
+\item  $\thetavec=[\theta_1,\dots,\theta_N]^T\in {\mathbb{R}}^N$ is the system state vector, 
+where $\theta_n$ is the voltage angle at bus $n$, $ n=1,\ldots,N$.
+In  partially observable systems, it is more convenient to delay the assignment of the reference angle (p. 165 in \cite{Monticelli1999}).
+Thus,   $\thetavec$, also includes the angle of the reference bus.
+\item $\evec\in {\mathbb{R}}^M$  
+is a zero-mean Gaussian  noise
+with  covariance  $\Rmat$.
+\item $\Hmat\in {\mathbb{R}}^{M\times N}$ is the measurements matrix, which is determined by the topology of the network, the susceptance of the transmission lines, and the  meter  locations. 
+In particular,  $\Hmat$ can be generated as follows  \cite{Kosut_Jia_Thomas_Tong_2011}: 1)
+If a meter measures the flow through line $(k,n)$, the
+associated row of $\Hmat$ is given by:
+\beqna
+[0,\ldots,0,\underbrace{-b_{k,n}}_{k{\text{th element}}},0,\ldots,0,\underbrace{b_{k,n}}_{n{\text{th element}}},0,\ldots,0],
+\eeqna
+ where $b_{k,n}<0$ is the susceptance of $(k,n)\in \xi$, which is  the imaginary part of the admittance, $Y_{k,n}$;
+ 2) the row of $\Hmat$ associated with a meter on bus $k$, which measures the power injection, i.e. the total power flow on  transmission lines connected to this bus,
+is 
+ \beqna
+ \label{H_bus}
+\sum_{n\in{\mathcal{N}}_k }[0,\ldots,0,\underbrace{-b_{k,n}}_{k{\text{th element}}},0,\ldots,0,\underbrace{b_{k,n}}_{n{\text{th element}}},0,\ldots,0],
+\eeqna
+ $k=1,\ldots,N$, where ${\mathcal{N}}_k$ is the set of buses directly
+connected to bus $k$.
+The $N$ rows defined by \eqref{H_bus} create together the nodal admittance matrix (see, e.g. p. 97 in \cite{Monticelli1999}), $\Bmat$, which has the following $(k,l)$-th element: 
+\begin{equation}
+\label{equ:YForm}
+\displaystyle B_{k,l} = \begin{cases}
+	\displaystyle \sum_{n\in{\mathcal{N}}_k } - b_{k,n},& k = l \\
+  \displaystyle  b_{k,l},& (k, l) \in \xi \\
+     \displaystyle 0,& \text{otherwise}
+\end{cases}.
+\end{equation}
+\end{itemize}
+It should be noted that the terminology DC model stems from
+the fact that (2.19) models the power flow as linear equations.
+This linearized model can be interpreted as a purely resistive
+direct current (DC) circuit. This interpretation is based on
+identifying the active powers, reactances, and voltage phases of
+this linearized model to the currents, resistances, and voltages
+of a classical DC circuit.
+
+ In
+Fig. \ref{fig_power_system_as_a_graph}.a, we show the one-line diagram of the
+IEEE 30-bus system, which is a well-known test grid for power
+system applications \cite{iEEEdata}. In Fig. \ref{fig_power_system_as_a_graph}.b, we show the graphical representation
+of this grid. The node
+color represents the state signal value.
+% It can be seen that neighboring buses have a similar value (similar color) and, thus, the state signal is smooth.
+ \begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.4\textwidth]{general_figs/ieee30.eps}\label{fig_ieee_30}}
+\subfloat[]{\includegraphics[width=0.5\textwidth]{general_figs/30_bus_graph.eps}\label{fig_graph_ieee_30}}
+\caption{  Motivating example: IEEE 30-bus system \cite{iEEEdata} (a)  and  its representation as a graph (b). The node
+color represents the state signal value \cite{Tirza_GSP}. }
+    \label{fig_power_system_as_a_graph}
+\end{figure*}
+%%%%%%%%%%%%   State estimation, observability, and bad-data detection    %%%%%%%%%%%%%%%%%%%%
+\section{State estimation, observability, and bad-data detection}
+\label{PSSE_sec}
+This section introduces the commonly-used WLS state estimation and bad-data processing approach \cite{Abur_Gomez_book}. 
+%We also define the network observability w.r.t. this approach.
+The goal of  PSSE is to recover the state vector, $\thetavec$, from the measurements vector, $\zvec$, for various monitoring purposes \cite{Abur_Gomez_book,Giannakis_Wollenberg_2013}.
+Since  $\thetavec$ also includes the reference bus, then,
+without loss of generality, we constrain the angle of bus $1$ (reference bus) to be $\theta_1=0$.
+The PSSE is implemented by using  measurements described in \eqref{DC_model_vec} and the following WLS estimator \cite{Abur_Gomez_book}:
+\beqna
+\begin{array}{lr}
+\hat{\thetavec}{}^{\text{WLS}}=\arg\min\limits_{\thetavecsmall\in \mathbb{R}^N}(\zvec-{\Hmat}{\thetavec})^T\Rmat^{-1}(\zvec-{\Hmat}{\thetavec})
+\\
+{\text{ such that }}\theta_1=0.
+\end{array} 
+\label{WLS}
+\eeqna
+The solution of \eqref{WLS} is
+\beqna
+\label{WLS2}
+\left\{\begin{array}{l}\hat{\thetavec}{}_{\bar{\mathcal{V}}}^{\text{WLS}}=\Kmat \zvec\\
+\hat{\theta}_1^{\text{WLS}}=0\end{array}\right.,
+\eeqna
+where 
+\be
+\label{K_def}
+\Kmat\define (\Hmat_{\mathcal{M},\bar{\mathcal{V}}}^T\Rmat^{-1}\Hmat_{\mathcal{M},\bar{\mathcal{V}}})^{-1}\Hmat_{\mathcal{M},\bar{\mathcal{V}}}^T\Rmat^{-1}
+\ee 
+and $\bar{\mathcal{V}}\define \mathcal{V}\setminus1$ is the set of all
+buses except the reference bus.
+
+ For state estimation to be feasible, we need
+to have enough  measurements so that the system state
+can be uniquely determined by the WLS estimation approach.
+ This observability requirement, before  the
+assignment of  reference angles, can be defined by
+ one of the following  
+ (p. 165 in \cite{Monticelli1999}).
+ \begin{definition}
+ \label{def_obs}
+ Assume the DC measurement model from \eqref{DC_model_vec}. The network is {\em{observable}}
+if any matrix that is obtained from $\Hmat$ by deleting one of its columns has a full column rank.  
+ \end{definition}
+  \begin{definition}
+ \label{def_obs2}
+The network is observable if the following holds: $\Hmat\thetavec=\zerovec$ 
+{\em{if and only if}} $\thetavec=\alpha {\mathbf{1}}$, where $\alpha$ is an arbitrary scalar.
+\end{definition}
+Definition \ref{def_obs2} implies that for an observable network, the state $\thetavec$
+can be uniquely determined up-to-a-constant
+from the  measurements in \eqref{DC_model_vec}, without noise.
+In particular, since  according to Definition \ref{def_obs} 
+$\Hmat_{\mathcal{M},\bar{\mathcal{V}}}$  has full
+column rank for an observable system, then, observability ensures that $\Hmat_{\mathcal{M},\bar{\mathcal{V}}}^T\Rmat^{-1}\Hmat_{\mathcal{M},\bar{\mathcal{V}}}$ from \eqref{K_def} is a non-singular matrix, and the WLS estimator from \eqref{WLS2}  is well-defined for any observable network.
+
+
+
+
+ 
+Bad-data detection is implemented in the EMS  to robustify the state estimation approach against errors \cite{Abur_Gomez_book}.
+Usually, 
+bad-data detection employs the
+ $J(\thetavec)$-test, which is given by \cite{Abur_Gomez_book}
+\be \label{eq_BDD}
+\left\{\begin{array}{lr}{\text{bad data}}& 
+(\zvec-{\Hmat}\hat{\thetavec})^T\Rmat^{-1}(\zvec-{\Hmat}\hat{\thetavec})
+ > \gamma\\
+{\text{good data}}& (\zvec-{\Hmat}\hat{\thetavec})^T\Rmat^{-1}(\zvec-{\Hmat}\hat{\thetavec}) \leq \gamma\end{array}
+\right.,
+\ee
+where
+$\gamma$ is a chosen threshold and  $\hat{\thetavec}$ can be any estimator of the state.  It can be shown that if we choose  the WLS estimator given in \eqref{WLS2}, then a
+ $J(\thetavec)$-test with $\hat{\thetavec}=\hat{\thetavec}{}^{\text{WLS}}$ coincides with the generalized likelihood ratio test (GLRT)  for this case \cite{Tang2016HE}.
+The $J(\thetavec)$-test is widely
+used due to its simplicity and the 
+%fact that the test statistic has a $\chi$-square
+%distribution under the hypothesis of good data \cite{handschin1975bad}, which is used 
+ability to set the threshold for a given false alarm requirement. 
+%If the bad-data detector \eqref{eq_BDD} declares that the data are good, then the algorithm returns the state estimate $\hat{\thetavec}^{\text{WLS}}$. Otherwise, the bad data is removed from the measurement vector and then the WLS estimator is recalculated based on the reduced  vector.
+
+In practice, however, network observability is not always guaranteed. In such cases, the WLS estimator from \eqref{WLS2}  and the bad-data detector from \eqref{eq_BDD} cannot be implemented.
+In addition, even for observable systems,
+errors and  outliers
+may have a disastrous effect on the estimation and the detection. In the following, we show that incorporating graphical information by using GSP tools can improve both state estimation in unobservable systems and bad-data detection.  
+
+
+

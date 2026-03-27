@@ -1,0 +1,28 @@
+\section{Smoothness detection in GSP}
+A main prerequisite for applying
+various GSP approaches is that the examined signals are smooth graph signals  with respect to 
+a graph shift operator (GSO) that represents the underlying graph, such as the Laplacian matrix of the graph. For example, detection of a malfunctioning sensor in a network of temperature sensors in \cite{Sandryhaila_Moura_2014}, data classification in \cite{Sandryhaila_Moura_2014}, traffic flow prediction in \cite{bandlimite_PSSE}, sampling and attacks detection in power systems \cite{bandlimite_PSSE,drayer2018detection,Dabush2021Routtenberg}.
+Although the smoothness of graph signals is a common assumption, most  works took the smoothness property as a default assumption without further verification.
+In Chapter \ref{chapter_identify_smooth_graph_signals}, we  address the validity of the smoothness assumption w.r.t. a Laplacian matrix for a given set of graph signals by new GSP  methods. To this end, 
+we represent the data obtained
+from a network process  as the 
+output of a graph filter with a given graph topology.
+% To study graph signals, an important concept of GSP is to model them as outputs from exciting a graph filter. The graph filter captures the social/physical process that generates the observations we collect. Examples are heat diffusion \cite{thanou2016learning}, dynamics of functional brain activities \cite{6556550}, etc.. Similar to its linear time invariant counterpart, the graph filters can be classified as low-pass, band-pass, high-pass according to their frequency responses computed through the Graph Fourier transform \cite{Sandryhaila_Moura_2014}. In addition to the traditional partition of the filters, there is the smooth graph filters \cite{shaked2021identification} that create smooth graph signals, which can be interpreted as a relaxation of the low-pass graph signals. 
+% Among others, smooth graph filters and signals are important to many GSP tools, e.g., sampling, denoising, graph topology learning \cite{Rama2020Anna}. Importantly, a number of practical social/physical models can naturally lead to low-pass graph signals as studied in \cite{Rama2020Anna}.
+
+
+% Although smooth graph filters/signals are common, most prior works took the smoothness property as a default assumption without further verification. 
+% There are several works that develop ways to validate the smoothness assumption but only when the graph is unknown \cite{He2012Hoi-To, 8662630}.
+% In \cite{He2012Hoi-To} they suggest a first order low-pass graph signal detector for dataset whose social/physical models are unknown. However, it can not modified to higher order of low-pass graph signals, and since this detector does not know the graph, it can not detect model mismatches when the graph is assumed to be known, such as permutation of the graph signal's entries, or changes in the graph topology.
+
+In order to study graph signals and implementing GSP tools, the signals can be modeled as the outputs of graph filters.
+Similar to their linear-time invariant counterpart, the graph filters can be classified as low-pass, band-pass, or high-pass, according to their frequency responses computed through the Graph Fourier Transform (GFT) \cite{Sandryhaila_Moura_2014}. 
+Smooth graph filters \cite{Rama2020Anna,shaked2021identification} and signals are important to many GSP tools, e.g. sampling, denoising, and graph topology learning \cite{Rama2020Anna}. Importantly, a number of practical social/physical models can naturally lead to low-pass graph signals, as studied in \cite{Rama2020Anna}.
+In \cite{He2012Hoi-To} the authors suggest a first-order low-pass graph signal detector for datasets whose social/physical models are unknown. However, the detector cannot be modified to higher-order low-pass graph signals, and since it does not know the graph, it cannot detect model mismatches when the graph is assumed to be known, such as different permutations of the graph signal's entries, or changes in the graph topology.
+In \cite{Isufi2018Leus} new methods to detect blind topology change in a graph are developed based on the smoothness/sparsity assumption on the measured signal w.r.t the original graph.
+It can be shown that these methods test the the smoothness/sparsity assumption w.r.t to an unknown topology, where here we consider the problem in which the topology is given and the goal is to detect if the signal is smooth w.r.t.
+
+% In Chapter \ref{chapter_identify_smooth_graph_signals} in this thesis we address the validity of the smoothness assumption  with respect to a known graph for a given set of graph signals. 
+
+
+

@@ -1,0 +1,32 @@
+\chapter{Introduction}
+\section{Graph Signal Processing}
+Graphs are fundamental mathematical structures that are widely used in various fields for network data analysis to model
+ complex relationships within and between data, signals, and processes. 
+Many complex systems in engineering, physics, biology, and sociology constitute networks of interacting units that result in signals that are supported on irregular structures and, thus, can be modeled as signals over the vertices (nodes) of a graph \cite{Newman_2010,Kolaczyk,7472903,drayer2018detection}, i.e. {\em{graph signals}}.
+Thus, graph signals arise in many modern applications, leading to the emergence of the area
+ of graph signal processing (GSP) in the last decade
+	(see, e.g. \cite{Shuman_Ortega_2013,Sandryhaila_Moura_2013,Chen_Kovavic_2016,8347162}).
+	GSP theory  extends concepts and techniques from traditional
+digital signal processing (DSP) to data indexed by generic graphs.
+ GSP theory includes methods such as the Graph Fourier Transform (GFT), graph filters \cite{Sandryhaila_Moura_2013,8347162,Shuman_Ortega_2013}, and sampling and recovery of graph signals \cite{chen2015discrete,7352352}.
+ 
+ 
+ Graph signal recovery aims to recover  graph signals from noisy, corrupted, or incomplete measurements. Applications include  registration of data across a sensor network,  time synchronization across  distributed networks \cite{singer2011three,4177758}, and state estimation in power systems 
+\cite{Giannakis_Wollenberg_2013,drayer2018detection,drayer2019detection,Grotas_Routtenberg_2019}.
+In regular domains, signal recovery is usually performed based on the well-known mean-squared-error (MSE) criterion. However, the MSE does not take into account constraints that stem from the graph structure, such as the graph signal smoothness and bandlimitedness w.r.t. the graph, and ignore
+the connectivity of the graph and the  degrees of the different nodes, treating the information in connected and separated nodes equally. 
+Thus, incorporating GSP tools that exploit the graph signal properties can improve the non-graphical methods.
+
+Sampling and recovery of graph signals are fundamental tasks in GSP that have received considerable attention
+recently.
+% Most prior works assume that a graph signal is smooth, which is also typically formalized in terms of (approximate) bandlimited over a graph Fourier basis, to enable the recovery of the signal after sampling over a selected subset of vertices.
+In particular, recovery with a regularization using
+the Dirichlet energy, i.e. the Laplacian quadratic form,  has been used in various applications, such as image processing \cite{Zheng_Cai2011,Elmoataz_2008}, non-negative matrix factorization
+\cite{cai2010graph},  principal component analysis (PCA) \cite{shahid2015robust}, data classification \cite{wang2007label,belkin2004regularization},
+and  semisupervised learning on graphs \cite{MITPress,Jia_Benson_2019}.
+Characterization of graph signals, dimensionality reduction,
+  and recovery  using the graph Laplacian as a regularization have been used in various fields \cite{Shuman_Ricaud_Vandergheynst_2012},
+  \cite{anis2016efficient}. However, regularization using
+the Dirichlet energy has not been considered yet for state estimation and event detection in power systems.
+
+

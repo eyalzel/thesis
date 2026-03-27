@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{report}
+% \documentclass[12pt,a4paper,oneside,onecolumn]{report}
+% \newcommand{\ud}{\,\mathrm{d}}
+\usepackage[utf8]{inputenc}
+% \usepackage[english, hebrew]{babel}
+\usepackage[margin=2cm]{geometry}
+\renewcommand{\baselinestretch}{2}
+%\linespread{1.6}
+\usepackage{subfig}
+% \usepackage{subcaption}
+% \usepackage{caption}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb, amsthm, bbm}
+\usepackage{epsfig}
+\usepackage{varioref}
+% \usepackage{subfigure}
+\usepackage[sort&compress,square,numbers]{natbib}
+\usepackage{arydshln}
+\usepackage{paralist}
+%\usepackage[colorlinks]{hyperref}
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+\usepackage{color}
+\usepackage{setspace}
+\usepackage{commath}
+\usepackage{amsthm}
+\usepackage[toc,page]{appendix}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\input{myshorts}
+\usepackage{amsfonts,amssymb,amsmath,bm,mathtools,stackrel,epsfig,amsthm}
+\newcommand\myeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny\sffamily i.i.d}}}{\sim}}}
+% \usepackage{cite,url}
+% \usepackage{textcomp}
+% \usepackage{xcolor}
+% \usepackage{enumitem}
+% \usepackage{lipsum}% for dummy text
+% %\usepackage{algorithm2e}
+% \usepackage{subcaption}
+% \usepackage{algorithmic}
+% \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+% \renewcommand{\algorithmicensure}{\textbf{Output:}}
+% \graphicspath{ {./Images/} }
+
+
+
+\begin{document}
+\include{main_titlepage}
+
+\pagenumbering{roman} % Roman numerals for beginning
+\setcounter{page}{2} % Start at 2 so title page isn't numbered
+
+	\newpage
+%	This research was partially supported by the 
+%	ISRAEL SCIENCE FOUNDATION (ISF), Grant No. 1173/16
+%	,by the BGU Cyber Security Research Center, and by 
+%	the Ministry of Science and Technology of Israel.	\\
+%	\par
+%	I would like to thank my husbend, Maor, for his tremendous loving support, patience and care. I would like also to thank my parents and my brothers for their support and care.
+%	\newpage
+\include{main_abstract}
+\include{main_acknowledgement}
+\tableofcontents
+\newpage
+\pagenumbering{arabic} % arabic numbering for main part
+
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Lists of Figures, Tables, and Algorithms}%\listfigurename}
+\listoffigures
+
+\listoftables
+\begingroup
+\let\clearpage\relax
+\listofalgorithms
+\endgroup
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Abbreviations}
+\include{main_abbreviations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+	\newpage
+	\input{main_introduction_GSP}
+\input{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_introduction}
+	\input{Identifying_Smooth_Graph_Signals/main_identify_smooth_graph_signals_introduction}
+	\input{main_contributions}
+	\newpage
+% \include{main_GSP_background}
+\include{main_GSP_background}
+\include{main_power_background}
+% \chapter{State Estimation in Unobservable Power Systems via Graph Signal Processing Tools}
+
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_GSP_properties_of_the_states}
+    \newpage
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_estimator}
+	\newpage
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_sampling}
+    \newpage
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_Bad_data}
+    \newpage
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_ac_model_v2}
+    \newpage    
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_simulations}
+
+% \include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_SE_partialy_observed_power_systems}
+
+%%% new chapter
+\include{Identifying_Smooth_Graph_Signals/main_detection_smoothness}
+    \newpage
+\include{main_conclusion}
+    \newpage
+    \appendices
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix}
+\include{State_Estimation_in_Unobservable_Power_Systems_via_GSP/main_appendix_power_eq}
+\include{Identifying_Smooth_Graph_Signals/appendix_condition_num}
+\include{Identifying_Smooth_Graph_Signals/appendix_asymptotic_pfa}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% \include{abstract_heb}
+% \include{cover_heb}
+\end{document}

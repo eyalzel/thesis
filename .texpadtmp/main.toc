@@ -1,0 +1,49 @@
+\contentsline {chapter}{Lists of Figures, Tables, and Algorithms}{1}{}%
+\contentsline {chapter}{Abbreviations}{4}{}%
+\contentsline {chapter}{\numberline {1}Introduction}{5}{}%
+\contentsline {section}{\numberline {1.1}Graph Signal Processing}{5}{}%
+\contentsline {section}{\numberline {1.2}Power System State Estimation}{6}{}%
+\contentsline {section}{\numberline {1.3}Smoothness detection in GSP}{7}{}%
+\contentsline {section}{\numberline {1.4}Organization and notations}{8}{}%
+\contentsline {section}{\numberline {1.5}Summary of contributions}{9}{}%
+\contentsline {chapter}{\numberline {2}Background and Model}{11}{}%
+\contentsline {section}{\numberline {2.1}Background: GSP framework}{11}{}%
+\contentsline {section}{\numberline {2.2}Measurement model}{17}{}%
+\contentsline {section}{\numberline {2.3}State estimation, observability, and bad-data detection}{19}{}%
+\contentsline {chapter}{\numberline {3}State Estimation in Unobservable Power Systems via Graph Signal Processing Tools}{21}{}%
+\contentsline {section}{\numberline {3.1}GSP properties of the states}{21}{}%
+\contentsline {subsection}{\numberline {3.1.1}Theoretical validation - Output of a low-pass graph filter}{22}{}%
+\contentsline {subsection}{\numberline {3.1.2}Experimental validation in IEEE systems}{23}{}%
+\contentsline {section}{\numberline {3.2}GSP-WLS estimator in DC-PF model}{28}{}%
+\contentsline {subsection}{\numberline {3.2.1}GSP-WLS estimator for partial measurement model}{28}{}%
+\contentsline {subsection}{\numberline {3.2.2}Discussion}{30}{}%
+\contentsline {subsection}{\numberline {3.2.3}Estimation of missing power measurements}{31}{}%
+\contentsline {section}{\numberline {3.3}Optimization of the sampling policy}{32}{}%
+\contentsline {section}{\numberline {3.4}Detection of bad data and FDI attacks}{35}{}%
+\contentsline {subsection}{\numberline {3.4.1}Bad-data and FDI attack Detection}{36}{}%
+\contentsline {section}{\numberline {3.5}Extension to the AC-PF model}{39}{}%
+\contentsline {subsection}{\numberline {3.5.1}Model, state estimation, and observability }{39}{}%
+\contentsline {subsection}{\numberline {3.5.2}GSP-based Gauss-Newton algorithm}{40}{}%
+\contentsline {subsection}{\numberline {3.5.3}Discussion}{42}{}%
+\contentsline {section}{\numberline {3.6}Simulations}{44}{}%
+\contentsline {subsection}{\numberline {3.6.1}State estimation and sampling under the DC-PF model}{45}{}%
+\contentsline {subsection}{\numberline {3.6.2}State estimation and sampling under the AC-PF model}{47}{}%
+\contentsline {subsection}{\numberline {3.6.3}Detection of bad data and FDI attacks}{48}{}%
+\contentsline {chapter}{\numberline {4}Smoothness Detector}{50}{}%
+\contentsline {section}{\numberline {4.1}Measurement model}{50}{}%
+\contentsline {section}{\numberline {4.2}Detectors based on known model}{51}{}%
+\contentsline {subsection}{\numberline {4.2.1}Performance analysis}{52}{}%
+\contentsline {subsection}{\numberline {4.2.2}Special cases}{53}{}%
+\contentsline {section}{\numberline {4.3}Detectors with unknown parameters under $\mathcal {H}_1$}{54}{}%
+\contentsline {subsection}{\numberline {4.3.1}Performance analysis}{55}{}%
+\contentsline {subsection}{\numberline {4.3.2}Special cases}{56}{}%
+\contentsline {section}{\numberline {4.4}Simulations}{56}{}%
+\contentsline {section}{\numberline {4.5}Synthetic Data}{57}{}%
+\contentsline {section}{\numberline {4.6}Performance Analysis of the naive Dirichlet energy detector}{61}{}%
+\contentsline {section}{\numberline {4.7}Power data}{61}{}%
+\contentsline {chapter}{\numberline {5}Conclusions}{63}{}%
+\contentsline {chapter}{Appendices}{65}{}%
+\contentsline {chapter}{\numberline {A}Derivation of the CRB for state estimation in power systems}{66}{}%
+\contentsline {chapter}{\numberline {B}The measurement function $h({\bf {x}})$ in the AC-PF model}{67}{}%
+\contentsline {chapter}{\numberline {C}The low-pass graph filter definition and the condition number of the graph filter matrix}{72}{}%
+\contentsline {chapter}{\numberline {D}Proof of Proposition \ref {prop}}{74}{}%

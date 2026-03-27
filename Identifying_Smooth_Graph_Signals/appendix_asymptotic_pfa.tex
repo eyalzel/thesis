@@ -1,0 +1,46 @@
+%%%%%%%%  Insights from Performance Analysis  %%%%%%%%%%%%%%%
+\chapter{Proof of Proposition \ref{prop}}\label{Performance_Analysis}
+In this appendix, we prove Proposition \ref{prop}.
+By using the GFT definition from \eqref{GFT}, we obtain
+\begin{equation}\label{eq_gft_general_test}
+\sum_{m=1}^M \xvec^T[m] \psi_1(\Lmat)\xvec[m]=\sum_{m=1}^M\sum_{n=1}^{N}\psi_1(\lambda_n)\tilde{x}_n[m]^2.
+\end{equation}
+Under the assumption in Proposition \ref{prop}  that  $\xvec[m]\sim \mathcal{N}(\zerovec,\psi_2^2(\Lmat))$ is a sequence of i.i.d. Gaussian random vectors, any linear transformation of the elements $\tilde{x}_n[m]$, $n=1,\ldots,N$, $m=1,\ldots,M$  is also Gaussian. Thus, in order to find the distribution of the measurements at the graph frequency domain, $\tilde{\xvec}[m]$, $m=1,\ldots,M$, we  only need to find their mean and covariance matrix.
+Without loss of generality, we denote the Laplacian eigenvectors matrix in $\Vmat$. 
+It can be verified that the mean is
+\begin{equation}\label{eq_transformed_mean}
+  \text{E}[\tilde{\xvec}[m]]=
+  \Vmat^T \text{E}[{\xvec}[m]]=\zerovec,
+\end{equation}
+and the covariance matrix is
+\beqna\label{eq_transformed_cov}
+  \text{E}[(\tilde{\xvec}[m]-\text{E}[\tilde{\xvec}[m]])(\tilde{\xvec}[m]-\text{E}[\tilde{\xvec}[m]])^T]\hspace{2cm}\nonumber\\=\Vmat^T\text{E}[({\xvec[m]}-{\mu}\onevec)({\xvec}[m]-{\mu}\onevec)^T]\Vmat=\psi_2^2(\Lambdamat).
+\eeqna
+
+Hence, 
+\begin{equation}\label{eq_gft_general_dist}
+\tilde{\xvec}[m]|~\mathcal{H}_0\sim\mathcal{N}\left(\zerovec,\psi_2^2(\Lambdamat)\right),~m=1,\dots,M.
+\end{equation}
+
+Note, that if $\psi_2^2(\Lambdamat)$ is not full rank, the entries corresponding to the indices where $\psi_2(\Lambdamat)=0$ are deterministic parameters that equal to zero.
+Thus we can sum $x_n[m]$ only over the nonzero entries of $\psi_2^2(\Lambdamat)$
+\beqna\label{eq_pfa_general_appendix}
+   \sum_{m=1}^M\sum_{n=1}^N \psi_1(\lambda_n)\tilde{x}_n[m]^2= \sum_{m=1}^M\sum_{n=1}^N \psi_1(\lambda_n)\mathbf{1}_{\psi_2(\lambda_n)\neq 0}\frac{\psi_2^2(\lambda_n)}{\psi_2^2(\lambda_n)}\tilde{x}_n[m]^2\hspace{1.2cm}\nonumber\\= \sum_{n=1}^N \psi_1(\lambda_n)\psi_2^2(\lambda_n)\mathbf{1}_{\psi_2(\lambda_n)\neq 0}\sum_{m=1}^M\frac{1}{\psi_2^2(\lambda_n)}\tilde{x}_n[m]^2.
+\eeqna
+By using \eqref{eq_gft_general_test} and \eqref{eq_pfa_general_appendix} we get
+\beqna\label{eq_pfa_final_appendix}
+   \sum_{m=1}^M \xvec^T[m] \psi_1(\Lmat)\xvec[m]= \sum_{n=1}^N \psi_1(\lambda_n)\psi_2^2(\lambda_n)\mathbf{1}_{\psi_s(\lambda_n)\neq 0}b_n,
+\eeqna
+where 
+\beqna\label{eq_dist_bn}
+b_n\define\sum\limits_{m=1}^M\frac{1}{\psi_2^2(\lambda_n)}\tilde{x}_n[m]^2.
+\eeqna
+From \eqref{eq_gft_general_dist} the distribution of each element in $b_n$ is \beqna\frac{1}{\psi_2(\lambda_n)}\tilde{x}_n[m]\stackrel{{\normalfont\mbox{i.i.d}}}{\sim}\mathcal{N}(0,1),~\forall m=1,\ldots,M\nonumber\\ \text{and } \forall n \text{ s.t. } \psi_2(\lambda_n )\neq 0,\eeqna and thus $b_n$ are independent centralize $\chi$-square variables with $M$-degrees of freedom.
+
+By using \eqref{eq_pfa_final_appendix} and \eqref{eq_dist_bn}, the probability that the value of the detector is higher than a threshold $\gamma$, is given by
+\beqna\label{eq_pfa_general_appendix_probability}
+   \Pr\left(\sum_{m=1}^M \xvec^T[m] \psi_1(\Lmat)\xvec[m]>\gamma\right)=\Pr\left(\sum_{n=1}^N w(\lambda_n)b_n>\gamma\right)= 1-\Pr\left(\sum_{n=1}^N w(\lambda_n)b_n\leq\gamma\right),
+\eeqna
+where $w(\lambda_n)\define \psi_1(\lambda_n)\psi_2^2(\lambda_n)\mathbf{1}_{\psi_2(\lambda_n)\neq 0}$.
+
+

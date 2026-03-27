@@ -1,0 +1,29 @@
+%%%%%%%%%%%%%%%%  conclusion  %%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Conclusions}
+\label{conclusion}
+In this thesis, we deal with the validation of GSP properties for graph signals and their utilization for electrical system applications. 
+
+
+In the first part, we propose a GSP framework for state estimation, sensor placement strategy, and event detection in unobservable systems. 
+In particular,
+we first validate the graph smoothness of the phases and the magnitudes of the voltages w.r.t. the admittance matrix. Then,
+we derive the GSP-WLS estimator for state estimation in unobservable systems under both the DC-PF and AC-PF models. 
+The GSP-WLS estimator uses the graph-smoothness of the state signals as a regularization term. 
+In addition, we introduce a greedy algorithm to tackle the problem of selecting the sampling set that optimizes the state estimation performance.
+ Finally, we develop a new joint bad-data and FDI attacks detector, based on the GSP-WLS estimator.
+ Simulation results demonstrate the potential
+of the GSP methods in power systems for cases that are otherwise unobservable. It is shown that the proposed methods  can accurately estimate voltage phasors (or, equivalently, phases and magnitudes) and detect undetectable FDI attacks under low-observability conditions where standard
+ methods cannot.
+Possible extensions of the proposed GSP framework for power system include the development of  approaches
+based on PMU measurements, the consideration of time-series measurements with temporal dependencies, and the extension to graph neural networks. 
+In the second part, we demonstrate the detection of smooth graph signals. Since the smoothness assumption is very abstract, We formulate the detection of smooth graph signal as a $2$ hypothesis testing problems 
+with different unknown parameters and constraints. 
+The LRT, and GLRT are derived for identifying smooth graph signals. 
+% The detectors can be used to provide certificates for applying smooth GSP tools, and to make inference about the type of network dynamics.
+The threshold setting is the key component
+of the hypothesis testing, thus, the asymptotic
+performance of the proposed LRT and GLRT detectors has been provided and can be used as a benchmark. 
+Simulation results have verified that the proposed detectors detect smooth synthetic/power graph signals.
+Future works include designing detectors for other types of graph signals, such as low-pass and high-pass, and expanding the methods for the GSO and directed graphs.
+ Our work provides the first step towards validation of the smoothness assumption where the graph topology is known.
+The new tool proposed herein may be beneficial in many real world applications, such as the analysis of transportation, biomedical, and social networks.

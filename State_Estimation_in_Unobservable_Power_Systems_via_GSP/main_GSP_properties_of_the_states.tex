@@ -1,0 +1,175 @@
+\chapter{State Estimation in Unobservable Power Systems via Graph Signal Processing Tools}\label{chapter_state_estimation_in_unobservable_power_systems}
+In this chapter, we consider the problem of monitoring power system without observablity.
+First, in Section \ref{sub_sec_smooth} we study the GSP properties of the states. 
+Second, in Section \ref{sec;state_est}  we derive the  GSP-WLS state estimator for the DC-PF model and a sensor placement method that aims to optimize the  estimation performance.
+Third, in Section \ref{sec;BDD}, we describe a the new joint bad-data and attack detector.
+% It should be noted that
+% we initially treat a simplistic PSSE  in the DC-PF model in order to simplify  the presentation and the derivation of the estimation, sensor allocation and bad-data and attack detection methods.
+Fourth, in Section \ref{sec;ac_model} we extend our estimation method to the AC-PF model by deriving the regularized Gauss-Newton method for state estimation. 
+Lastly, in Section \ref{sec;Simulation} a simulation study is presented.
+%%%%%%%%%%%%%%%  Subsection: GSP properties of the states  %%%%%%%%%%%%%%%%
+\section{GSP properties of the states}\label{sub_sec_smooth}
+The power system can be  represented  as an undirected weighted graph, ${\mathcal{G}}({\mathcal{V}},\xi)$, as described at the beginning of Section \ref{DCmodel_sec}.
+In this context, the state vector, $\thetavec\in{\mathbb{R}}^N$,  and the subvector of $\zvec$ from \eqref{DC_model_vec} that contains the $N$ active power injection measurements at the $N$ buses, denoted as $\zvec_{\text{bus}}$, can be  interpreted as  {\em{graph signals}}.
+ In this graph representation, 
+the nodal admittance matrix from \eqref{equ:YForm} is a Laplacian matrix:
+\be
+\label{L_is_B}
+\Lmat=\Bmat.
+\ee
+
+In this section, we  establish the  graph low-pass nature 
+ and the smoothness of 
+ the state vector in power systems under normal operation conditions and where the Laplacian matrix is set to be the nodal admittance matrix, as defined in \eqref{L_is_B}.
+That is, by using the smoothness defined in \eqref{eq:Dirichlet energy}-\eqref{smothness_full}, we show that 
+ \begin{equation}
+\label{smothness_full_theta}
+{\mathcal{E}}_{\Lmat}(\thetavec)=
+{\thetavec^T}\Lmat\thetavec\leq\varepsilon,
+ \end{equation}
+where $\varepsilon$ is small relative to the other parameters in the system.
+These results are consistent with the low-pass graph nature of the complex voltages in the AC-PF model, described in \cite{2021Anna}.
+\subsection{Theoretical validation - Output of a low-pass graph filter}
+First, we show analytically that the state vector is a low-pass graph signal. 
+By substituting \eqref{L_is_B} in the model in \eqref{DC_model_vec}, after taking only the active power injection measurements we obtain 
+\beqna\label{eq;dc_model_injections}
+    \zvec_{\text{bus}}=\Lmat\thetavec+\evec_{\text{bus}},
+\eeqna
+where $\evec_{\text{bus}}$ contains the elements of the noise vector, $\evec$, that are related to the $N$  power measurements at the $N$ buses. Equation \eqref{eq;dc_model_injections} implies that 
+since $\Lmat$ is a Laplacian matrix, it satisfies $\Lmat\onevec=\zerovec$ \cite{Newman_2010},
+where $\onevec$ is the a vector of ones with appropriate dimensions. Thus, we can recover the states from \eqref{eq;dc_model_injections} up-to-a-constant shift, which can be written as
+\beqna
+\label{dc_z_bus}
+    \thetavec&=&\Lmat^{\dagger}\left(\zvec_{\text{bus}}-\evec_{\text{bus}}\right)+c_1\onevec
+    \nonumber\\&=&
+    \Vmat\Lambdamat^{\dagger} \Vmat^T\left(\zvec_{\text{bus}}-\evec_{\text{bus}}\right)+c_1\onevec,
+\eeqna
+where $c_1$ is an arbitrary constant that represents the constant-invariant property of the state vector \cite{Abur_Gomez_book,Kroizer2019Routtenberg}
+%%%%%\footnote{In fact, the value of $c_1$ does not  affect the graph-frequency domain properties of $\thetavec$, similar  to  the  DC  offset in conventional Fourier transform, which is usually removed before analyzing the spectrum of a signal.}
+and the last equation is obtained by substituting \eqref{SVD_new_eq}.
+Without loss of generality, we choose the value of  $c_1$  to be
+\begin{equation}
+    c_1=c_2\onevec^T\left(\zvec_{\text{bus}}-\evec_{\text{bus}}\right),
+    \label{c2}
+\end{equation}
+where $c_2$ is an arbitrary constant. Using \eqref{c2} and  the definition of the pseudo-inverse operator,  the model in \eqref{dc_z_bus} can be written as the following linear graph-filter  input-output model:
+\begin{equation}
+\label{dc_z_bus_invertable}
+    \thetavec=\Vmat {\text{diag}}(\psi(\lambda_1),\dots,\psi(\lambda_{N}))\Vmat^T \left(\zvec_{\text{bus}}-\evec_{\text{bus}}\right),
+\end{equation}
+where
+\be\label{freq_res}
+\psi(\lambda_n)=\left\{\begin{array}{lr}
+\frac{1}{\lambda_n},&n=2,\ldots,N\\
+Nc_2,&n=1
+\end{array}\right..
+\ee
+That is, $\thetavec$ is an output of a  graph filter with the  graph frequency response in \eqref{freq_res}.
+This graph-filter representation holds under the assumption that the network is  connected. Thus, $\lambda_1$ is the only zero eigenvalue of $\Lmat$  with the associated eigenvector $\frac{1}{\sqrt{N}}\onevec$ \cite{Newman_2010}.
+%and the eigenvectors of the Laplacian matrix are orthonormal.
+
+ %eigenvectors of $h\left(\Lmat\right)$ are equal to the eigenvectors of $\Lmat^{\dagger}$ and the eigenvalues of $h\left(\Lmat\right)$ equal to those of $\Lmat^{\dagger}$ except for the eigenvalue corresponding to the vector $\frac{1}{\sqrt{N}}\onevec$ that equal to $c_2$ instead of $0$.
+% Therefore, according to the graph-filter input-output model in \eqref{a_out_a_in} and the filter in \eqref{h_DC2}, the model in \eqref{dc_z_bus_invertable} implies that
+
+
+Since the eigenvalues of $\Lmat$ are ordered,  $0=\lambda_1<\lambda_2\leq\lambda_3\leq \ldots\leq\lambda_N$,
+it can be seen that the graph frequency response in \eqref{freq_res} decreases as $n$ increases, as long as $c_2>\frac{1}{N\lambda_2}$.
+By substituting \eqref{freq_res} in \eqref{eta_k_def}, we obtain
+\be\label{eta_k}
+{\eta}_{k}=\left\{\begin{array}{lr}
+\frac{\lambda_{k}}{{\lambda}_{k+1}},&2 \leq k \leq N-1\\\frac{1}{Nc_2\lambda_2},&k=1
+\end{array}\right.,
+\ee
+where $\eta_k<1$, $k=2,\ldots,N-1$.
+By choosing $c_2>>\frac{1}{N\lambda_2}$,
+we obtain that  ${\eta}_{1}<<1$.
+Thus, according to Definition \ref{def_LPF}, $\Vmat {\text{diag}}(\psi(\lambda_1),\dots,\psi(\lambda_{N})) \Vmat^T$ in \eqref{dc_z_bus_invertable} is a graph low-pass filter of any order $K\geq 1$.
+ Since $\zvec_{\text{bus}}$ in \eqref{dc_z_bus} includes the generated powers and loads, it can be assumed to be random \cite{Aien2012Aminifar,Chakhchoukh_2011}, and thus,
+ %we can assume that
+ the input signal, $\zvec_{\text{bus}}-\evec_{\text{bus}}$,  does not possess strong high-pass components.  Thus, as explained after Definition \ref{def_LPF}, the state vector $\thetavec$
+is a first-order low-pass graph signal, and   a smooth graph signal, as defined in \eqref{smothness_full_theta}.
+
+
+
+
+%%%%%%%%%%%   GFT for IEEE systems   %%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Experimental validation in IEEE  systems}
+In the following, we demonstrate the smoothness of the state signal 
+in the graph spectrum domain 
+for the IEEE test case systems \cite{iEEEdata}. We also demonstrate the smoothness of the voltage magnitude vector, $\vvec\define[|v_1| ,\dots,|v_N|]^T$, which can be interpreted  as  {\em{graph signals}}, that  will be used in Section \ref{sec;ac_model} along with the AC-PF model.
+In Fig. \ref{fig30}
+we compare between 
+the normalized  state vector, $\frac{\thetavecsmall}{||\thetavecsmall||}$, and its GFT (calculated   by using \eqref{GFT}),
+$\frac{\tilde{\thetavecsmall}}{||\tilde{\thetavecsmall}||}$,   versus bus or spectral indices, for the IEEE 30-bus system, the IEEE 56-bus system and the IEEE 118-bus system \cite{iEEEdata}.
+Similarly, in Fig. \ref{fig40}  we present
+the normalized voltage magnitude vector, $\frac{\vvec}{||\vvec||}$, and its GFT, $\frac{\tilde{\vvec}}{||\tilde{\vvec}||}$, and
+in Fig. \ref{fig31} we present
+the normalized  power vector, $\frac{\zvec_{\text{bus}}}{||\zvec_{\text{bus}}||}$, and its GFT, $\frac{\tilde{\zvec}_{\text{bus}}}{||\tilde{\zvec}_{\text{bus}}||}$.
+For the sake of clarity,
+the vectors of the IEEE 118-bus system in Figs.  \ref{fig30}-\ref{fig31} have been decimated by a factor of $3$. 
+
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_phase_gft.eps}\label{fig:sub1}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_phase_gft.eps}\label{fig:sub2}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_phase_gft.eps}\label{fig:sub3}}
+\caption{The state vector (top) and its GFT (bottom) for IEEE 30-bus system (a), IEEE 57-bus system (b), and IEEE 118-bus system (c).}
+    \label{fig30}
+\end{figure*}
+
+
+	\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_v_gft.eps}\label{fig:gft_v_30}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_v_gft.eps}\label{fig:gft_v_57}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_v_gft.eps}\label{fig:gft_v_118}}
+\caption{The voltages magnitude vector (top) and its GFT (bottom) for IEEE 30-bus system (a), IEEE 57-bus system (b), and IEEE 118-bus system (c).}
+    \label{fig40}
+\end{figure*}
+
+
+\begin{figure*}[hbt]
+\centering
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee30_power_gft.eps}\label{fig:sub5}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee57_power_gft.eps}\label{fig:sub6}}\\
+\subfloat[]{\includegraphics[width=0.5\textwidth]{Figs_State_Estimation_in_Unobservable_Power_Systems_via_GSP/ieee118_power_gft.eps}\label{fig:sub7}}
+\caption{The active power measurements vector (top) and its GFT (bottom) for IEEE 30-bus system (a), IEEE 57-bus system (b), and IEEE 118-bus system (c).}
+    \label{fig31}
+\end{figure*}
+% \clearpage
+
+
+	It can be seen that most of the energy of the state signal, i.e. the phases  (Fig. \ref{fig30}) and the magnitudes  (Fig. \ref{fig40}) of the voltages, is concentrated in the low graph frequencies region. Thus, we can conclude that the state vector and the voltage magnitude vector are smooth graph signals  in the sense of   \eqref{eq:smoothness_def_GFT}. In contrast, the energy of the power injection measurements vector (Fig. \ref{fig31}) is uniformly distributed across  all  graph frequencies. Thus, the power signal cannot considered to be smooth. Similar results were obtained for other IEEE systems. 
+
+Next, we validate experimentally that the states, $\thetavec$, and the magnitudes, $\vvec$, are significantly smoother than the power vector, $\zvec_{\text{bus}}$, by comparing their associated normalized Dirichlet energy %$\frac{{\mathcal{E}}_{\Lmat}(\thetavecsmall)}{||\thetavecsmall||^2}$, $\frac{{\mathcal{E}}_{\Lmat}(\vvec)}{||\vvec||^2}$ and  $\frac{{\mathcal{E}}_{\Lmat}(\zvec_{\text{bus}})}{||\zvec_{\text{bus}}||^2}$, 
+for typical
+ IEEE systems in Table \ref{tabSmooth}.  The values of the  Laplacian (nodal admittance) matrix, $\Lmat=\Bmat$, the voltages, and the power data are  taken from   \cite{iEEEdata}.
+ It can be seen that the phases and magnitudes are much smoother than the power injection  vectors. This result is reasonable since the phase differences between connected buses are   small under normal conditions and the magnitudes are approximately constant \cite{Giannakis_Wollenberg_2013}, while the power may be very different since each generator/load injects  different power into the system.
+ \vspace{1cm}
+ %%%%%%%%%%%%%%
+\begin{table}[hbt]
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\text{}&\multicolumn{5}{|c|}{\textbf{IEEE test-case system}} \\
+\cline{2-6} 
+Measure & \textbf{\textit{14-bus}}& \textbf{\textit{30-bus}}& \textbf{\textit{57-bus}}& \textbf{\textit{118-bus}}& \textbf{\textit{300-bus}} \\
+%\hline
+%$\tau$ &4.1 &8.1 &13.8 &33 & -\\
+\hline
+$\frac{{\mathcal{E}}_{\Lmat}(\thetavecsmall)}{||\thetavecsmall||^2}$ &0.6617 &0.3015 &0.3714 &1.1740 & 1.2371\\
+\hline
+$\frac{{\mathcal{E}}_{\Lmat}(\vvec)}{||\vvec||^2}$ &0.0036 &0.0022 &0.008 &0.0082 & 0.0199\\
+\hline
+$\frac{{\mathcal{E}}_{\Lmat}(\zvec_{\text{bus}})}{||\zvec_{\text{bus}}||^2}$ &16.4079 & 18.3307 & 50.8035 & 56.1047 & 138.8024 \\
+\hline
+\end{tabular}
+\caption{Normalized smoothness values of IEEE  systems.} 
+%and thresholds, $\tau$, associated with p-value of $0.01$.  }
+\label{tabSmooth}
+\end{center}
+\vspace{-0.5cm}
+\end{table}
+\vspace{-0.25cm}
+
+%%%%%

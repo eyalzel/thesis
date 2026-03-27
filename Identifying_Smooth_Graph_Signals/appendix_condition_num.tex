@@ -1,0 +1,27 @@
+% status: complete. True to date 2/2/2022
+\chapter{The low-pass graph filter definition and the condition number of the graph filter matrix}\label{appendix_condition_num}
+Assume we wish to compute the inverse of a nonsingular matrix, $\Amat\in\mathbb{R}^{N\times N}$, but instead, the matrix we have to work with is $\Bmat = \Amat + \Delta\Amat$.
+There is an upper bound on the relative error in the computed inverse that depends on the condition number of $\Amat$ (see \cite{Horn2012}), where the condition number for matrix inversion is defined as follows.
+\begin{definition}
+Let $\Amat \in \mathbb{R}^{N\times N}$ be nonsingular and normal. The condition number for
+inversion of $\Amat$ with respect to the spectral norm is
+\begin{equation}\label{cond_def}
+    \kappa(\Amat)\define \frac{\max\{\vert\lambda_{1}\vert,\ldots,\vert\lambda_{N}\vert\}}{\min\{\vert{\lambda}_{1}\vert,\ldots,\vert{\lambda}_{N}\vert\}}.
+\end{equation}
+\end{definition}
+In \cite{Horn2012}, they show that if $\kappa(\Amat)<1$ the relative error in the inverse of $\Bmat$ is of the same order as the relative error in the data, $\Amat$, i.e. $\Amat$ is \em{}well conditioned\em{}.
+
+
+\textbf{Claim:}
+For $\psi(\cdot)$ that is a monotonically, non-decreasing and non-negative function, if the filter $\psi(\Lmat)$ is a $K$-low-pass filter by Definition \ref{def_LPF}, then $\psi(\Lmat)$ is \em{}well conditioned\em{}. 
+
+
+\textbf{Proof:}
+One can see that $\kappa(\psi(\Lmat))\geq\eta_k,~\forall k=1,\ldots,N-1$, and the equality holds if and only if: \newline
+    1) $\max\{\vert\lambda_{1}\vert,\ldots,\vert\lambda_{N}\vert\}=\max\{\vert\lambda_{k+1}\vert,\ldots,\vert\lambda_{N}\vert\}$;     and 2) $\min\{\vert{\lambda}_{1}\vert,\ldots,\vert{\lambda}_{N}\vert\}=\min\{\vert{\lambda}_{1}\vert,\ldots,\vert{\lambda}_{k}\vert\}$.
+
+Since the eigenvalues of the Laplacian are ordered $0= \lambda_1 < \lambda_2 \leq \ldots \leq \lambda_N$, 
+if $\psi(\cdot)$ is a monotonically, non-decreasing and non-negative function, then $ \vert \psi(\lambda_1)\vert < \vert \psi(\lambda_2)\vert \leq \ldots \leq \vert \psi(\lambda_N)\vert$.  
+Thus, the two conditions are satisfied, and
+$\kappa(\psi(\Lmat))=\frac{\vert \psi(\lambda_N)\vert}{\vert \psi(\lambda_1)\vert}=\eta_k,~\forall k=1,\ldots,N-1$. 
+In this case, if the filter $\psi(\Lmat)$ is a $K$-low-pass filter by Definition \ref{def_LPF}, the condition number is smaller than $1$ and $\psi(\Lmat)$ is \em{}well conditioned\em{}. 

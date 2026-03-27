@@ -1,0 +1,167 @@
+\section{GSP-WLS estimator in DC-PF model}
+\label{sec;state_est}
+The recovery of smooth graph signals by incorporating regularization terms has been well studied in the GSP literature  \cite{reconstruction_of_smooth_graph_signals,8347162} and in the context of Laplacian regularization \cite{laplacianregularization,Vassilis_2016}.
+In this section, we cast the state estimation problem  as a regularized graph
+signal recovery problem.
+In particular, we exploit the smoothness of the state vector, established in Section \ref{sub_sec_smooth},
+to  develop  the smoothness-based regularized GSP-WLS estimator of the states in Subsection \ref{subsec;PSSE}. We discuss the properties of the proposed approach in Subsection \ref{subsec;remarks}, where its
+ main advantage is that it
+ does not require system observability.
+ In Subsection \ref{power} we introduce a by-product of this approach: an estimator of the missing power measurements, which relies on the GSP-WLS estimator.
+ %%%%%%%%%%%%%%%%%  Subsection: PSSE without observability  %%%%%%%%%%%%%%%%
+\subsection{GSP-WLS estimator for partial measurement model}\label{subsec;PSSE}
+%To describe the presence or absence of a measurement $k$ at sensor $m$, we introduce the sampling matrix $\Dmat$, where $\Dmat_{k,m}$ equal to $1$ if the measure $k$ is available at sensor $m$, else  $[\Dmat]_{k,m}=0$. 
+%We sign the total number of variables in the problem in $M$, and the number of all types of observable measurement in $Q$, to get $\Dmat\in{\mathbb{R}}^{Q\times M}$ and $\zvec_{obs}\define\Dmat\zvec\in\mathbb{R}^Q$.
+In the following, 
+we consider the case where only partial observations of the signal  $\zvec$ from \eqref{DC_model_vec} are available
+over  a subset of sensors from ${\mathcal{M}}$, where this subset is denoted by $\mathcal{S}$ and $\mathcal{S}\subseteq {\mathcal{M}}$. A sensor at a particular location
+provides one row in the measurements matrix, $\Hmat$. Thus, based on the  model in \eqref{DC_model_vec}, the partial measurement vector can be written  as
+\begin{equation}
+\zvec_{\mathcal{S}}=\Hmat_{\mathcal{S},\mathcal{V}}{\thetavec}+\evec_{\mathcal{S}}.\label{reduced model}
+\end{equation}
+Since $\evec_{\mathcal{S}}$ contains  the elements of the noise vector, $\evec$, of the set of available measurements, $\mathcal{S}$, it 
+is a zero-mean Gaussian noise vector
+ with a covariance matrix $\Rmat_{\mathcal{S}}$.
+If the columns of $\Hmat_{\mathcal{S},\mathcal{V}}$ after deleting one  column are linearly dependent, then,  from Definition \ref{def_obs},
+ the new model 
+in \eqref{reduced model} with the matrix $\Hmat_{\mathcal{S},\mathcal{V}}$ is {\em{unobservable}}. 
+In this case, the WLS estimator for the model in \eqref{reduced model}
+cannot be developed
+ similarly to in \eqref{WLS}-\eqref{WLS2}, since,
+according to Definition \ref{def_obs2}, the state, $\thetavec$,
+cannot be uniquely determined up-to-a-constant
+from \eqref{reduced model}.
+
+
+As a result, we need to incorporate
+additional properties  beyond the  power flow equations in \eqref{reduced model} to obtain a valid state estimation.
+Here, we propose to recover $\thetavec$ by using the GSP-WLS estimator that incorporates the smoothness constraint from \eqref{smothness_full_theta}. Thus, the GSP-WLS estimator is defined by
+\beqna\label{eq:Smooth_wls}
+\hspace{-0.2cm}\hat{\thetavec}{}^{\text{GSP-WLS}}\hspace{-0.1cm}=\hspace{-0.1cm}\arg\min_{{{\thetavecsmall}\in \mathbb{R}^{N}}} (\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\mathcal{V}}{\thetavec})^T\Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\mathcal{V}}{\thetavec})\nonumber\\
+{\text{such that }} 1)~\theta_1=0 {\text{ and }} 2)~{\thetavec}^T {\Lmat}  {\thetavec} \leq \varepsilon.
+\eeqna
+By using $\bar{\mathcal{V}}= \mathcal{V}\setminus1$,  ${\thetavec}_{\bar{\mathcal{V}}}$ is the state vector without the  reference bus state, $\theta_1$,
+and
+$\Lmat_{\bar{\mathcal{V}}}$ is the submatrix of $\Lmat$ obtained by removing its first row and   column.
+The smoothness constraint in \eqref{smothness_full_theta} after substituting $\theta_1=0$ can be rewritten as \beqna\label{eq:smooth_reduce}{\thetavec}_{\bar{\mathcal{V}}}^T\Lmat_{\bar{\mathcal{V}}}{\thetavec}_{\bar{\mathcal{V}}}\leq\varepsilon.
+\eeqna 
+By using the smoothness constraint from \eqref{eq:smooth_reduce} and substituting $\theta_1=0$
+in \eqref{eq:Smooth_wls},
+the problem of finding the GSP-WLS estimator can be reformulated  as 
+\beqna\label{eq:smooth_wls_reduced}
+\hat{\thetavec}{}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}}=\arg\min_{{{\thetavecsmall}_{\bar{\mathcal{V}}}\in \mathbb{R}^{N-1}}} (\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{\thetavec}_{\bar{\mathcal{V}}})^T\Rmat_{\mathcal{S}}^{-1}(\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{\thetavec}_{\bar{\mathcal{V}}})\nonumber\\
+{\text{such that }} {\thetavec}_{\bar{\mathcal{V}}}^T {\Lmat}_{\bar{\mathcal{V}}}  {\thetavec}_{\bar{\mathcal{V}}} \leq \varepsilon,\hspace{4cm}
+\eeqna and $\hat{\theta}{}_1^{\text{GSP-WLS}}=0$. 
+Then,
+by using the Karush-Kuhn-Tucker (KKT) conditions \cite{Boyd_2004}, the minimization problem in \eqref{eq:smooth_wls_reduced} can be replaced by the following regularized optimization problem 
+(see, e.g. pp. 17-19 in \cite{vanwieringen2020lecture}):%p. 63 in \cite{Hastie2009Friedman},   
+\beqna\label{eq:lagrange_pro}
+\hat{\thetavec}{}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}}=\arg\min_{{{\thetavecsmall}_{\bar{\mathcal{V}}}\in \mathbb{R}^{N-1}}} (\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{\thetavec}_{\bar{\mathcal{V}}})^T\Rmat_{\mathcal{S}}^{-1}\times(\zvec_{\mathcal{S}}-\Hmat_{\mathcal{S},\bar{\mathcal{V}}}{\thetavec}_{\bar{\mathcal{V}}})+\mu{\thetavec}_{\bar{\mathcal{V}}}^T {\Lmat}_{\bar{\mathcal{V}}}  {\thetavec}_{\bar{\mathcal{V}}},
+\eeqna
+and
+$\hat{\theta}{}_1^{\text{GSP-WLS}}=0$. The term ${\thetavec}_{\bar{\mathcal{V}}}^T {\Lmat}_{\bar{\mathcal{V}}}  {\thetavec}_{\bar{\mathcal{V}}}$ is a regularization term, which is based on the smoothness from \eqref{eq:smooth_reduce}.
+The parameter $\mu\geq 0$ is a Lagrange multiplier,  which is a tuning parameter that replaces $\varepsilon$ as a regularization parameter and is discussed in  Subsection \ref{subsec;remarks}.
+If the system is unobservable based on the sensors at $\mathcal{S}$, then,  we have to choose $\mu>0$.
+%There is a one to-one correspondence between the parameters $\varepsilon$ in \eqref{eq:Smooth_wls} and $\mu$ in \eqref{eq:lagrange_pro} (\cite{Hastie2009Friedman} page 63).
+%The problem in \eqref{eq:lagrange_pro} is a well-known convex optimization problem that has been widely used in neural networks \cite{Poggio1990Girosi},where it is known as weight decay (\cite{Hastie2009Friedman} page 63) or rigde regression (\cite{2013AItS} page 215).
+%The problem in \eqref{eq:lagrange_pro} has been widely used also in graph learning, image denoising and signal processing\cite{Dong_Vandergheynst_2016,Pang2017Cheung,Hero1996Usman,Eldar2004}.
+%The problem in \eqref{eq:lagrange_pro} is a well-known convex optimization problem that has been widely used in graph-based semi-supervised learning, image denoising, spectral clustering, and GSP \cite{8347162,Poggio1990Girosi,Pang2017Cheung,Hero1996Usman}.
+%Using the Karush-Kuhn-Tucker (KKT) conditions \cite{Boyd_2004} ,
+%Equating the derivative of \eqref{eq:Smooth_wls3} to zero and solving for $\vvec$, yields the solution to \eqref{eq:Smooth_wls3} since the Hessian matrix with second order partial derivatives is positive definite (full derivation in \cite{vanwieringen2020lecture} pages 17).
+The GSP-WLS estimator that solves \eqref{eq:lagrange_pro} is obtained by equating the derivative of \eqref{eq:lagrange_pro} w.r.t. ${\thetavec}_{\bar{\mathcal{V}}}$ to zero (e.g., similar to p. 17 in \cite{vanwieringen2020lecture}), which results in
+\beqna
+\label{estimator}
+\left\{\begin{array}{l}\hat{\thetavec}{}_{\bar{\mathcal{V}}}^{\text{GSP-WLS}}=\tilde{\Kmat}(\mathcal{S},\mu)\zvec_{\mathcal{S}}\\
+\hat{\theta}{}_1^{\text{GSP-WLS}}=0\end{array}\right.,
+\eeqna
+where 
+\be
+\label{estimator_matrix}
+\tilde{\Kmat}(\mathcal{S},\mu)
+%{\Kmat}_{\mathcal{S}\mu}
+\define(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}+\mu\Lmat_{\bar{\mathcal{V}}})^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}.
+\ee
+The proposed estimator in \eqref{estimator}-\eqref{estimator_matrix} is named the GSP-WLS estimator in the following.
+For an unobservable system, the matrix $\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}$ is a singular matrix and the additional  term in \eqref{estimator_matrix},
+$\mu\Lmat_{\bar{\mathcal{V}}}$ with $\mu> 0$, enables the matrix inversion and improves the numerical stability of the GSP-WLS estimator. 
+%%%%%%%%%%%%
+\subsection{Discussion}
+\label{subsec;remarks}
+The main advantage of the proposed GSP-WLS estimator in \eqref{estimator}-\eqref{estimator_matrix} is that it
+ does not require observability of the system.
+ This estimator is a function of the regularization parameter, $\mu \geq 0$,
+ that can be fixed {\em{a-priori}} according to historical values of $\varepsilon$ in \eqref{eq:Smooth_wls} (see, e.g. pp. 17-19 in \cite{vanwieringen2020lecture}), or can be determined by trial and error.
+In the following, we present special cases of the proposed GSP-WLS estimator.
+\begin{enumerate}
+    \item\label{special_case1} \underline{Full observability:} 
+If we have access to all sensors, then, by substituting 
+$\mathcal{S}=\mathcal{M}$ and
+ $\mu=0$ in
+\eqref{estimator_matrix} we obtain that
+\be
+\tilde{\Kmat}(\mathcal{M},0)=\Kmat,
+\ee where $\Kmat$
+is defined in \eqref{K_def}.
+Thus,  if $\mathcal{S}=\mathcal{M}$, then 
+ the GSP-WLS estimator from \eqref{estimator} with $\mu=0$ coincides with the  WLS estimator, $\hat{\thetavec}{}^{\text{WLS}}$, from \eqref{WLS2}.
+\item \underline{Large $\mu$:} 
+At the other extreme,  for $\mu\rightarrow \infty$, the coefficient matrix from \eqref{estimator_matrix} satisfies
+\beqna
+\lim_{\mu\to \infty}\tilde{\Kmat}(\mathcal{S},\mu)
+%\nonumber\\
+%=\Lmat_{\bar{\mathcal{V}}}^{-1}\lim_{\mu\to \infty}(\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}\Lmat_{\bar{\mathcal{V}}}^{-1}+\mu\Imat_{N-1})^{-1}\Hmat_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}\nonumber\\
+=\zerovec.
+\eeqna
+Thus, in this case, the GSP-WLS estimator from \eqref{estimator} satisfies 
+$\hat{{\thetavec}}{}^{\text{GSP-WLS}}\rightarrow\zerovec$. This zero estimator can be interpreted as the {\em{a-priori}}  state estimator, which does not use the observations. Thus, taking a value of $\mu$ that is too large is unhelpful.
+%Since the phase estimator (when the slack bus is included) is up to a constant the limit in \eqref{epsilon0} equals to $\hat{\thetavec}^{GSP-WLS}=c\onevec$ where $c$ is an arbitrary scalar.
+\item \underline{Relation with the pm-WLS estimator:}
+The pseudo-measurement WLS (pm-WLS) estimator for unobservable systems is based on 
+generating  pseudo-measurements  of typical power injection/consumption values from  historical data  \cite{Abur_Gomez_book},  \cite{Do_Coutto_Filho2007Schilling}.
+%Pseudo measurements can be generated based on short term load forecasts, generation dispatch, historical records or other similar approximation methods. Naturally, they are assigned high variances (low weights) or they can be forced to be critical measurements by design \cite{Abur_Gomez_book}.
+In this case,  the received measurements are processed together with {\em{a-priori}} estimated (predicted) states (without the reference bus),  $\hat{\thetavec}_{prior}\in\mathbb{R}^{ N-1}$, which is assumed to have  the forecasting error covariance matrix, $\Rmat_{prior}\in\mathbb{R}^{ (N-1)\times (N-1)}$. 
+The pm-WLS estimation can be seen as the  {\em{a-posteriori}} estimated  state \cite{5233865}:
+\beqna
+\label{eq:pseudo_estimator}
+\left\{\begin{array}{l}
+\hat{\thetavec}^{({\text{pm-WLS}})}_{\bar{\mathcal{V}}}=\Kmat_1 \zvec_{\mathcal{S}}+
+\Kmat_2\hat{\thetavec}_{prior}\\
+\hat{\theta}_1=0\end{array}\right.,
+\eeqna
+where 
+\beqna\label{K_1}
+\Kmat_1&=&({\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}+\Rmat_{prior}^{-1})^{-1}{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}
+\\
+\label{K_2}
+\Kmat_2&=&({\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}^T\Rmat_{\mathcal{S}}^{-1}{\Hmat}_{\mathcal{S},\bar{\mathcal{V}}}+\Rmat_{prior}^{-1})^{-1}\Rmat_{prior}^{-1}.
+\eeqna
+%When there is no {\em{a-priori}} information so $\Rmat_{prior}$ is negligible with respect to the measurements and the system is observable, the pm-WLS estimator from \eqref{eq:pseudo_estimator} merges with the WLS from \eqref{WLS2}.
+It can be seen that if  $\hat{\thetavec}_{prior}=\zerovec$  and $\Rmat_{prior}^{-1}=\mu\Lmat_{\bar{\mathcal{V}}}$, then $\Kmat_1=\tilde{\Kmat}(\mathcal{S},\mu)$
+and the pm-WLS estimator from \eqref{eq:pseudo_estimator} coincides with the GSP-WLS estimator from \eqref{estimator}.In the simulations we show that our estimator outperforms the pseudo-inverse estimator.
+
+Thus, the proposed GSP-WLS estimator can be interpreted as a special case of the pm-WLS estimator.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% Subsection: Estimation of missing power  measurements  %%%%%%%%%%%%%%%%%%%
+\subsection{Estimation of missing power  measurements}
+\label{power}
+%% recovering missing power measurements 
+An important byproduct of the GSP-WLS estimator is the following method for reconstructing the missing data
+ of active power measurements. 
+In the unobservable system, we have measurements obtained from  the set of sensors, $\mathcal{S}$, which is given by $\zvec_{\mathcal{S}}$. Our goal in this subsection is to recover the other measurements that are included in the vector 
+$\zvec_{{\mathcal{M}}\setminus\mathcal{S}}$.
+Based on the  model in \eqref{DC_model_vec}, similar to \eqref{reduced model}, the unobservable measurement vector can be written  as
+\begin{equation}
+\zvec_{{\mathcal{M}}\setminus\mathcal{S}}=\Hmat_{{{\mathcal{M}}\setminus\mathcal{S}},\mathcal{V}}{\thetavec}+\evec_{{{\mathcal{M}}\setminus\mathcal{S}}},\label{reduced model2}
+\end{equation}
+ where $\evec_{{{\mathcal{M}}\setminus\mathcal{S}}}$ 
+is a zero-mean noise vector
+ with a covariance matrix $\Rmat_{{{\mathcal{M}}\setminus\mathcal{S}}}$.
+ By substituting  the GSP-WLS estimator from \eqref{estimator} in \eqref{reduced model2} and removing the noise term, we obtain 
+ the following WLS-type estimator of the missing power measurements:
+ \begin{equation}
+\hat{\zvec}_{{\mathcal{M}}\setminus\mathcal{S}}=\Hmat_{{{\mathcal{M}}\setminus\mathcal{S}},\mathcal{V}}\hat{\thetavec}{}^{\text{GSP-WLS}}.\label{eq:power_estimator}
+\end{equation}
+The importance of this method is since 
+ all the  functions in an EMS rely on the availability of power measurements coming from substations.
+ By recovering the lost power data, the EMS  can also monitor the unobservable part of the system \cite{Donmez2016Abur}.
