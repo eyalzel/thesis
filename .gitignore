@@ -1,0 +1,15 @@
+# LaTeX Auxiliary Files
+*.blg
+*.fdb_latexmk
+*.fls
+*.loa
+*.lof
+*.log
+*.lot
+*.synctex.gz
+*.toc
+
+# Build Artifacts
+*.pdf
+*.aux
+*.bbl
