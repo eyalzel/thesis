@@ -1,0 +1,360 @@
+
+\newcommand{\avec}{{\bf{a}}}
+\newcommand{\lvec}{{\bf{l}}}
+\newcommand{\bvec}{{\bf{b}}}
+\newcommand{\cvec}{{\bf{c}}}
+\newcommand{\dvec}{{\bf{d}}}
+\newcommand{\evec}{{\bf{e}}}
+\newcommand{\fvec}{{\bf{f}}}
+\newcommand{\epsvec}{{\bf{\epsilon}}}
+\newcommand{\pvec}{{\bf{p}}}
+\newcommand{\qvec}{{\bf{q}}}
+\newcommand{\Yvec}{{\bf{Y}}}
+\newcommand{\yvec}{{\bf{y}}}
+%\newcommand{\Yvec}{{\bf{y}}}
+\newcommand{\uvec}{{\bf{u}}}
+\newcommand{\wvec}{{\bf{w}}}
+\newcommand{\xvec}{{\bf{x}}}
+\newcommand{\zvec}{{\bf{z}}}
+\newcommand{\mvec}{{\bf{m}}}
+\newcommand{\nvec}{{\bf{n}}}
+\newcommand{\tvec}{{\bf{t}}}
+\newcommand{\rvec}{{\bf{r}}}
+\newcommand{\Svec}{{\bf{S}}}
+\newcommand{\Tvec}{{\bf{T}}}
+\newcommand{\svec}{{\bf{s}}}
+\newcommand{\vvec}{{\bf{v}}}
+\newcommand{\gvec}{{\bf{g}}}
+\newcommand{\gveca}{\gvec_{\alphavec}}
+\newcommand{\uveca}{\uvec_{\alphavec}}
+\newcommand{\hvec}{{\bf{h}}}
+\newcommand{\ivec}{{\bf{i}}}
+\newcommand{\kvec}{{\bf{k}}}
+\newcommand{\etavec}{{\bf{\eta}}}
+\newcommand{\zetavec}{{\text{\boldmath$\zeta$}}}
+\newcommand{\onevec}{{\bf{1}}}
+\newcommand{\zerovec}{{\bf{0}}}
+\newcommand{\ovec}{{\bf{o}}}
+\def\nuvec{{\mbox{\boldmath $\nu$}}}
+
+
+\newcommand{\thetavecGF}{{\tilde{\thetavec}}}
+\newcommand{\xvecGF}{{\tilde{\xvec}}}
+\newcommand{\wvecGF}{{\tilde{\wvec}}}
+
+
+
+
+\def\upsilonvec{{\mbox{\boldmath $\upsilon$}}}
+%\newcommand{\muvec}{{\bf{\mu}}}
+\newcommand{\alphavec}{{\bf{\alpha}}}
+%\newcommand{\psivec}{{\bf{\psi}}}
+%\newcommand{\xsivec}{{\bf{\xi}}}
+\newcommand{\deltakvec}{{\bf{\Delta}}}
+\newcommand{\Phivec}{{\bf{\Phi}}}
+\newcommand{\Lambdamat}{{\bf{\Lambda}}}
+\newcommand{\invLambdamat}{\Lambdamat^{-1}}
+\newcommand{\Gammamat}{{\bf{\Gamma}}}
+\newcommand{\Amat}{{\bf{A}}}
+\newcommand{\Nmat}{{\bf{N}}}
+\newcommand{\Bmat}{{\bf{B}}}
+\newcommand{\Cmat}{{\bf{C}}}
+\newcommand{\Dmat}{{\bf{D}}}
+\newcommand{\Emat}{{\bf{E}}}
+\newcommand{\Fmat}{{\bf{F}}}
+\newcommand{\Gmat}{{\bf{G}}}
+\newcommand{\Hmat}{{\bf{H}}}
+\newcommand{\Jmat}{{\bf{J}}}
+\newcommand{\Imat}{{\bf{I}}}
+\newcommand{\Lmat}{{\bf{L}}}
+\newcommand{\Kmat}{{\bf{K}}}
+\newcommand{\Pmat}{{\bf{P}}}
+\newcommand{\Mmat}{{\bf{M}}}
+\newcommand{\Pmatperp}{{\bf{P^{\bot}}}}
+\newcommand{\Ptmatperp}{{\bf{P_2^{\bot}}}}
+\newcommand{\Qmat}{{\bf{Q}}}
+\newcommand{\invQmat}{\Qmat^{-1}}
+\newcommand{\Smat}{{\bf{S}}}
+\newcommand{\Tmat}{{\bf{T}}}
+\newcommand{\Tmattilde}{\tilde{\bf{T}}}
+\newcommand{\Tmatcheck}{\check{\bf{T}}}
+\newcommand{\Tmatbar}{\bar{\bf{T}}}
+\newcommand{\Rmat}{{\bf{R}}}
+\newcommand{\Umat}{{\bf{U}}}
+\newcommand{\Vmat}{{\bf{V}}}
+\newcommand{\Wmat}{{\bf{W}}}
+\newcommand{\Xmat}{{\bf{X}}}
+\newcommand{\Ymat}{{\bf{Y}}}
+\newcommand{\Zmat}{{\bf{Z}}}
+\newcommand{\Zeromat}{\mbox{\normalfont\large\bfseries 0}}
+\newcommand{\Sigmamat}{{\bf{\Sigma}}}
+\newcommand{\Ry}{\Rmat_{\yvec}}
+\newcommand{\Rz}{\Rmat_{\zvec}}
+\newcommand{\RyInv}{\Rmat_{\yvec}^{-1}}
+\newcommand{\Ryhat}{\hat{\Rmat}_{\yvec}}
+\newcommand{\Rs}{\Rmat_{\svec}}
+\newcommand{\Rn}{\Rmat_{\nvec}}
+\newcommand{\Rninv}{\Rmat_{\nvec}^{-1}}
+\newcommand{\Reta}{\Rmat_{\etavec}}
+\newcommand{\Ralpha}{\Rmat_{\alphavec}}
+\newcommand{\Ck}{\Cmat_{\kvec}}
+\newcommand{\Cn}{\Cmat_{\nvec}}
+\newcommand{\Cg}{\Cmat_{\gvec}}
+\newcommand{\invRn}{\Rmat_{\nvec}^{-1}}
+\newcommand{\w}{{\rm{w}}}
+
+
+\newcommand{\dbsdalpha}{\Tmat_1 \frac{\partial b\svec_1(\alphavec )}{\partial \alphavec}}
+\newcommand{\dbsHdalpha}{\frac{\partial b\svec_1^H(\alphavec )}{\partial \alphavec} \Tmat_1^H}
+\newcommand{\dbstdalpha}{\Tmat_2 \frac{\partial b\svec_2(\alphavec )}{\partial \alphavec}}
+\newcommand{\dbstHdalpha}{\frac{\partial b\svec_2^H(\alphavec )}{\partial \alphavec} \Tmat_2^H}
+\newcommand{\dtdw}{\left[ \frac{d\hat{\theta} (\hat{\wvec})}{d \wvec} \right]_{\wvec = \wvec_o}}
+\newcommand{\dtdu}{\left[ \frac{d\hat{\theta} (\hat{\uvec})}{d \uvec} \right]_{\uvec = \uvec_o}}
+
+\newcommand{\Jww}{J_{\wvec \wvec}}
+\newcommand{\Jbb}{J_{\bvec \bvec}}
+\newcommand{\Jaa}{J_{\alphavec \alphavec}}
+\newcommand{\Jtb}{J_{\thetavec \bvec}}
+\newcommand{\Jbt}{J_{\bvec \thetavec}}
+\newcommand{\Jwt}{J_{\wvec \thetavec}}
+\newcommand{\Jtw}{J_{\thetavec \wvec}}
+\newcommand{\Jtu}{J_{\thetavec \uvec}}
+\newcommand{\Jtt}{J_{\thetavec \thetavec}}
+\newcommand{\Jee}{J_{\etavec \etavec}}
+\newcommand{\Jae}{J_{\alphavec \etavec}}
+\newcommand{\Jea}{J_{\etavec \alphavec}}
+\newcommand{\fww}{f_{\wvec \wvec}}
+\newcommand{\fwt}{f_{\wvec \thetavec}}
+\newcommand{\ftw}{f_{\thetavec \wvec}}
+\newcommand{\ftt}{f_{\thetavec \thetavec}}
+\newcommand{\Juu}{J_{\uvec \uvec}}
+\newcommand{\Jub}{J_{\uvec \bvec}}
+\newcommand{\Jbu}{J_{\bvec \uvec}}
+\newcommand{\Jaatilde}{\tilde{J}_{\alphavec \alphavec}}
+\newcommand{\Jqq}{J_{\qvec \qvec}}
+\newcommand{\Jaq}{J_{\alphavec \qvec}}
+\newcommand{\Jqa}{J_{\qvec \alphavec}}
+\newcommand{\JTT}{J_{\Thetavec \Thetavec}}
+\newcommand{\Tr}{{\rm Tr}}
+\newcommand{\vecc}{{\rm vec}}
+\newcommand{\Imm}{{\rm Im}}
+\newcommand{\Ree}{{\rm Re}}
+
+\newcommand{\define}{\stackrel{\triangle}{=}}
+
+
+%%% For BOLD Greek Letters
+
+\newcommand{\Psimat}{\mbox{\boldmath $\Psi$}}
+
+\newcommand{\bzeta}{\mbox{\boldmath $\zeta$}}
+
+\def\bzeta{{\mbox{\boldmath $\zeta$}}}
+
+\def\btheta{{\mbox{\boldmath $\theta$}}}
+
+\def\bgamma{{\mbox{\boldmath $\gamma$}}}
+
+\def\Beta{{\mbox{\boldmath $\eta$}}}
+
+\def\lam{{\mbox{\boldmath $\Gamma$}}}
+
+\def\bomega{{\mbox{\boldmath $\omega$}}}
+
+\def\bxi{{\mbox{\boldmath $\xi$}}}
+
+\def\brho{{\mbox{\boldmath $\rho$}}}
+
+\def\bmu{{\mbox{\boldmath $\mu$}}}
+
+\def\bnu{{\mbox{\boldmath $\nu$}}}
+
+\def\btau{{\mbox{\boldmath $\tau$}}}
+
+\def\bphi{{\mbox{\boldmath $\phi$}}}
+
+\def\bsigma{{\mbox{\boldmath $\Sigma$}}}
+
+\def\bLambda{{\mbox{\boldmath $\Lambda$}}}
+\def\blambda{{\mbox{\boldmath $\lambda$}}}
+
+
+
+
+%%% For BOLD Greek Letters
+
+\def\btheta{{\mbox{\boldmath $\theta$}}}
+\def\Thetavec{{\mbox{\boldmath $\Theta$}}}
+
+\def\bomega{{\mbox{\boldmath $\omega$}}}
+
+\def\brho{{\mbox{\boldmath $\rho$}}}
+
+\def\bmu{{\mbox{\boldmath $\mu$}}}
+
+\def\bGamma{{\mbox{\boldmath $\Gamma$}}}
+
+\def\bnu{{\mbox{\boldmath $\nu$}}}
+
+\def\btau{{\mbox{\boldmath $\tau$}}}
+
+\def\bphi{{\mbox{\boldmath $\phi$}}}
+
+\def\bPhi{{\mbox{\boldmath $\Phi$}}}
+
+\def\bxi{{\mbox{\boldmath $\xi$}}}
+
+
+\def\bvarphi{{\mbox{\boldmath $\varphi$}}}
+
+\def\bepsilon{{\mbox{\boldmath $\epsilon$}}}
+
+\def\balpha{{\mbox{\boldmath $\alpha$}}}
+
+\def\bvarepsilon{{\mbox{\boldmath $\varepsilon$}}}
+
+\def\bXsi{{\mbox{\boldmath $\Xi$}}}
+
+%% Ilya
+
+%\newcommand{\betavec}{{\bf{\beta}}}
+\def\betavec{{\mbox{\boldmath $\beta$}}}
+\def\betavecsc{{\mbox{\boldmath \tiny $\beta$}}}
+
+\def\psivec{{\mbox{\boldmath $\psi$}}}
+
+\def\xsivec{{\mbox{\boldmath $\xi$}}}
+\def\xsivecsc{{\mbox{\boldmath \tiny $\xsivec$}}}
+
+\def\alphavec{{\mbox{\boldmath $\alpha$}}}
+\def\alphavecsc{{\mbox{\boldmath \tiny $\alpha$}}}
+
+\def\gammavec{{\mbox{\boldmath $\gamma$}}}
+
+\def\etavec{{\mbox{\boldmath $\eta$}}}
+
+\def\thetavec{{\mbox{\boldmath $\theta$}}}
+\def\thetavecsc{{\mbox{\boldmath \tiny $\theta$}}}
+\def\deltavec{{\mbox{\boldmath $\delta$}}}
+
+\def\muvec{{\mbox{\boldmath $\mu$}}}
+
+\def\Ximat{{\mbox{\boldmath $\Xi$}}}
+
+\def\muvecsmall{{\mbox{\boldmath {\scriptsize $\mu$}}}}
+\def\Thetavec{{\mbox{\boldmath $\Theta$}}}
+\def\Thetavecsmall{{\mbox{\boldmath {\scriptsize $\Theta$}}}}
+\def\thetavecsmall{{\mbox{\boldmath {\scriptsize $\theta$}}}}
+\def\Phivecsmall{{\mbox{\boldmath {\scriptsize $\Phi$}}}}
+\def\phivecsmall{{\mbox{\boldmath {\scriptsize $\phi$}}}}
+\def\etavecsmall{{\mbox{\boldmath {\scriptsize $\eta$}}}}
+\def\alphavecsmall{{\mbox{\boldmath {\scriptsize $\alpha$}}}}
+\def\blambdasmall{{\mbox{\boldmath {\scriptsize $\lambda$}}}}
+
+\newcommand{\vz}{\mathbf{0}}
+\newcommand{\vo}{\mathbf{1}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\xx}{\mathbf{x}}
+\newcommand{\yy}{\mathbf{y}}
+\newcommand{\cc}{\mathbf{c}}
+\newcommand{\xxtl}{\tilde{\mathbf{x}}}
+\newcommand{\yytl}{\tilde{\mathbf{y}}}
+\newcommand{\tilx}{\mathbf{\tilde{x}}}
+\newcommand{\tily}{\mathbf{\tilde{y}}}
+\newcommand{\ww}{\mathbf{w}}
+\newcommand{\hh}{\mathbf{h}}
+\newcommand{\gbf}{\mathbf{g}}
+\newcommand{\hhmod}{\check{\hh}}
+\newcommand{\dd}{\mathbf{d}}
+% \newcommand{\zvec}{\mathbf{0}}
+\newcommand{\WW}{\mathbf{W}}
+\newcommand{\VV}{\mathbf{V}}
+\newcommand{\LL}{\mathbf{L}}
+\newcommand{\CC}{\mathbf{C}}
+\newcommand{\DD}{\mathbf{D}}
+\newcommand{\TT}{\mathbf{T}}
+\newcommand{\Eye}{\mathbf{I}}
+\renewcommand{\AA}{\mathbf{A}}
+\renewcommand{\aa}{\mathbf{a}}
+\newcommand{\LLambda}{\mathbf{\Lambda}}
+\newcommand{\PPhi}{{\mathbf{\Phi}}}
+\newcommand{\PPsi}{{\mathbf{\Psi}}}
+\newcommand{\vvphi}{{\boldsymbol{\varphi}}}
+\newcommand{\llambda}{{\boldsymbol{\lambda}}}
+\newcommand{\aalpha}{{\boldsymbol{\alpha}}}
+\newcommand{\bbeta}{{\boldsymbol{\beta}}}
+\newcommand{\pp}{\boldsymbol{p}}
+\newcommand{\ff}{\boldsymbol{f}}
+\newcommand{\mumu}{\boldsymbol{\mu}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\HH}{\mathbf{H}}
+\newcommand{\cross}{\times}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calE}{\mathcal{\xi}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\indic}{\mathds{1}}
+
+\newcommand\norm[1]{\left\lVert#1\right\rVert}
+\newcommand\abs[1]{\left|#1\right|}
+
+\newcommand{\fracdd}[1]{\frac{\partial}{\partial#1}}
+\newcommand{\fracdisp}[2]{\frac{\displaystyle{#1}}{\displaystyle{#2}}}
+\newcommand{\conseq}{\overset{!}{=}}
+\newcommand{\defas}{\triangleq}
+
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\argmax}{argmax}
+% \DeclareMathOperator{\diag}{diag}
+\newcommand{\cov}{\mathrm{cov}}
+\newcommand{\var}{\mathrm{var}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\ddiag}{\mathrm{ddiag}}
+
+\newcommand{\rgf}[2]{\tilde{#1}_{#2}}
+\newcommand{\pbu}[3]{#1^{(#2)}_{#3}}
+
+\newcommand\givn[2]{{#1}_{{#2}}}
+
+\newcommand{\sqbr}[1]{\left[{#1}\right]}
+\newcommand{\rbr}[1]{\left(#1\right)}
+\newcommand{\bsqbr}[1]{\big[#1\big]}
+\newcommand{\ssum}[2]{\sum_{#1=1}^{#2}}
+\newcommand{\cran}[3]{\left\{ {#1} \right\}_{#2=1}^{#3}}
+\newcommand{\sset}[2]{\left\{ {#1} ~ \middle| ~ {#2} \right\}}
+\newcommand{\est}[2]{\hat{{#1}}^{(\text{{#2}})}}
+
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\beqna}{\begin{eqnarray}}
+\newcommand{\eeqna}{\end{eqnarray}}
+
+\newcommand{\rref}[1]{({\ref{#1}})}
+
+\newcommand{\bbold}[1]{{\textbf{{#1}}}}
+\newcommand{\rred}[1]{{\textcolor{red}{{#1}}}}
+\newcommand{\cbrtext}[2]{{\underbrace{{#1}}_{{#2}}}}
+\newcommand{\arrowtext}[2]{\underset{\stackrel{\uparrow}{{#2}}}{#1}}
+
+
+
+\newcommand{\postscript}[4]
+{
+ \begin{figure}[htb]
+ \par
+ \hbox{\vbox to #1
+        {
+        \vfil
+        \special{psfile= #2.ps}
+        }
+      }
+ \caption{#3}
+ \label{#4}
+ \end{figure}
+}
+
+

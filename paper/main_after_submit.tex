@@ -1,0 +1,870 @@
+% \documentclass[conference]{IEEEtran}
+%\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+
+\documentclass[a4paper,10pt]{report}
+% \documentclass[12pt,a4paper,oneside,onecolumn]{report}
+% \newcommand{\ud}{\,\mathrm{d}}
+\usepackage[utf8]{inputenc}
+% \usepackage[english, hebrew]{babel}
+\usepackage[margin=2cm]{geometry}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{algorithm}
+
+
+\input{myshorts}
+\usepackage{amsfonts,amsthm,amsmath,amssymb}
+%\usepackage{enumitem}
+\usepackage{graphicx,subcaption}
+\usepackage[noadjust]{cite}
+\usepackage[bookmarks,colorlinks]{hyperref}
+\usepackage{acronym}
+\newtheorem{Claim}{Claim}
+\newtheorem{prop}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{claim}{Claim}
+\newtheorem{constraint}{Constraint}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\providecommand*{\constraintautorefname}{constraint}
+\providecommand*{\theoremautorefname}{theorem}
+\providecommand*{\defenitionautorefname}{definition}
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+\linespread{0.96}
+
+%---------Graph Signal Processing---------- 
+
+\input{Preamble.tex}
+% \IEEEoverridecommandlockouts 
+
+
+\title{Bayesian Graph Signal Estimation in Nonlinear GSP Models with 
+%Dynamic Networks 
+Multiple Topologies
+\vspace{-0.35cm}}
+
+
+% \author{\IEEEauthorblockN{Eyal Zeltzer and Tirza Routtenberg} 
+% \IEEEauthorblockA{\textit{School of ECE, Ben-Gurion University of the Negev, Beer-Sheva, Israel}\\eyalzel@post.bgu.ac.il,tirzar@bgu.ac.il}
+% \vspace{-0.75cm}}
+
+
+\newtheorem{Theorem}{Theorem}
+\begin{document}
+\maketitle
+
+% \begin{abstract}
+% Dynamic systems with evolving graph topologies arise in applications such as power grids and sensor networks. Conventional graph signal estimation methods often assume fixed topologies, limiting their applicability in dynamic environments. 
+% In this paper, we address the problem of Bayesian graph signal estimation in nonlinear models with varying networks by leveraging graph filters from graph signal processing (GSP) theory.
+% We use the criterion of averaged mean-squared error (AMSE) across topologies, and develop the GSP-minimum linear AMSE (GSP-MLAMSE) estimator, which minimizes the AMSE among graph-filter-based estimators.  We demonstrate that the GSP-MLAMSE estimator extends the GSP linear minimum mean-squared-error (GSP-LMMSE) estimator \cite{kroizer2021bayesian} to the case of multiple topologies. In addition, we prove that it achieves the minimum linear AMSE estimator for orthogonal graph frequencies.  We also develop its parametric version via the Chebyshev graph filter, which ensures numerical stability and scalability while maintaining robustness to topology variations. Simulations of power system state estimation demonstrate significant improvements in the AMSE and robustness across varying signal-to-noise ratios (SNRs) compared to existing methods. 
+% \end{abstract}
+% \begin{IEEEkeywords}
+% Graph signal processing (GSP), nonlinear Bayesian estimation, graph filters
+% \end{IEEEkeywords}
+\section{Introduction}
+\label{sec:intro}
+%%%%Motivation, the problem 
+Modern signal-processing applications often involve large-scale, complex networks in various domains, including power systems, sensor networks, and brain networks \cite{Newman_2010}. These networks can be naturally represented by graphs, where nodes capture the relevant entities and edges model their interactions. 
+ \ac{gsp} is a powerful framework for analyzing and processing data on such networks that extends traditional signal processing techniques to graph-structured data by leveraging the underlying graph topology
+to define operations such as filtering \cite{8347162,Shuman_Ortega_2013,Isufi_Leus2017}, sampling \cite{9244650,6854325,7352352,9043719}, and graph signal estimation \cite{kroizer2021bayesian}.
+However, existing GSP-based methods often assume stationary, constant network topologies, while practical networks often undergo structural changes.
+  
+
+%For instance, in power systems \cite{drayer2018detection,Grotas_2019,shaked2021identification}, voltage recovery based on power measurements is an NP-hard nonconvex optimization problem \cite{bienstock2019strong, Abor}, and the problem becomes even more complex when considering the possibility of topology changes, such as the addition or removal of transmission lines or buses.
+
+%%%%%Existing works
+%Existing techniques for recovering graph signals leverage prior knowledge of the signal distribution and graph structure to recover the underlying graph signals as presented in \cite{kroizer2021bayesian} \cite{amar2023} \cite{sagi2024}. In their work, Kroizer et al. \cite{kroizer2021bayesian} introduced a Bayesian framework tailored for graph signal recovery using the GSP framework. Specifically, they proposed the \ac{gsplmmse} estimator, which minimizes the \ac{mse} among graph filter-based estimators by utilizing the graph’s spectral properties in the frequency domain. This estimator offers a low-complexity solution for signal recovery from nonlinear measurements while maintaining robustness to small changes in the network topology. The key strength of their approach lies in its ability to handle complex models efficiently by approximating the optimal estimator with a graph filter representation. However, the \ac{gsplmmse} estimator is designed for scenarios where the graph topology remains static, making it less effective in real-world applications where the network structure often evolves over time, such as in sensor networks and power systems.
+
+The recovery of graph signals has emerged as a critical area of research with wide-ranging applications. 
+Bayesian methods, such as the \ac{mmse} and \ac{lmmse} estimators, are widely used. However, they are often lack closed-form solutions and are computationally intractable in nonlinear models. The GSP-LMMSE estimator \cite{kroizer2021bayesian} minimizes the \ac{mse} among graph-filter-based estimators; it is computationally efficient when empirical statistics are used, and is robust to outliers and topology changes. Its extension to complex-valued graph signals has been developed in \cite{Amar_Routtenberg}. Nonlinear graph filters have been considered in \cite{8496842},
+but their usefulness is limited as they require higher-order statistics, which are generally not specified. The nonlinear \ac{map} estimator that utilizes graph filters has been developed in \cite{sagi2024}. On the other hand, data-driven methods, such as graph neural networks \cite{Isufi_Ribeiro,gama2020graphs},
+%and unrolled neural networks \cite{Yang_Giannakis_Sun2020}, 
+require extensive training datasets and may not fully leverage model information. 
+Moreover, the existing methods typically assume a fixed topology,  which reduces their applicability to real-world scenarios with dynamic networks.
+
+In applications such as sensor networks,  brain connectivity, and power systems, the topology, i.e. the configuration of nodes and edges,
+may change over time due to structural changes, environmental conditions, node failures, faults, and reconfigurations. In power systems, for example, state estimation and voltage recovery must account for topology changes caused by maintenance or outages \cite{shaked2021identification}. Similarly, in sensor networks, the addition or removal of sensors alters the underlying graph structure \cite{akyildiz2010wireless}. Consequently, developing adaptive \ac{gsp}-based estimators
+that can work 
+with multiple topologies is crucial in order to improve  estimation performance, robustness, and adaptivity \cite{9343697,8347160,shen2016nonlinear}.
+
+
+In this paper, we consider the estimation of random graph signals from a nonlinear observation model with multiple possible topologies. First, we present the linear minimum averaged \ac{mse} (LMAMSE) estimator, which minimizes the \ac{amse}  across multiple topologies. 
+Next, we derive the GSP-LMAMSE estimator, which minimizes the AMSE among the estimators that are based on a graph filter.
+We show that the GSP-LMAMSE estimator is reduced to the GSP-LMMSE estimator \cite{kroizer2021bayesian} for a single topology, and coincides with the LMAMSE estimator for orthogonal graph frequencies models.
+%and 2) for linear models, the GSP-LMMSE estimator coincides with the graphical Wiener filter \cite{7891646}.
+For practical implementation, we develop a parametric version of the GSP-LMAMSE estimator using the Chebyshev graph filter.
+%The parameterized estimators can be applied to any topology, making them robust to network topology changes.
+Finally, we perform numerical simulations for the problem of state estimation in power systems. 
+We show that the proposed estimators outperform existing estimators in the case of limited training data, and are more robust to topology changes and mismatches than existing methods.
+
+
+
+% To address the challenges posed by topology changes, we introduce an alternating minimization algorithm that iteratively estimates the graph signal and the Laplacian matrix representing the graph structure. This algorithm provides an efficient method for jointly estimating the state and topology, significantly reducing the computational complexity compared to traditional MMSE approaches. We demonstrate that our method can handle a wide range of graph topologies and is robust to changes in the network, making it well-suited for real-time applications such as voltage recovery in power systems and monitoring in sensor networks.
+
+
+
+
+In the following, we denote vectors in boldface lowercase letters and matrices in boldface uppercase letters.
+The operators $(\cdot)^T$ and $(\cdot)^{-1}$ represent the transpose and inverse operators, respectively.
+For a vector $\avec$, ${\text{diag}}(\avec)$ is a diagonal matrix with $\avec$ as its diagonal; when applied to a matrix $\Amat$, ${\text{diag}}(\Amat)$ is a vector with the diagonal elements of $\Amat$.
+%The $m$th element of the vector $\avec$ is written as $a_m$ or $[\avec]_m$. 
+% The $(m,q)$th element of the matrix $\Amat$ is written as $[\Amat]_{m,q}$.
+The identity matrix of dimension $N$ is written as $\Imat_N$.
+% The multivariate Gaussian distribution of $\yvec$ with mean vector, $\muvec$, and covariance matrix, $\Sigmamat$, is denoted by $\yvec \sim \mathcal{N}(\muvec,\Sigmamat)$.
+%The cross-covariance matrix of the vectors $\aa$ and $\bvec$ is denoted by $\CC_{\aa\bvec} = \cov(\aa, \bvec) \triangleq \EE[(\avec-\E[\avec]) (\bvec-\E[\bvec])^T]$. The covariance matrix of a vector $\aa$ is denoted by $\CC_{\aa\aa} = \cov(\aa) \triangleq \EE[(\avec-\E[\avec]) (\aa-\E[\aa])^T]$.
+
+\section{Preliminaries and System Model} 
+\label{sec:Problem}
+ In this section, we provide the necessary \ac{gsp} background in Subsection \ref{subsection_GSP}. Then, we present the signal model and formulate the considered problem in Subsection \ref{Formulation}.
+
+
+
+
+\subsection{Background: Graph Signal Processing (GSP)}
+\label{subsection_GSP}
+An undirected, connected, weighted graph ${\mathcal{G}}({\calV},\xi,\Wmat)$ consists of a set of nodes (vertices), $\mathcal{V}$, a set of edges,  $\xi$,
+and a non-negative weighted adjacency matrix, $\Wmat \in \mathbb{R}^{N \times N}$, where $N \define |\mathcal{V}|$ is the number of nodes.  For an edge $(i, j) \in \xi$ connecting nodes $i$ and $j$, the entry $\Wmat_{i,j}$ represents the weight of the edge; otherwise, $\Wmat_{i,j} = 0$.
+The graph topology is commonly represented  by the graph Laplacian matrix:
+\begin{equation}
+    \Lmat \define \text{diag}\left(\Wmat\onevec\right) - \Wmat.
+\end{equation}
+The  eigenvalue decomposition (EVD) of the positive semidefinite matrix $\Lmat$ is given by
+ \begin{equation}
+\Lmat=\Vmat\Lambdamat\Vmat^{T},   \label{SVD_new_eq}
+ \end{equation}
+where $\Lambdamat$ is a diagonal matrix consisting of the eigenvalues of 
+$\Lmat$, $\{\lambda_n\}_{n=1}^N$, $\Vmat$ is a matrix whose $n$th column, $\vvec_N$, is the  eigenvector associated  with $\lambda_n$, and $\Vmat^{T}=\Vmat^{-1}$.
+For simplicity, we assume that the eigenvalues are distinct.
+
+%%%
+A graph signal $\avec \in \mathbb{R}^N$ assigns a scalar value $a_n$ to each node $n$.
+The \ac{gft} of the graph signal $\avec$ and its inverse GFT (IGFT) are defined as \cite{Shuman_Ortega_2013}
+ \begin{equation}
+\label{GFT}
+\tilde{\avec} \triangleq \Vmat^{T}\avec , \quad  \avec = \Vmat\tilde{\avec}.
+ \end{equation}
+
+ Graph filters are useful tools for various \ac{gsp} tasks. In particular, 
+linear and shift-invariant graph filters based on the graph Laplacian $\Lmat$
+ play essential roles in \ac{gsp}, similarly to linear time-invariant filters in \ac{dsp}, and enable performing tractable operations over graphs \cite{8347162,Shuman_Ortega_2013}.
+Mathematically, such filters are expressed as \cite{8347162}
+ \begin{equation} \label{laplacian_graph_filter}
+  	f(\Lmat)= \Vmat f(\Lambdamat)\Vmat^T,
+  \end{equation}
+ where $f(\Lambdamat)$ is a diagonal matrix, with $f(\lambda_n)$ being the graph frequency response at graph frequency $\lambda_n$, $n=1,\dots,N$.
+%The graph frequency response can be specified through a spectral representation, where the filter $f(\Lambdamat) = \text{diag}(\hvec)$ with $\hvec \in \mathbb{R}^N$ specifying the gains for each eigenvalue.
+% 
+
+
+
+
+
+%\begin{enumerate}
+ %   \item Spectral Representation: We denote the diagonal entries of $f(\LLambda)$ by a vector $\hh\in\RR^N$, i.e., $f(\LLambda)=\diag(\hh)$. The vector $\hh\in\RR^N$ is considered as the parametrization of the filter.
+ %Continuous Function Representation: a continuous function $h(\lambda;\aalpha)$ characterized by a vector $\aalpha$ is the parametrization for the frequency response, i.e., $f(\lambda)=h(\lambda;\aalpha)$.
+%\end{enumerate}
+
+
+
+
+
+\subsection{Problem Formulation}\label{Formulation}
+In this paper, we address the problem of graph signal estimation in networks with multiple topologies. We assume that information from similar networks is available to aid decision-making for a given network.
+%The topology of a graph $\calG(\calV,\calE, \WW)$ can be described by its Laplacian matrix $\LL$. 
+Thus, instead of assuming a fixed graph topology, we consider multiple possible topologies, represented by the set $\left\{\LL_m\right\}_{m=1}^M$, where $\LL_m \in \RR^{ N_m \times N_m}$ is the Laplacian matrix of the $m$th graph configuration.  
+Each topology $\LL _m$ has an associated {\em{a-priori}} probability:
+\be
+p_m = \text{Pr} \left\{ \LL = \LL_m \right\}, ~~~m=1,\ldots,M,
+\ee
+where $0<p_m$ and $\sum_{m=1}^M p_m=1$.
+For simplicity, in Subsections \ref{linear_subsec}-\ref{properties_subsec} we assume that $N_m=N$, for all $m=1,\ldots,M$. Then, in Section~\ref{parametric_section}, we extend the framework to accommodate varying numbers of nodes for the different topologies, $N_m$, by using the parametric graph filter.
+
+We consider graph signals with a consistent nonlinear measurement model for a topology  $\LL$, which captures a physical/natural phenomenon shared across different networks.
+ Thus, an input graph signal, $\xx\in \RR ^ N$, produces an output graph signal, $\yy \in \RR ^ N$,
+  based on the  measurement model:
+\begin{equation}
+\label{eqn:basic_model}
+   \yy = \gbf (\xx ; \LL ) + \ww,
+\end{equation}
+ where  $\gbf: \RR^N \times \RR^{N\times N} \rightarrow \RR^N$ is a nonlinear measurement function of  $\mathbf{x}$ and $\LL$. The term $\ww \in \RR ^ N$ is  zero-mean noise with a covariance matrix $\sigma^2 \Imat_N %\CC_{\ww\ww}
+ $, independent of $\xx$. 
+ The input graph signal $\xx$ has a known \ac{pdf}. %that may depend on the topology $\LL$.
+ %i.e, $  \ff_{\xx}(\xx ;\LL)$. 
+ For the sake of simplicity, we assume that the graph signals $\xx$ and $\yy$ have zero mean, but the proposed methods can be easily extended to the general mean case.
+
+% It is important to note that the dimension $N$ in the model in \eqref{eqn:basic_model} can be any $N>1$. 
+%The key requirement is that $\mathbf{x}$, $\mathbf{y}$, $\mathbf{L}$
+%and the covariance matrix $\mathbf{C}_{\mathbf{w}\mathbf{w}}$ must all share the same dimension for a given test case.
+
+
+
+Our goal is to estimate the unknown graph signal $\xvec$ from the observation $\yvec$ using the model in \eqref{eqn:basic_model}. 
+%Based on this data, our aim is to utilize 1) the domain knowledge (i.e. the model in \eqref{eqn:basic_model}) along with real-time measurements; and 2) the available data $\calD $, to estimate the graph signal $\xvec$.
+The desired estimator should leverage shared properties across graph topologies, $\{\Lmat_m\}_{m=1}^M$, to improve the robustness and accuracy. To this end, we propose the following \ac{amse}  criterion:
+\be
+\label{eqn:amse}
+ {\text{AMSE}}= \sum_{m=1}^M p_m~\EE \left\{ \norm{  \hat{\xx}(\givn{\yy}{m},\LL_m) -  \givn{\xx}{m}}^2  \right\},
+\ee
+where $\xvec_m, \yvec_m$ are the graph signal and observation of the $m$th topology that follow the model in \eqref{eqn:basic_model}.
+% The AMSE aims to minimize the expected \ac{mse} across multiple graph topologies to improve the robustness and accuracy. 
+The weighting of the squared errors by the probability of topology $\LL_m$, $p_m$, in \eqref{eqn:amse} ensures that the optimization prioritizes more probable topologies, resulting in a robust estimator that adapts to varying network configurations.
+Since the considered problem is nonlinear,  the conditional
+distribution of $\xx$ given $\yy$ 
+cannot be analytically computed, and linear estimators are preferable.
+
+
+
+
+\section{Estimation Methods}
+\label{sec:Estimation}
+In this section, we develop graph signal estimation methods in dynamic networks with multiple topologies.
+In Subsection \ref{linear_subsec}, we present the LMAMSE estimator as a baseline linear approach.
+In Subsection \ref{estimator1_subsec}, we develop the GSP-LMAMSE estimator, leveraging graph filters.  Subsection \ref{properties_subsec} analyzes the properties of the proposed GSP-LMAMSE estimator, and Subsection \ref{parametric_section} extends it to parametric implementations.
+
+\subsection{LMAMSE Estimator}
+\label{linear_subsec}
+First, we describe the naive linear estimator,
+in the form of 
+$\hat\xx_{\text{lin}}=\AA\yy+\bvec$,
+which does not use the graph information. By substituting $\hat\xx_\AA$ in \eqref{eqn:amse}, we obtain that the LMAMSE estimator can be found by solving
+\be
+\label{eqn:mse_lmmse}
+    \{\hat{\AA},\hat{\bvec}\} = \argmin_{\AA\in \RR^{N\times N},\bvec } \sum_{m=1}^M p_m~\EE \left\{ \norm{  \AA\yy_m +\bvec-  \givn{\xx}{m}}^2  \right\}.
+\ee
+Similar to the derivation of the \ac{lmmse} estimator in the general case,  it can be shown that
+in our setup, the solution to \eqref{eqn:mse_lmmse} is $\hat{\bvec}=\zerovec$ (due to the zero-mean assumption) and
+\begin{equation}
+\label{eqn:new_lmmse}
+    \hat{\AA} = \rbr{ \ssum{m}{M} p_m \pbu{\CC}{m}{\xx\yy} } \rbr{\ssum{m}{M} p_m \pbu{\CC}{m}{\yy\yy}}^{-1},
+\end{equation}
+%a proof for that is provided in appendix xxx.
+where the covariance matrices are (since $\EE[\xvec_m]\hspace{-0.05cm}=\hspace{-0.05cm}\EE[\yvec_m]=\zerovec$):
+\be
+\label{covariance_def}
+    \pbu{\CC}{m}{\xx\yy} \defas
+ \EE [\xvec_m \yvec_m^T]
+    %\cov(\xx_m,\yy_m)
+    ,~~~
+    \pbu{\CC}{m}{\yy\yy} \defas \EE [\yvec_m \yvec_m^T].
+\ee
+By  substituting $\hat{\bvec}=\zerovec$ and 
+    $\hat{\AA}$ \eqref{eqn:new_lmmse}
+in
+$\hat\xx_{\text{lin}}$, we obtain that 
+the  LMAMSE estimator is $\hat\xx_{LMAMSE}=\hat{\AA}\yy$.
+ % \begin{theorem}
+ %        The proposed GPS-LMSSE estimator coincides with the LMMSE estimator if $\CC_{\xx\yy}^{(m)}$ and $\CC_{\yy\yy}^{(m)}$ are diagonalizable by the GFT matrix $\VV_m$, i.e., orthogonality in the frequency domain.
+ %    \end{theorem}
+\subsection{GSP-LMAMSE Estimator}
+\label{estimator1_subsec}
+We are interested in finding a GSP estimator 
+ that can deal with a broad range of graph topologies.
+Thus, we focus on estimators structured as a graph filter:
+\be
+\label{eqn:gsp_form}
+\hat{\xx}= \VV \diag({\hh}) {\VV}^T \yy+\bvec,
+\ee
+where $\mathbf{V}$ is the eigenvectors matrix of  $\mathbf{L}$, and ${\mathbf{h}}$ is the frequency response of the graph filter, i.e. according to
+\eqref{laplacian_graph_filter}, $f(\Lambdamat)=\diag({\hh}) $.
+The proposed class of estimators is implemented as a graph filter.  By leveraging the structure and properties of the graph, graph filters enable localized signal processing, ensuring scalability with dynamic network sizes and robustness to topology mismatches \cite{kroizer2021bayesian}.
+
+
+
+To determine the AMSE-optimal $\hh$ and $\bvec$, we substitute the GSP-based estimator \eqref{eqn:gsp_form} in the AMSE \eqref{eqn:amse}, 
+to obtain 
+\beqna
+\label{eqn:mse_gsp}
+    \{\hat{\hh},\hat{\bvec}\}=\hspace{6cm}
+    \nonumber\\
+\argmin_{\hh\in\mathbb{R}^N} \sum_{m=1}^M p_m~\EE \left\{ \norm{  \VV_m \diag({\hh}) {\VV_m}^T \yy_m+\bvec -  \givn{\xx}{m}}^2  \right\}.
+\eeqna
+%Equation \eqref{eqn:mse_gsp} defines a cost function aimed at finding the optimal parameter vector $\hh$ for an estimator, which minimizes the \ac{mse} across a set of possible graph topologies, each with an associated prior probability. Each graph topology is represented by its Laplacian matrix has a corresponding a-priori probability that reflects its likelihood of occurrence. This weighting ensures that the optimization emphasizes topologies that are more probable. For each topology, the term  $\EE \left\{ \norm{  \hat{\xx}_{\tilde\hh}(\givn{\yy}{m},\LL_m) -  \givn{\xx}{m}}^2  \right\}$ calculates the expected \ac{mse} by measuring the squared error between the estimated signal in \eqref{eqn:gsp_estim_form} and the actual signal $\xx_m$ averaged over possible realizations. By minimizing this cost function, the estimator parameters are optimized to provide accurate signal recovery across the most likely graph configurations, resulting in a robust estimator that adapts to different network topologies within a probabilistic framework.
+In Appendix \ref{section:app1} it is shown that
+the solution to the optimization problem in  \eqref{eqn:mse_gsp} is
+ $\hat{\bvec}=\zerovec$, and the associated graph frequency response of the GSP-LMAMSE is  
+% \begin{equation}
+%     \bsqbr{\hat{\HH}}_{i,i} = \fracdisp{ \ssum{m}{M} p_m \sqbr{\pbu{\DD}{m}{\xxtl\yytl}}_{i,i} }{ \ssum{m}{M} p_m \sqbr{\pbu{\DD}{m}{\yytl\yytl}}_{i,i}}
+% \end{equation}
+\begin{equation}
+\label{eqn:new_gsp}
+    \hat{\hh} = \rbr{ \ssum{m}{M} p_m \pbu{\dd}{m}{\xxtl\yytl} }\oslash \rbr{\ssum{m}{M} p_m \pbu{\dd}{m}{\yytl\yytl}},
+\end{equation}
+where
+$\oslash$ denotes the elementwise division operator, and
+the vectors containing the diagonal entries of the covariance matrices in the graph frequency domain are given by
+\begin{align}
+\label{def_D1}
+    \pbu{\dd}{m}{\xxtl\yytl} &\defas \diag \left( \VV_m^T \pbu{\CC}{m}{\xx\yy} \VV_m \right) =\diag (  \pbu{\CC}{m}{\xxtl\yytl}  ),\\
+    \label{def_D2}
+    \pbu{\dd}{m}{\yytl\yytl} &\defas \diag \left(\VV_m^T \pbu{\CC}{m}{\yy\yy}\VV_m \right) = \diag( \pbu{\CC}{m}{\yytl\yytl}). 
+   \end{align}
+%are second-moment information. 
+By substituting $\hat{\bvec}=\zerovec$ and $ \hat{\hh}$ from \eqref{eqn:new_gsp}, 
+   we obtain that 
+the GSP-LMAMSE estimator is given by
+\be
+\label{eqn:est_opt}
+\hat{\xx}= \VV \diag \left(\rbr{ \ssum{m}{M} p_m \pbu{\dd}{m}{\xxtl\yytl} }\oslash \rbr{\ssum{m}{M} p_m \pbu{\dd}{m}{\yytl\yytl}} \right) {\VV}^T \yy.
+\ee
+
+\subsection{Properties of the GSP-LMAMSE Estimator}
+\label{properties_subsec}
+In this subsection, we investigate the properties of the proposed  GSP-LMAMSE estimator from \eqref{eqn:est_opt}.
+
+First, it can be verified that by substituting $M=1$ and $p_m=1$ in  \eqref{eqn:est_opt}, we obtain 
+    \be
+        \hat\xvec = \VV \diag\left( \pbu{\dd}{1}{\xxtl\yytl} \oslash  \pbu{\dd}{1}{\yytl\yytl}\right) \VV^T \yy,
+    \ee
+    which is equivalent to the GSP-LMMSE estimator from \cite{kroizer2021bayesian}. 
+Thus, the proposed GSP-LMAMSE estimator can be interpreted as an extension to multiple topologies of the GSP-LMMSE estimator \cite{kroizer2021bayesian}, 
+ which was 
+developed for a fixed topology of a single graph. Similarly, it can be shown that the LMAMSE estimator, $\hat\xx_{LMAMSE}$, is reduced to the well-known \ac{lmmse} estimator for $M=1$ and $p_m=1$.
+
+
+
+The following theorem states the conditions where the  GSP-LMAMSE estimator coincides with the LMAMSE
+ estimator, i.e. is linear optimal. \begin{Theorem}\label{thrm:orthogonal_freq}
+The GSP-LMAMSE estimator coincides with the LMAMSE estimator if the following conditions hold:
+	\renewcommand{\theenumi}{C.\arabic{enumi}}
+\begin{enumerate}
+    \item\label{cond1} The nonlinear measurements function, $\gvec(\Lmat,\xvec)$, is separable in the graph frequency domain, i.e. it has {\bf{orthogonal frequencies}}.
+    That is, for all $\LL\in\{L_m\}_{m=1}^M$ and input graph signal $\xx\in\RR^N$ it satisfies
+    % \begin{equation} \label{separately_Model}
+    %     [\tilde{\gvec}(\xvec;\Lmat)]_n  = [\tilde{\gvec}(\Lmat,\tilde{x}_n\vvec_n)]_n,~n=1,\ldots,N,
+    % \end{equation}
+    \begin{equation} \label{separately_Model}
+        [\tilde{\gvec}(\xvec_m;\Lmat_m)]_n  = \mathrm{func}([\tilde{\xvec}_m]_n\vv_n, \LL_m),
+    \end{equation}
+    where $\tilde{x}_n$ is the $n$th element of the GFT $\tilde{\xvec}$ and $\tilde{\gvec}=\Vmat^T\gvec(\Lmat,\xvec)$.
+        \item\label{cond2} The elements of the GFT of the input graph signal, $\tilde\xvec_m$, are independent for a given $\LL_m$, $m=1,\ldots,M$.
+    % \item\label{cond3} The noise vector, $\wvec$, is white noise, i.e., $\Cmat_{\ww\ww} = \sigma^2 \Imat$ is a diagonal matrix with constant entrie.
+\end{enumerate}
+\end{Theorem}
+\begin{proof}
+The proof is given in Appendix \ref{proof_app}.
+\end{proof}
+As a special case of Theorem \ref{thrm:orthogonal_freq}, it can be verified that if 
+the measurement function, $\gvec(\Lmat,\xvec)$, is the output of  a linear graph filter as defined in \eqref{laplacian_graph_filter}, i.e. if
+    \be
+    \label{g_filter}
+    \gvec(\xvec;\LL) = \Vmat f(\Lambdamat)\Vmat^T \xvec,
+    \ee
+    then Condition \ref{cond1} holds. 
+    Thus, if in addition Condition \ref{cond2}
+   holds,  the GSP-LMAMSE estimator coincides with the LMAMSE estimator.
+% A proof is provided in appendix xxx.
+This special case fits the model behind 
+the graphical Wiener filter \cite{7891646} for $M=1$ and $p_1=1$, as discussed in \cite{kroizer2021bayesian}.
+Thus, the proposed  GSP-LMAMSE estimator can be interpreted as the graphical Wiener filter for a nonlinear model that takes into consideration multiple topologies.
+
+\subsection{Parametric GSP-LMAMSE Estimator}
+\label{parametric_section}
+
+In this subsection, we present the use of parametric graph filters in designing the GSP-based estimators. Instead of directly representing graph filters via the spectral form in \eqref{laplacian_graph_filter}, we use a parametrization of  $ f(\Lambdamat)$  with a continuous function $h(\lambda; \alphavec)$, where $\lambda\in\mathbb{R}$  and $\alphavec$ is a parameter vector.   The general \ac{gsp} estimator from \eqref{eqn:gsp_form} via a parametric graph filter is 
+\be
+\label{eqn:gsp_form2}
+\hat{\xx}= h(\LL;\alphavec) \yy= \VV h(\Lambdamat;\alphavec) {\VV}^T \yy,
+\ee
+where the bias term $\bvec$ is omitted since $\xx$ and $\yy$ are zero-mean. 
+Parametric GSP estimators offer key advantages for practical applications due to their localized implementation, relying only on neighboring node measurements, which reduces communication and computational overhead in large networks. 
+Moreover, their compact parameterization mitigates overfitting and ensures scalability, adaptivity, and alignment with the underlying graph signal model.
+
+
+In particular, we present an estimator that is based on the Chebyshev graph filter \cite{Chebyshev_2018}, which provide significant advantages over  \ac{fir} graph filters. While FIR graph filters rely on the Vandermonde matrix, which is often ill-conditioned for large graphs, Chebyshev polynomials provide numerical stability and computational efficiency. They serve as a robust basis for approximating graph filter responses, while preserving local implementation, compact parameterization, and scalability, making them ideal for large-scale or dynamic \ac{gsp} tasks.
+
+We assume a parametric estimator \eqref{eqn:gsp_form2} with a Chebyshev graph filter
+$h(\Lambdamat,\aalpha)= \sum_{q=0}^{Q-1} \alpha_q  T_q(\LLambda) $, where  $\aalpha = [\alpha_0, \ldots, \alpha_{Q-1}]^T$ contains the filter coefficients, $\overline{T}_q(\lambda)={T}_q\left(\frac{\lambda-s}{s}\right)$, $s = \frac{1}{2}\displaystyle{\max_{n=1,\dots,N \atop m=1,\dots,M}}
+\{\lambda^{(m)}_{n}\}$ ensures numerical stability by scaling the eigenvalues, and ${T}_q(\lambda)$ is the $q$-th Chebyshev polynomial (defined in \cite{Chebyshev_2018}).
+
+The corresponding Chebyshev-based estimator is 
+\begin{align}
+\label{eqn:cheb_estim_form}
+\hat\xx_{\aalpha}(\yy,\LL) &=   \sum_{q=0}^{Q-1} \alpha_q  T_q(\LL)  \yy =   \sum_{q=0}^{Q-1} \alpha_q \VV T_q(\LLambda) \VV^T \yy  \nonumber \\
+&= \VV \left( \sum\nolimits_{q=0}^{Q-1} \alpha_q T_q(\LLambda) \right) \tilde\yy 
+= \VV \diag( \PPsi \aalpha ) \tilde\yy \nonumber \\
+&= \VV \diag( \tilde\yy ) \PPsi \aalpha,\hspace{1.75cm}
+\end{align}
+where $\PPsi \in \mathbb{R}^{N \times Q}$ is defined as
+\begin{equation}
+\label{eqn:psi_cheb}
+\sqbr{\PPsi}_{n,q} = T_q(\lambda_{n}),
+\end{equation}
+and $\lambda_{n}$ is the $n$th eigenvalue of the Laplacian matrix $\LL$.
+
+%%%%%
+To determine the optimal coefficients $\aalpha$ in the \ac{amse} sense, we minimize the \ac{amse} 
+\eqref{eqn:amse} for the estimator in \eqref{eqn:cheb_estim_form}:
+\beqna
+\label{eqn:mse_cheb}
+\hat\aalpha = \argmin_{\aalpha \in \mathbb{R}^Q} \sum_{m=1}^M p_m \EE \left\{ \norm{ \hat{\xx}_{\aalpha}(\yy_m, \LL_m) - \xx_m }^2 \right\}
+\hspace{0.75cm}\nonumber\\
+= \argmin_{\aalpha \in \mathbb{R}^Q} \sum_{m=1}^M p_m \EE \left\{ \norm{ \VV_m \diag( \tilde\yy_m ) \PPsi_m \aalpha - \xx_m }^2 \right\}
+.
+\eeqna
+In Appendix \ref{section:app2} it is shown that the solution to the optimization
+problem in \eqref{eqn:mse_cheb} is given by
+\begin{equation}
+\label{eqn:cheb_est}
+    \hat\aalpha = \rbr{\ssum{m}{M} p_m\PPsi_m^T \diag\left(\pbu{\dd}{m}{\yytl\yytl}\right) \PPsi_m}^{-1}\hspace{-0.2cm} \rbr{\ssum{m}{M} p_m \PPsi_m^T \pbu{\dd}{m}{\xxtl\yytl}},
+\end{equation}
+where $\PPsi_m$ is obtained by substituting $\LLambda=\LLambda_m$ in \eqref{eqn:psi_cheb}, and $\tilde\yy_m$ are the corresponding \acp{gft} of the graph signal observations.
+By plugging in the  \ac{amse}-optimal parameter vector from \eqref{eqn:cheb_est}
+ in the estimator \eqref{eqn:cheb_estim_form}, we obtain the Chebyshev-GSP-LMAMSE estimator.
+
+
+
+% \begin{theorem}
+%         The proposed parametric estimators (FIR, Chebyshev) coincide with the proposed GSP-LMAMSE estimator when the order is $Q=N$, i.e., they have the same amount of parameters.
+% \end{theorem}
+
+
+\section{Practical Implementation of GSP Estimators}
+\label{sec:practical}
+Bayesian estimators, such as the ones discussed in Section \ref{sec:Estimation}, require knowledge of the covariance matrices. However, in many real-world scenarios, this information is inaccessible, e.g. for the model in \eqref{eqn:basic_model}, in which the conditional
+distribution of $\xx$ given $\yy$ 
+cannot be analytically computed. Consequently,
+Bayesian estimators cannot be directly implemented for this case.
+In this section we present the 
+sample-mean implementation of the estimators from  Section \ref{sec:Estimation}.
+We rely on sampled data to estimate the associated covariance matrices.
+
+We assume a given dataset,
+\be
+\calD = \left\{\{\xx_{m}^t, ~\yy_{m}^t\}_{t=1}^{T_m}, ~ \LL_m \right\}_{m=1}^{M},
+\ee
+ which is comprised of \ac{iid} samples drawn from the model in \eqref{eqn:basic_model}.
+ That is, for each graph topology $\LL_m$, there is a batch of $T_m$ \ac{iid} samples,  $\left\{   \xx_{m}^t, ~\yy_{m}^t  \right\}_{t=1}^{T_m}$,
+ from the model described in \eqref{eqn:basic_model}, where we substituted $\LL=\LL_m$, and where the $t$th realization is obtained for $(\xvec,\yvec)=(\xx_{m}^t,\yy_{m}^t)$. It should be noted that $T_m$ may vary for each $m$. This approach integrates data from multiple networks with a consistent measurement function.
+ % and is suitable for applications where a physical phenomenon remains constant, but network topology varies. Examples include power systems, sensor networks, and brain connectivity, where configurations change due to failures, maintenance, or adjustments.
+
+
+ \subsubsection{Sample GSP-LMAMSE Estimator}
+The sample GSP-LMAMSE estimator is obtained  by replacing the covariance terms, $\pbu{\dd}{m}{\xxtl\yytl}$ and $\pbu{\dd}{m}{\yytl\yytl}$ from \eqref{def_D1} and \eqref{def_D2}, with their data-based estimation.
+% Specifically, the sample-mean version of the GSP-LMAMSE estimator, as detailed in Section \ref{estimator1_subsec}, is designed for scenarios where the full statistical information is not specified. This method relies on empirical data to estimate covariance terms, ensuring adaptability and robustness in data-driven applications.
+In particular, the following expressions provide data-based estimates of the covariance terms:
+\begin{align}
+\label{26}
+     \pbu{\hat\dd}{m}{\xxtl\yytl} &= \frac{1}{T_m} \sum_{t=1}^{T_m} \tilde\xx_m^t \odot \tilde\yy_m^t,~
+   \pbu{\hat\dd}{m}{\yytl\yytl} = \frac{1}{T_m} \sum_{t=1}^{T_m} \tilde\yy_m^t \odot \tilde\yy_m^t,
+\end{align}
+where $\odot$ denotes the Hadamard product.
+By replacing  $\pbu{\dd}{m}{\xxtl\yytl}$ and $\pbu{\dd}{m}{\yytl\yytl}$ in \eqref{eqn:new_gsp}
+with $\pbu{\hat\dd}{m}{\xxtl\yytl}$ and $\pbu{\hat\dd}{m}{\yytl\yytl}$ from \eqref{26}, 
+we obtain the following parameter vector: 
+\begin{equation}
+\label{eqn:sam_new_gsp}
+    \hat{\hh}_s= \rbr{ \ssum{m}{M} p_m \pbu{\hat\dd}{m}{\xxtl\yytl} }\oslash \rbr{\ssum{m}{M} p_m \pbu{\hat\dd}{m}{\yytl\yytl}}.
+\end{equation}
+Hence, by substituting $\hat\hh_s$ from  \eqref{eqn:sam_new_gsp} in \eqref{eqn:gsp_form} we obtain the sampled GSP-LMAMSE estimator.
+
+\subsubsection{Sample Chebyshev GSP-LMAMSE estimator}
+% The sampled parametric GSP-LMAMSE estimator provides an effective implementation of the Chebyshev-GSP-LMAMSE eatimator described in section \ref{parametric_section}
+%  for scenarios where second-order statistics are unavailable. By replacing the exact covariance terms and with their sample-based approximations and, the estimator adapts to empirical data. This substitution facilitates the derivation of a more robust estimator that is applicable in dynamic and data-driven settings.
+ 
+By replacing $\pbu{\dd}{m}{\xxtl\yytl}$ and $\pbu{\dd}{m}{\yytl\yytl}$  in \eqref{eqn:cheb_est} with $\pbu{\hat\dd}{m}{\xxtl\yytl}$ and $\pbu{\hat\dd}{m}{\yytl\yytl}$ from \eqref{26}, 
+we obtain that the sample parameter vector of the Chebyshev graph filter is as follows:
+\begin{eqnarray}
+\label{eqn:sam_cheb_est}
+    \hat{\aalpha}_s \hspace{-0.1cm}= \hspace{-0.1cm}\rbr{\hspace{-0.05cm}\ssum{m}{M} p_m\PPsi_m^T \diag(\pbu{\hat\dd}{m}{\yytl\yytl}) \PPsi_m}^{-1} \hspace{-0.2cm}\rbr{\hspace{-0.05cm}\ssum{m}{M} p_m \PPsi_m^T \pbu{\hat\dd}{m}{\xxtl\yytl}}.
+\end{eqnarray}
+By plugging in  $\hat{\aalpha}_s$ from \eqref{eqn:sam_cheb_est} in \eqref{eqn:cheb_estim_form} we obtain the sample Chebyshev-GSP-LMAMSE estimator.
+
+
+% \begin{claim}
+% The sample estimators discussed in this section minimize the empirical \ac{amse}
+% \be
+% \label{eqn:emperial_mse_gsp}
+%     \mathrm{Emperical~AMSE} =  \sum_{m=1}^M p_m~ \frac{1}{P}\sum_{t=1}^{T_m} \norm{  \hat{\xx} -  \xx_m^t }^2,
+% \ee
+% where $\hat\xx$ denotes an estimator.
+% \end{claim}
+% This can be shown by deriving the exact same expressions in \eqref{eqn:sam_new_gsp} and \eqref{eqn:sam_cheb_est} following the steps 
+% described in Appendix \ref{section:app1}  and \ref{section:app2}  when replacing AMSE with the empirical AMSE.
+
+% \subsection{Available Data}
+
+% %\begin{figure}
+% % %     \centering
+% % %     \includegraphics[width=0.9\linewidth]{Figures/estimator_illustration.png}
+% % %     \caption{Illustration of the desired estimator}
+% % %     \label{fig:estim_illu}
+% % % \end{figure}
+% For each graph topology $m=1,\ldots,M$ we define a batch $\calB_m$ of $T_m$ samples from the model described in \eqref{eqn:basic_model} by
+% \be
+% \calB_m = \left\{   \xx_{m}^t, ~\yy_{m}^t  \right\}_{t=1}^{T_m}.
+% \ee
+
+% When considering all the samples we are given, a dataset of all samples can be denoted by
+% \be
+% \calD_{\text{past}} = \left\{   \calB_m, ~ \LL_m \right\}_{m=1}^{M}.
+% \ee
+
+% The dataset $\calD_{\text{past}}$ is regarded as \emph{ data}.
+
+% When facing real-time date a signal $\yy_{\text{real}}$ is measured according to the same model as in \eqref{eqn:basic_model}
+% \begin{equation}
+% \label{eqn:real_meas}
+%   \yy_\text{real} = \gbf (\xx_\text{real} ; \LL_\text{real} ) + \ww,
+% \end{equation}
+% where $\xx_\text{real} $ and $ \LL_\text{real} $ are unknown parameters.
+
+
+% \section{Estimation in an Unknown Topology}
+% \label{sec:lapl_estim}
+
+\section{Simulation}
+\label{sec:sim}
+In this section, we evaluate the performance of the proposed estimators for a case study of power system state estimation. 
+A power system can be represented as an undirected weighted graph, $\calG(\calV,\xi)$, where the nodes in $\calV$ represent buses (generators or loads) and the edges in $\xi$ represent transmission lines between these buses.
+ The active power measurements at the buses, $\yvec$,
+can be described by the model in \eqref{eqn:basic_model}, with the following nonlinear measurement function:
+\beqna\label{g_AC}
+\left[\gvec(\xvec;\LL)\right]_n\hspace{-0.15cm}
+= \hspace{-0.1cm}\sum_{m=1}^N  (G_{n,m}\cos(x_n -x_{m})
++ B_{n,m}\sin(x_n -x_{m})),\nonumber
+\eeqna
+$n=1,\ldots,N$, where $x_n$ is the voltage phase at the $n$th bus,
+and $G_{n,m}$ and $B_{n,m}$ are the known conductance and susceptance of the transmission line $(n,m)$ \cite{Abor}.
+ The Laplacian $\Lmat$ is constructed using $B_{n,m}$ as described in \cite{Grotas_2019}.
+Based on results from 
+\cite{drayer2018detection,dabush2021state}, the  graph signal $\xvec$ is modeled in the graph frequency domain  as a smooth Gaussian vector \cite{Dong_Vandergheynst_2016,ramezani2019graph}:
+\begin{equation} \label{theta_distribution_simulation}
+		\tilde{\xvec}_{\text{2$\colon$end}} \sim \mathcal{N}(\zerovec,\beta \Lambdamat^{-1}_{\text{2$\colon$end},\text{2$\colon$end}}),
+\end{equation}
+where $\beta$ is a smoothness level.
+% The smooth distribution of $\tilde{\xvec}$ from \eqref{theta_distribution_simulation} implies in particular that the first graph frequency of $\xvec$ satisfies $\tilde{x}_1 =0$.
+The goal of power system state estimation is to recover the state voltage vector, $\xvec$, from the power measurements $\yvec$.
+
+% We consider a real-world power grid topology and simulate dynamic changes, such as adding or removing nodes and edges, to mimic outages or maintenance activities in power systems.
+
+To simulate dynamic network conditions, we generate $M=20$ variations of the IEEE 118-bus network \cite{iEEEdata} by randomly adding or removing edges from the original graph with a probability $0.01$. Each variation represents a potential network configuration arising from maintenance, outages, or operational adjustments.
+
+We compare the performance of the following estimators, implemented by the sample-mean approach from Section \ref{sec:practical}:
+\begin{itemize}
+    \item The proposed GSP-LMAMSE estimator, implemented using data by substituting  \eqref{eqn:sam_new_gsp} in \eqref{eqn:gsp_form}.
+    \item The proposed Chebyshev-LMAMSE estimator, implemented using data by substituting  \eqref{eqn:sam_cheb_est} in \eqref{eqn:cheb_estim_form}.
+    \item The LMAMSE %(proposed method): 
+    estimator from Subsection \ref{linear_subsec}, implemented using the sampled-mean version.
+    \item The sGSP-LMMSE estimator \cite{kroizer2021bayesian} with a fixed topology.
+    \item The sLMMSE estimator that assumes a fixed topology from \cite{kroizer2021bayesian} equation (26).
+\end{itemize}
+
+\subsubsection{Test case 1}
+In Fig. \ref{fig:amse_compare}, we compare the empirical \ac{amse} of the  estimators versus \ac{snr}. 
+We used 50 Monte Carlo simulations for each \ac{snr} level. In each simulation, $M = 20$ variations of the IEEE 118-bus power system were generated.
+%by randomly adding or removing edges from the base graph with a probability of $p = 0.01$. These variations simulate the structural changes encountered in real-world power systems, such as network reconfigurations due to maintenance or faults.
+For the LMAMSE, GSP-LMAMSE, and Chebyshev-GSP-LMAMSE estimators, we generated $T_m = 100$ samples for each topology using the measurement model defined in \eqref{eqn:basic_model}. Similarly, for the LMMSE and GSP-LMMSE estimators, we generated $T = T_m \cdot M = 2000$ samples from the original topology. The empirical \ac{amse} of the estimators was computed  using an independent set of new samples.
+
+The results in Fig. \ref{fig:amse_compare} show that the GSP-LMAMSE and Chebyshev GSP-LMAMSE estimators consistently achieve significantly lower \ac{amse} values across all \ac{snr} levels compared to the other methods (the GSP-LMMSE and LMMSE estimators). This advantage is particularly evident in low \ac{snr} regimes.
+While the Chebyshev-LMAMSE estimator exhibits a slightly higher \ac{amse} than the GSP-LMAMSE, 
+it has a significantly fewer adjustable parameters, reducing data requirements and computational complexity, and enabling localized implementation, as demonstrated in \cite{Chebyshev_2018}. 
+% This locality ensures that computations can be performed using only information from neighboring nodes, minimizing communication overhead and enhancing scalability in large-scale networks. These advantages make the Chebyshev-LMAMSE an appealing choice for scenarios where efficiency, resource constraints, and adaptability to distributed environments are critical.
+
+ 
+
+% These findings showcase the importance of leveraging topology-aware estimators, such as the GSP-LMAMSE and Chebyshev-LMAMSE, for applications involving dynamic networks. Their ability to mitigate challenges posed by noise and structural variability highlights their relevance for real-world scenarios, including power system state estimation and sensor networks.
+\vspace{-0.25cm}
+\begin{figure}[hbt]
+    \centering
+    \includegraphics[width=1\linewidth]{amse.eps}
+    \caption{The \ac{amse} versus the ${\text{SNR}}=\frac{1}{\sigma^2}$ for the different estimators. 
+ %    Where $M=20$ graph topologies generated by addition or subtraction of edges with a probability of $p=0.01$ to the 118-bus
+ % IEEE power system
+ }
+    \label{fig:amse_compare}
+\end{figure}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\linewidth]{2024-11-26_14-25-37_func_snr_grid_data_ieee118cdf_RG_L_test_prob_e_0.01_mc_iter_10_case_add.png}
+%     \caption{The \ac{mse} versus the \ac{snr}$=\frac{1}{\sigma^2}$ for the different estimators. Where $M=40$ graph topologies generated by addition of edges with probability of $p=0.01$ to the 118-bus
+%  IEEE power system}
+% \end{figure}
+\vspace{-0.35cm}
+\subsubsection{Test case 2}
+% In Fig. \ref{fig:mismatch_comp}, we introduced a small mismatch in the model topology. We compared the \ac{mse} of each estimator on a specific topology while assuming a mismatched topology, evaluating performance  versus \ac{snr}. 
+% The simulation setup is similar to Test Case 1, with a key difference in the testing approach. Here, data used for testing is generated from a new, unseen variation of the original graph. The GSP-based estimators, however, are constructed based on mismatched topologies with small deviations from the real graph. By comparing the \ac{mse} of the estimators, this test highlights their ability to handle unseen graphs and structural mismatches in the assumed model.
+
+
+In Fig.~\ref{fig:mismatch_comp}, we evaluate the \ac{amse} of the estimators under a small mismatch in the model topology versus \ac{snr}. The simulation setup follows Test Case 1, with a key difference: the test data is generated from an unseen variation of the original graph, while the GSP-based estimators are constructed using mismatched topologies with slight deviations from the true graph. This figure highlights the estimators' ability to handle structural mismatches in the assumed model.
+
+
+% The results in Fig. \ref{fig:mismatch_comp} highlight several key findings regarding the performance of different estimators in scenarios involving topology mismatches.
+
+As can be seen in Fig. \ref{fig:mismatch_comp}, the GSP-LMAMSE and Chebyshev-LMAMSE estimators achieve significantly lower \ac{amse}  for any \ac{snr} compared to the other methods.
+% At low \ac{snr}, they  outperform the GSP-LMMSE and LMMSE estimators by a  substantial margin.
+% As the \ac{snr} increases, the performance gap holds, and the GSP-LMAMSE and Chebyshev-LMAMSE estimators consistently maintain a lower \ac{mse}.
+In particular, traditional estimators, such as the GSP-LMMSE and LMMSE estimators,  which were developed for a single topology/model,  struggle under topology mismatch conditions, resulting in consistently higher \ac{amse}. 
+The LMAMSE estimator also exhibits degraded performance at low \ac{snr} due to instability caused by the lack of regularization in the covariance matrix inversion, leading to increased errors.
+Finally, the performance of the Chebyshev-LMAMSE estimator is similar for different polynomial orders, $Q=4,6,8$, and is comparable to those of the GSP-LMAMSE estimator while requiring significantly fewer parameters (118 parameters versus $4,6,$ and $8$ parameters) and lower computational complexity. 
+%However, the selection of $Q=8$ demonstrates signs of overfitting when compared to  $Q=4$ and $Q=6$, leading to reduced generalization ability in the estimation process. Therefore, a lower-order $Q$ is more suitable for this simulation, as it maintains efficiency without unnecessary complexity and avoids the pitfalls of overfitting.}
+\begin{figure}[hbt]
+    \centering
+    \includegraphics[width=1\linewidth]{plot_mismatch.eps}
+    \caption{The \ac{mse} versus the ${\text{SNR}}=\frac{1}{\sigma^2}$ for the different estimators in mismatch scenario. 
+ %    Where $M=40$ graph topologies generated by addition or subtraction of edges with probability of $p=0.01$ to the 118-bus
+ % IEEE power system
+ }
+    \label{fig:mismatch_comp}
+\end{figure}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.8\linewidth]{2024-11-26_14-25-38_mismatch_case_add.png}
+%     \caption{The \ac{mse} versus the \ac{snr}$=\frac{1}{\sigma^2}$ for the different estimators in mismatch senario. Where $M=40$ graph topologies generated by addition of edges with probability of $p=0.01$ to the 118-bus
+%  IEEE power system}
+%     \label{fig:mse_snr_both}
+% % \end{figure}
+% \section{Results}
+
+% The  \ac{mse} for each estimator is plotted against the SNR in \ref{fig:mse_snr_both}. The results show that the proposed estimator significantly outperforms both the GSP-LMMSE and LMMSE estimators across a wide range of SNR values. Notably,  the proposed estimator achieves a much lower MSE, particularly in low and moderate SNR regimes, demonstrating its robustness to noisy measurements. This improvement is primarily due to the estimator's ability to account for dynamic changes in the network topology, a feature that is not present in the GSP-LMMSE and LMMSE estimators, which assume a fixed topology.
+
+% Additionally, as shown in the graph, the traditional LMMSE estimator (both sLMMSE and m-sLMMSE) fails to adapt to the graph structure, resulting in significantly higher MSE across all SNR values. This highlights the advantage of utilizing graph-based methods that incorporate the spectral properties of the graph and the structural changes in the topology.
+
+% In the mismatch senario, the Proposed-GSP-LMMSE estimator significantly outperformed both the traditional LMMSE estimators (sLMMSE and m-sLMMSE) and the GSP-LMMSE estimator that assumes a fixed topology.
+% The Chebyshev-based parametric estimator exhibited similar trends, showing strong resilience to topology mismatches and maintaining low MSE across all SNR levels.
+% Traditional Estimators:
+
+% The sLMMSE and m-sLMMSE estimators performed poorly under topology mismatch conditions, as they do not incorporate the graph structure or account for variations in topology. Their MSE remained consistently higher across all SNR levels.
+% The GSP-LMMSE estimator, while incorporating graph frequency properties, was less effective in handling mismatched topologies due to its reliance on a static topology assumption.
+
+
+
+% Discussion: These results validate the effectiveness of the proposed estimator in power system state estimation, especially in scenarios where the topology is subject to frequent changes. The proposed RG-sGSP-LMMSE estimator not only improves the accuracy of state estimation but also demonstrates a higher degree of robustness to noise and structural variations, making it highly suitable for real-time applications in power systems with evolving topologies.
+
+% Insert Graph: MSE Performance of RG-sGSP-LMMSE vs other estimators
+
+
+
+
+
+
+\vspace{-0.5cm}
+% \appendices
+	% \renewcommand{\thesectiondis}[2]{\Alph{section}:}
+\section{Derivation of the GSP estimator} \label{section:app1}
+In this appendix it is shown that the solution of \eqref{eqn:mse_gsp} is given by \eqref{eqn:new_gsp}. First, we note that by using the GFT definition from \eqref{GFT}, 
+the objective function  from \eqref{eqn:mse_gsp} can be written as
+\beqna
+\label{obj1}
+\sum_{m=1}^M p_m~\EE \left\{ \norm{ \givn{\VV}{m} ( \diag(\hh) \VV_m^T \givn{\yy}{m} +\VV_m^T\bvec-  \VV_m^T \givn{\xx}{m} ) }^2  \right\}\nonumber \\
+  = \sum_{m=1}^M p_m~\EE \left\{ \norm{  \diag(\hh)  \givn{\tilde\yy}{m} +\tilde{\bvec}- \givn{\tilde\xx}{m}  }^2  \right\},
+\eeqna
+where we used the fact that $\VV_m\VV_m^T=\Imat$.
+Since the objective function in \eqref{obj1} is convex \ac{wrt} $\tilde{\bvec}$ and $\diag(\hh)$, the minimization in \eqref{eqn:mse_gsp} can be solved by equating the derivative of \eqref{obj1} \ac{wrt} these parameters to zero, which results in $\hat{\tilde{\bvec}}=\zerovec$,  and 
+\beqna
+\label{grad_zero}
+\zerovec=\frac{\partial}{\partial \hh}  \sum_{m=1}^M p_m~\EE \left\{ \norm{  \diag(\givn{\tilde\yy}{m}) \hh   - \givn{\tilde\xx}{m}  }^2  \right\} \nonumber\\
+    =2\sum_{m=1}^M p_m~\EE \left\{ \diag(\givn{\tilde\yy}{m}) %^T 
+    \left(  \diag(\givn{\tilde\yy}{m}) \hh   - \givn{\tilde\xx}{m}  \right) \right\}.
+    %\\
+    % =2\sum_{m=1}^M p_m \left( \diag(\dd^{(m)}_{\yytl\yytl}) \hh - \dd^{(m)}_{\xxtl\yytl}\right) .
+\eeqna
+By rearranging the terms in \eqref{grad_zero} and using the definitions in \eqref{def_D1}, we obtain \eqref{eqn:new_gsp}. 
+%
+
+\section{Proof of Theorem \ref{thrm:orthogonal_freq}}
+\label{proof_app}
+By comparing  the GSP-LMAMSE \eqref{eqn:est_opt} and the LMAMSE estimators, $\hat\xx_{LMAMSE}=\hat{\AA}\yy$, from Subsection \ref{linear_subsec}, it can be verified that these estimators coincide if 
+\begin{align}
+\label{eqn:app_c_coin}
+\diag(\dd^{(m)}_{\yytl\yytl}) = \VV^T\CC^{(m)}_{\yy\yy}\VV 
+%\defas \CC^{(m)}_{\yytl\yytl} 
+,~
+\diag(\dd^{(m)}_{\xxtl\yytl}) = \VV^T\CC^{(m)}_{\xx\yy}\VV 
+%\defas \CC^{(m)}_{\xxtl\yytl}
+,
+\end{align}
+where $\pbu{\CC}{m}{\xx\yy}$, $\pbu{\CC}{m}{\yy\yy}$,
+$\pbu{\dd}{m}{\xxtl\yytl} $, and $\pbu{\dd}{m}{\yytl\yytl} $
+   are defined in \eqref{covariance_def}, \eqref{def_D1}, and \eqref{def_D2}.
+    Thus, in order to prove \eqref{eqn:app_c_coin}, we need to show that the off-diagonal elements of $\VV^T\CC^{(m)}_{\xx\yy}\VV$ and $\VV^T\CC^{(m)}_{\yy\yy}\VV $ are zero, for all $m=1,\ldots,M$.
+    %%%%%
+    
+    Since $\xvec_m$ and $\wvec$ are statistically independent and $\EE\left\{\ww\ww^T\right\}=\sigma^2 \Imat$ under the considered model (see assumptions after \eqref{eqn:basic_model}), the covariance matrices satisfy
+\be
+\label{crros_covariance_matrix_app_2}
+\VV^T\CC^{(m)}_{\xx\yy}\VV = \EE\left\{\tilde\xx_m\tilde\gvec_m^T\right\} + \EE\left\{\tilde\xx_m\tilde\ww_m^T\right\} =\EE\left\{\tilde\xx_m\tilde\gvec_m^T\right\}
+\ee
+and
+\be
+\label{separately_Model_Appendix_covariance_matrix}
+\VV^T\CC^{(m)}_{\yy\yy} \VV
+%= \EE\left\{\tilde\gvec_m\tilde\gvec_m^T\right\} + \VV^T\EE\left\{\ww\ww^T\right\}\VV 
+=\EE\left\{\tilde\gvec_m\tilde\gvec_m^T\right\} + \sigma^2 \Imat_{N_m}.
+\ee
+
+Since from Condition \ref{cond1} the measurement function, $\gvec(\Lmat,\xvec)$, satisfies \eqref{separately_Model}, we obtain that 
+the off-diagonal elements of the  matrix $\EE\left\{\tilde\gvec_m\tilde\gvec_m^T\right\}$ satisfy
+\begin{eqnarray} \label{covariance_matrix_app_1}
+    [\EE\left\{\tilde\gvec_m\tilde\gvec_m^T\right\}]_{n,k}  = 
+    \EE\Big\{([\tilde{\gvec}(\Lmat,\xvec)]_{n} )
+    ([\tilde{\gvec}(\Lmat,\xvec)]_{k})\Big\} 
+    =0,
+\eeqna
+for any $n\neq k$,
+where the last equality follows from Conditions \ref{cond1} and  \ref{cond2}, since the elements of $\tilde\xvec_m$, are statistically independent, and since 
+        $[\tilde{\gvec}(\xvec;\Lmat)]_n$ is only a function of   $\tilde{x}_n$.
+   Substituting \eqref{covariance_matrix_app_1} in \eqref{separately_Model_Appendix_covariance_matrix}, we obtain that the matrix $\VV^T\CC^{(m)}_{\yy\yy} \VV$ is a diagonal matrix with $\dd^{(m)}_{\xxtl\yytl}$ as the diagonal. 
+Similarly, using  Condition \ref{cond1}, the off-diagonal elements of the cross-covariance matrix
+$\EE\left\{\tilde\xx_m\tilde\gvec_m^T\right\}$ from \eqref{crros_covariance_matrix_app_2} satisfy
+\begin{eqnarray} \label{separately_Model_Appendix_C_tx}
+    [\EE\left\{\tilde\xx_m\tilde\gvec_m^T\right\}]_{n,k}  =0,
+\end{eqnarray}
+for any $n\neq k$, where we used again Conditions   \ref{cond1} and \ref{cond2}. 
+By substituting \eqref{separately_Model_Appendix_C_tx} in \eqref{crros_covariance_matrix_app_2}, we obtain that $\VV^T\CC^{(m)}_{\xx\yy}\VV$ is also a diagonal matrix with $\dd^{(m)}_{\xxtl\yytl}$ as the diagonal. Thus, \eqref{eqn:app_c_coin} holds.
+
+\section{Derivation of \eqref{eqn:cheb_est}.}
+\label{section:app2}
+By using the reparametrization in \eqref{eqn:cheb_estim_form} and plugging it in the \ac{amse} \eqref{eqn:amse}, we obtain the objective function 
+\be
+\label{eqn:obj_cheb}
+\sum_{m=1}^M p_m~\EE \left\{ \norm{  \diag(\givn{\tilde\yy}{m}) \PPsi_m \aalpha   - \givn{\tilde\xx}{m}  }^2  \right\} .
+\ee
+% \begin{align}
+% \label{eqn:fir_app1}
+%  &  \sum_{m=1}^M p_m~\EE \left\{ \norm{ \givn{\VV}{m} \diag(\tilde\yy_m) \PPhi_m \aalpha -  \givn{\xx}{m}  }^2  \right\} \\
+%  & =\sum_{m=1}^M p_m~\EE \left\{ \norm{ \givn{\VV}{m}  \left( \diag(\tilde\yy_m) \PPhi_m \aalpha -  \tilde\xx_m  \right) }^2  \right\}  \\
+%   & = \sum_{m=1}^M p_m~\EE \left\{ \norm{  \diag(\givn{\tilde\yy}{m}) \PPhi_m \aalpha   - \givn{\tilde\xx}{m}  }^2  \right\} 
+% \end{align}
+Since the objective function in \eqref{eqn:obj_cheb} is convex \ac{wrt} $\diag(\hh)$, the minimization \eqref{eqn:mse_gsp} can be solved by equating the derivative of \eqref{eqn:obj_cheb} \ac{wrt} these parameters to zero, which results in
+\beqna
+\label{eqn:fir_app2}
+    \nabla_\aalpha  \sum\nolimits_{m=1}^M p_m~\EE \left\{ \norm{  \diag(\givn{\tilde\yy}{m})  \PPsi_m \aalpha    - \givn{\tilde\xx}{m}  }^2  \right\} \nonumber\\
+    =\sum_{m=1}^M p_m~\EE \left\{ 2\PPsi_m^T\diag(\givn{\tilde\yy}{m}) \left(  \diag(\givn{\tilde\yy}{m}) \PPsi_m \aalpha   - \givn{\tilde\xx}{m}  \right) \right\}\nonumber \\
+    \label{eqn:app1_cheb_der}
+    =2\sum\nolimits_{m=1}^M p_m \PPsi_m ^T \left(   \diag\left(\dd^{(m)}_{\yytl\yytl}\right)  \PPsi_m \aalpha - \dd^{(m)}_{\xxtl\yytl}\right).
+\eeqna
+By setting \eqref{eqn:app1_cheb_der} to zero we obtain the solution in \eqref{eqn:cheb_est}.
+% \begin{equation}
+%     \aalpha = \rbr{\ssum{m}{M} p_m\PPsi_m^T \diag(\pbu{\dd}{m}{\yytl\yytl}) \PPsi_m}^{-1} \rbr{\ssum{m}{M} p_m \PPsi_m^T \pbu{\dd}{m}{\xxtl\yytl}},
+% \end{equation}
+
+% To derive the Chebyshev based estimator we would use the reparametrization in \eqref{eqn:cheb_estim_form} and we would substitute $\PPsi_m$ from \eqref{eqn:psi_cheb} in $\PPhi_m$ and $\bbeta$ in $\aalpha$ in equation \eqref{eqn:fir_app1}. Following the same steps we obtain the solution given in \eqref{eqn:cheb_est}
+
+%%%
+
+
+
+% Since two r.v. that are a function of two statistically independent r.v. respectively are  statistically independent, we obtain for $i\neq j$:
+% \be
+% \left[\CC^{(m)}_{\yytl\yytl}\right]_{i,j} =\EE\left\{ [\tilde\xx_m]_i[\tilde\gvec_m^T]_j\right\} = 0
+% \ee
+
+% \section{Proof of Theorem (??) coincidence of estimators}
+
+% The determinant of Vandermonde matrix $\PPhi$ is given by
+
+% \be
+% \det(\PPhi) = \prod_{i< j} (\lambda_i - \lambda_j).
+% \ee
+
+% The matrix is invertible  iff $\lambda_i \neq \lambda_j$ for all $i\neq j$
+
+% From \eqref{estimator_fir} and \eqref{eqn:gsp_form} we can derive mapping between the parameters $\hh$ and $\aalpha$ of the estimators, $\hh = \PPhi \aalpha$. If $\PPhi$ is invertible this is one-to-one mapping between the two. So, the minimization problems in \eqref{eqn:mse_gsp} and \eqref{eqn:mse_fir} are the equilibrant. Therefore, the estimators coincide.
+
+
+% \section{Theorm \ref{thrm:orthogonal_freq} Proof}
+% In this Appendix, we show that under the conditions of Theorem \ref{thrm:orthogonal_freq} the equality in \eqref{coincides_condition} holds.
+
+% Since $\xvec$ and $\wvec$ are statistically independent under the considered model, the covariance matrix of $\tilde{\yvec}$ is given by
+% \begin{equation} \label{separately_Model_Appendix_covariance_matrix}
+%   \Cmat_{\tilde{\yvec}\tilde{\yvec}} 
+%   = \Cmat_{\tilde{\gvec}\tilde{\gvec}} + \Cmat_{\tilde{\wvec}\tilde{\wvec}},
+% \end{equation}
+% where $\tilde{\gvec}=\Vmat^T\gvec(\Lmat,\xvec)$.
+% Similarly,
+% \begin{equation} \label{crros_covariance_matrix_app_2}
+% \Cmat_{\tilde{\xvec}\tilde{\yvec}}= \Cmat_{\tilde{\xvec}\tilde{\gvec}}.
+% \end{equation}
+% Since from Condition \ref{cond1} the measurement function, $\gvec(\Lmat,\xvec)$, satisfies \eqref{separately_Model}, we obtain that 
+% the off-diagonal elements of the  matrix $\Cmat_{\tilde{\gvec}\tilde{\gvec}}$ from \eqref{separately_Model_Appendix_covariance_matrix} satisfy
+% \begin{eqnarray} \label{covariance_matrix_app_1}
+%     [\Cmat_{\tilde{\gvec}\tilde{\gvec}}]_{n,k}  = 
+%     \EX\Big[([\tilde{\gvec}(\Lmat,\xvec)]_{n} - \EX[\tilde{\gvec}(\Lmat,\xvec)]_n)
+%     \hspace{1.5cm}\nonumber\\ \times ([\tilde{\gvec}(\Lmat,\xvec)]_{k} - \EX[\tilde{\gvec}(\Lmat,\xvec)]_k)\Big] \hspace{1.45cm}\nonumber\\
+%     =
+%     \EX\Big[([\tilde{\gvec}(\Lmat,\tilde{x}_n\vvec_n)]_{n} - \EX[\tilde{\gvec}(\Lmat,\xvec)]_n)
+%     \hspace{0.9cm}\nonumber\\ \times ([\tilde{\gvec}(\Lmat,\tilde{x}_k\vvec_k)]_{k} - \EX[\tilde{\gvec}(\Lmat,\xvec)]_k)\Big] 
+%     =0,
+% \eeqna
+% for any $n\neq k$,
+% where the last equality follows from Condition \ref{cond2}. Substituting \eqref{covariance_matrix_app_1} in \eqref{separately_Model_Appendix_covariance_matrix} and using Condition \ref{cond3}, which implies that $\Cmat_{\tilde{\wvec}\tilde{\wvec}}$ is a diagonal matrix, the matrix $\Cmat_{\tilde{\yvec}\tilde{\yvec}}$ is also a diagonal matrix, which satisfies
+% \begin{equation}\label{separately_Model_Appendix_C_xx_f}
+%     \Cmat_{\tilde{\yvec}\tilde{\yvec}} =	\text{diag}\left(  \text{diag}(\Cmat_{\tilde{\yvec}\tilde{\yvec}} ) \right)= {\Dmat}_{\tilde{\yvec}\tilde{\yvec}}.
+% \end{equation}
+% Similarly, using  Condition \ref{cond1}, the off-diagonal elements of the cross-covariance matrix,
+% $\Cmat_{\tilde{\xvec}\tilde{\gvec}}$ from \eqref{crros_covariance_matrix_app_2} satisfy
+% \begin{eqnarray} \label{separately_Model_Appendix_C_tx}
+%     [\Cmat_{\tilde{\xvec}\tilde{\gvec}}]_{n,k}  
+%     = 
+%     \EX\left[\left([\tilde{\xvec}]_n- \EX[\tilde{\xvec}]_n\right)
+%     \left([\tilde{\gvec}(\Lmat,\xvec)]_k- \EX[\tilde{\gvec}(\Lmat,\xvec)]_k\right)\right] 
+%      \nonumber\\ = 
+%     \EX\left[\left([\tilde{\xvec}]_n- \EX[\tilde{\xvec}]_n\right) 
+%     \left([\tilde{\gvec}(\Lmat,\tilde{x}_k\vvec_k)]_k- \EX[\tilde{\gvec}(\Lmat,\xvec)]_k\right)\right] 
+%     \hspace{-0.55cm}\nonumber\\= 0,\hspace{6.33cm}
+% \end{eqnarray}
+% for any $n\neq k$, where the last equality follows from Condition \ref{cond2}. 
+% By substituting \eqref{separately_Model_Appendix_C_tx} in \eqref{crros_covariance_matrix_app_2}, we have
+% \begin{equation} \label{separately_Model_Appendix_C_tx_f}
+%     \Cmat_{\tilde{\xvec}\tilde{\yvec}} ={\text{diag}}(\Cmat_{\tilde{\xvec}\tilde{\yvec}})= \text{diag}({\dvec}_{\tilde{\xvec}\tilde{\yvec}}).
+% \end{equation}
+% Therefore, \eqref{separately_Model_Appendix_C_xx_f} and \eqref{separately_Model_Appendix_C_tx_f} imply that 
+%  $\Cmat_{\tilde{\xvec}\tilde{\yvec}}$ and $\Cmat_{\tilde{\yvec}\tilde{\yvec}}$ are diagonal matrices, and that \eqref{coincides_condition} holds.
+
+ 
+% \section{Proof of Theorem \ref{claim_graphical_Model}} \label{graphical_Model_Appendix}
+% In this Appendix, we show that under the assumption of Theorem \ref{claim_graphical_Model} the equality in \eqref{coincides_condition} holds.
+% By using \eqref{g_filter} from Condition \ref{cond4}, we obtain that
+% $\tilde{\gvec}(\Lmat,\xvec) =  f(\Lambdamat) \Vmat^{T}{\xvec}$ and thus, 
+% \begin{eqnarray} \label{covariance_matrix_app_2}
+%     \Cmat_{\tilde{\gvec}\tilde{\gvec}}
+%     =
+%     \EX[( f(\Lambdamat)(\tilde{\xvec}- \EX[\tilde{\xvec})])
+%     ( f(\Lambdamat)(\tilde{\xvec}- \EX[\tilde{\xvec})])^T]
+% \nonumber\\
+%     =
+%     f(\Lambdamat)\Cmat_{\tilde{\xvec}\tilde{\xvec}}f(\Lambdamat),\hspace{3.5cm}
+% \end{eqnarray}
+% where we use the symmetry of $f(\Lambdamat)$.
+% By substituting \eqref{covariance_matrix_app_2} in \eqref{separately_Model_Appendix_covariance_matrix} from Appendix \ref{separately_Model_Appendix} and using Condition \ref{cond3} and Condition \ref{cond5}, which implies that $\Cmat_{\tilde{\wvec}\tilde{\wvec}}$ and $\Cmat_{\tilde{\xvec}\tilde{\xvec}}$ are diagonal matrices, we obtain that  $\Cmat_{\tilde{\yvec}\tilde{\yvec}}$ is a diagonal matrix, which satisfies
+% \begin{equation}\label{graphical_Model_Appendix_C_xx_f}
+%     \Cmat_{\tilde{\yvec}\tilde{\yvec}} =\text{diag}\left(  \text{diag}(\Cmat_{\tilde{\yvec}\tilde{\yvec}} ) \right)= {\Dmat}_{\tilde{\yvec}\tilde{\yvec}}.
+% \end{equation}
+% Similarly, the cross-covariance matrix, $\Cmat_{\tilde{\xvec}\tilde{\gvec}}$ from \eqref{crros_covariance_matrix_app_2} satisfies
+% \begin{eqnarray} \label{graphical_Model_Appendix_C_tx}
+%     \Cmat_{\tilde{\xvec}\tilde{\gvec}}  = 
+%     \EX\left[(\tilde{\xvec}- \EX[\tilde{\xvec}])
+%     ( f(\Lambdamat)\left(\tilde{\xvec}- \EX[\tilde{\xvec}]\right))^T\right]
+% =
+%     \Cmat_{\tilde{\xvec}\tilde{\xvec}}f(\Lambdamat),
+% \end{eqnarray}
+% where we use the fact that $f(\Lambdamat)$ is a symmetric matrix. 
+% By substituting \eqref{graphical_Model_Appendix_C_tx} in \eqref{crros_covariance_matrix_app_2} from Appendix \ref{separately_Model_Appendix}, the cross-covariance matrix of $\tilde{\xvec}$ and $\tilde{\yvec}$ is a diagonal matrix, and satisfies
+% \begin{equation} \label{graphical_Model_Appendix_C_tx_f}
+%     \Cmat_{\tilde{\xvec}\tilde{\yvec}} = \text{diag}({\dvec}_{\tilde{\xvec}\tilde{\yvec}}),
+% \end{equation}
+%  where ${\dvec}_{\tilde{\xvec}\tilde{\yvec}}$ is defined in \eqref{d_def}.
+%  Therefore, \eqref{graphical_Model_Appendix_C_xx_f} and \eqref{graphical_Model_Appendix_C_tx_f} imply that 
+%  $\Cmat_{\tilde{\xvec}\tilde{\yvec}}$ and $\Cmat_{\tilde{\yvec}\tilde{\yvec}}$ are diagonal matrices, and that \eqref{coincides_condition} holds.
+
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,ref} 
+
+
+\end{document}
