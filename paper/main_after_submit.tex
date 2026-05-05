@@ -27,7 +27,7 @@
 \usepackage{acronym}
 \newtheorem{Claim}{Claim}
 \newtheorem{prop}{Proposition}
-\newtheorem{theorem}{Theorem}
+\newtheorem{Theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
 \newtheorem{claim}{Claim}
 \newtheorem{constraint}{Constraint}
@@ -51,10 +51,10 @@
 % \IEEEoverridecommandlockouts 
 
 
-\title{Bayesian Graph Signal Estimation in Nonlinear GSP Models with 
-%Dynamic Networks 
-Multiple Topologies
-\vspace{-0.35cm}}
+% \title{Bayesian Graph Signal Estimation in Nonlinear GSP Models with 
+% %Dynamic Networks 
+% Multiple Topologies
+% \vspace{-0.35cm}}
 
 
 % \author{\IEEEauthorblockN{Eyal Zeltzer and Tirza Routtenberg} 
@@ -62,9 +62,9 @@ Multiple Topologies
 % \vspace{-0.75cm}}
 
 
-\newtheorem{Theorem}{Theorem}
+% \newtheorem{Theorem}{Theorem}
 \begin{document}
-\maketitle
+% \maketitle
 
 % \begin{abstract}
 % Dynamic systems with evolving graph topologies arise in applications such as power grids and sensor networks. Conventional graph signal estimation methods often assume fixed topologies, limiting their applicability in dynamic environments. 
@@ -74,7 +74,92 @@ Multiple Topologies
 % \begin{IEEEkeywords}
 % Graph signal processing (GSP), nonlinear Bayesian estimation, graph filters
 % \end{IEEEkeywords}
-\section{Introduction}
+	\begin{titlepage}
+		\begin{center}
+		%	\vspace*{1cm}
+			
+			\includegraphics[width=1\textwidth]{BGU.png}\\
+			\huge{\textbf{Bayesian Graph Signal Estimation in Nonlinear GSP Models ith Multiple Topologies}}
+			
+			\vspace{2cm}
+			\large{Submitted in partial fulfillment of the requirements for the Master Degree in the Faculty of Engineering, Ben-Gurion University}
+			
+			\vspace{1.5cm}
+			
+			\Large{Eyal Zeltzer\\	
+			Supervised by: Prof. Tirza Routtenberg}
+			
+		
+			
+		\end{center}
+	\end{titlepage}
+%	\maketitle
+	\newpage
+		\begin{titlepage}
+		\begin{center}
+			%	\vspace*{1cm}
+			
+			\includegraphics[width=1\textwidth]{BGU.png}\\
+			\huge{\textbf{Bayesian Graph Signal Estimation in Nonlinear GSP Models with Multiple Topologies}}
+			
+			\vspace{2cm}
+			\large{Submitted in partial fulfillment of the requirements for the Master Degree in the Faculty of Engineering, Ben-Gurion University}
+			
+			\vspace{1.5cm}
+			
+			\Large{Eyal Zeltzer\\	
+				Supervised by: Prof. Tirza Routtenberg}
+			
+			\vspace{1.7cm}
+			
+			\small{
+				Author: Lital Dabush ……………… Date: ………………\\
+				Supervisor: Prof. Tirza Routtenberg ……………… Date: ………………\\
+				Chairman of graduate studies committee:
+				Name: ………………………… ……………… Date: ………
+			}
+			
+		\end{center}
+	\end{titlepage}
+
+\pagenumbering{roman} % Roman numerals for beginning
+\setcounter{page}{2} % Start at 2 so title page isn't numbered
+\newpage
+
+\chapter*{Abstract}
+Dynamic systems with evolving graph topologies arise in applications such as power grids and sensor networks. Conventional graph signal estimation methods often assume fixed topologies, limiting their applicability in dynamic environments. 
+In this paper, we address the problem of Bayesian graph signal estimation in nonlinear models with varying networks by leveraging graph filters from graph signal processing (GSP) theory.
+We use the criterion of averaged mean-squared error (AMSE) across topologies, and develop the GSP-minimum linear AMSE (GSP-MLAMSE) estimator, which minimizes the AMSE among graph-filter-based estimators.  We demonstrate that the GSP-MLAMSE estimator extends the GSP linear minimum mean-squared-error (GSP-LMMSE) estimator \cite{kroizer2021bayesian} to the case of multiple topologies. In addition, we prove that it achieves the minimum linear AMSE estimator for orthogonal graph frequencies.  We also develop its parametric version via the Chebyshev graph filter, which ensures numerical stability and scalability while maintaining robustness to topology variations. Simulations of power system state estimation demonstrate significant improvements in the AMSE and robustness across varying signal-to-noise ratios (SNRs) compared to existing methods. 
+\section*{Key words}
+Graph signal processing (GSP), nonlinear Bayesian estimation, graph filters
+\chapter*{Acknowledgements}
+I would like to express my sincere gratitude to my advisor Prof. Tirza Routtenberg for her immense knowledge, clear thinking, and creativity.
+Her guidance and reviews taught me a lot and helped me write this thesis. 
+I am also extremely grateful to my family for their tremendous loving support and care.
+Lastly, I wish
+to acknowledge the help provided by the the Israel Science Foundation and Israeli Smart Transportation Research Center (ISTRC) who supported this research.
+
+\tableofcontents
+\newpage
+\pagenumbering{arabic} % arabic numbering for main part
+
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Lists of Figures}%\listfigurename}
+\listoffigures
+
+\addcontentsline{toc}{chapter}{Abbreviations}
+	\chapter*{Abbreviations}
+
+	DSP{~~-~~}digital signal processing\\
+	GSP{~~-~~}graph signal processing\\
+	GSO{~~-~~}graph-shift operator\\
+	GFT{~~-~~}graph Fourier transform\\
+	PDF{~~-~~}probability density function\\
+	i.i.d.{~~-~~}independent identically distributed\\
+
+\newpage
+\chapter{Introduction}
 \label{sec:intro}
 %%%%Motivation, the problem 
 Modern signal-processing applications often involve large-scale, complex networks in various domains, including power systems, sensor networks, and brain networks \cite{Newman_2010}. These networks can be naturally represented by graphs, where nodes capture the relevant entities and edges model their interactions. 

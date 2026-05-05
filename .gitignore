@@ -13,3 +13,5 @@
 *.pdf
 *.aux
 *.bbl
+*.DS_Store
+*.out
